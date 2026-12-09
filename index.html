@@ -8,8 +8,11 @@
   <meta property="og:title" content="MyGymi – KSH &amp; KZO Intranet-App für iOS &amp; Android">
   <meta property="og:description" content="Noten, Stundenplan, Prüfungen, Absenzen, live SBB-Abfahrten und anpassbare Widgets für iPhone &amp; Android.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mygymi.ch/">
-  <meta property="og:image" content="https://mygymi.ch/assets/images/mygymi-logo.png">
+  <meta property="og:url" content="https://www.mygymi.ch/">
+  <meta property="og:image" content="https://www.mygymi.ch/assets/images/mygymi-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/images/mygymi-logo.png">
   <link rel="apple-touch-icon" href="assets/images/mygymi-logo.png">
   <link rel="stylesheet" href="assets/style.css">
@@ -18,7 +21,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="/">
-        <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="30" height="30">
+        <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="28" height="28">
         <span>MyGymi</span>
       </a>
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
@@ -43,12 +46,12 @@
     <section class="hero-split">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="live-pill">
-            <span class="live-dot"></span>
-            <span>KSH &amp; KZO · Live-Demo mit echten search.ch-Daten</span>
+          <div class="swiss-eyebrow">
+            <span class="swiss-mark" aria-hidden="true"></span>
+            <span>Zürich · KSH &amp; KZO · iOS 17+ / Android 8+</span>
           </div>
-          <h1>Schul-Intranet.<br>Schnell statt mühsam.</h1>
-          <p>Noten mit Was-wäre-wenn-Rechner, Stundenplan mit Klassen- &amp; Lehrerfilter, Prüfungen, offene Absenzen und live SBB-Abfahrten in einer nativen App für iOS und Android.</p>
+          <h1>KSH &amp; KZO Intranet.<br>Direkt als App.</h1>
+          <p>Ein Schülerprojekt aus Zürich für iPhone und Android. Noten mit Was-wäre-wenn-Rechner, Stundenplan mit Klassen- und Lehrerfilter, Prüfungen, offene Absenzen und live SBB/VBZ-Abfahrten – ohne jedes Mal neu im Browser einzuloggen.</p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">
               iOS Beta (TestFlight)
@@ -58,37 +61,23 @@
             </a>
           </div>
           <div class="hero-meta">
-            iOS 17+ &amp; Android 8+ · Kostenlos · Login bleibt lokal auf deinem Gerät
+            Kostenlos · Keine Werbung · Login bleibt lokal im Keychain / Keystore
           </div>
         </div>
 
-        <div id="phone-stage" class="phone-stage">
-          <button class="float-chip chip-left-top" type="button" data-chip-tab="stundenplan">
-            <span style="width:8px;height:8px;border-radius:50%;background:#EF4444;"></span>
-            <span>PH entfällt · 10:15</span>
-          </button>
-          <button class="float-chip chip-right-mid" type="button" data-chip-tab="heute">
-            <span style="width:8px;height:8px;border-radius:50%;background:#22C55E;"></span>
-            <span>SBB Live · KSH / KZO</span>
-          </button>
-          <button class="float-chip chip-left-bot" type="button" data-chip-tab="noten">
-            <span style="width:8px;height:8px;border-radius:50%;background:#3B82F6;"></span>
-            <span>Was-wäre-wenn: 5.5</span>
-          </button>
-
-          <div id="iphone-3d" class="iphone-3d">
-            <div id="demo-phone" aria-label="Interaktive MyGymi Live-Demo"></div>
-          </div>
-          <div class="demo-hint">Klick dich durch alle 4 Tabs · SBB-Abfahrten sind live von search.ch (KSH &amp; KZO umschaltbar).</div>
+        <div class="phone-stage">
+          <div id="demo-phone" aria-label="Interaktive MyGymi Live-Demo"></div>
+          <div class="demo-hint">Interaktive Vorschau · 4 Tabs · SBB/VBZ-Abfahrten live von search.ch</div>
         </div>
       </div>
     </section>
 
     <section id="widget-demo" class="section section-soft">
       <div class="container">
+        <div class="section-label"><span class="idx">01</span><span>Widget</span></div>
         <div class="section-head">
-          <h2>Widget nach deinen Regeln</h2>
-          <p>Keine Lust, auf dem Home-Bildschirm ständig deinen Schnitt zu sehen? Schalt Noten einfach aus – dann zeigt das Widget nur Ausfälle, Prüfungen oder Absenzen.</p>
+          <h2>Nur das, was du sehen willst</h2>
+          <p>Nicht jeder will auf dem Home-Bildschirm ständig seinen Notenschnitt sehen. Darum lassen sich alle 6 Bereiche einzeln ein- oder ausschalten – Noten sind standardmässig aus.</p>
         </div>
 
         <div class="widget-lab">
@@ -129,23 +118,32 @@
 
     <section class="section">
       <div class="container">
+        <div class="section-label"><span class="idx">02</span><span>Aufbau</span></div>
         <div class="section-head">
-          <h2>Wie MyGymi gebaut ist</h2>
-          <p>Direkte Verbindungen, verschlüsselte lokale Speicherung und echte Live-Daten – ohne eigenen Server dazwischen.</p>
+          <h2>Wie MyGymi funktioniert</h2>
+          <p>Direkte Verbindungen zu Schulportal und Fahrplan-API – ohne eigenen Server dazwischen.</p>
         </div>
 
-        <div class="pro-grid">
-          <div class="pro-card">
-            <h3>Kein Login-Stress</h3>
-            <p>Nach dem ersten Login speichert die App deinen OAuth-Token sicher lokal und erneuert abgelaufene Sessions still im Hintergrund, statt jedes Mal neu nach dem Passwort zu fragen.</p>
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="spec-num">01</span>
+            <h3 class="spec-title">Kein Login-Frust</h3>
+            <p class="spec-desc">Du meldest dich einmal direkt über das offizielle Schulportal (<code>in2.tam.ch</code>) an. Der OAuth-Token liegt lokal im iOS-Keychain bzw. Android-Keystore und erneuert abgelaufene Sitzungen still im Hintergrund.</p>
           </div>
-          <div class="pro-card">
-            <h3>Echte search.ch-Daten</h3>
-            <p>Tram, Bus und S-Bahn inklusive offizieller VBZ-Linienfarben, Haltekante/Gleis, Live-Verspätungen, Ausfällen und umschaltbarer Abfahrtstafel.</p>
+          <div class="spec-row">
+            <span class="spec-num">02</span>
+            <h3 class="spec-title">Live-ÖV via search.ch</h3>
+            <p class="spec-desc">Tram, Bus und S-Bahn zur Schule und zurück – inklusive offizieller VBZ-Linienfarben, Haltekante oder Gleis, Echtzeit-Verspätungen, Ausfällen und Detailansicht mit Zwischenhalten.</p>
           </div>
-          <div class="pro-card">
-            <h3>100 % auf deinem Gerät</h3>
-            <p>Kein Backend, keine Werbung, kein Tracking. Zugangsdaten liegen im iOS-Keychain bzw. Android-Keystore und lassen sich mit einem Tippen komplett löschen.</p>
+          <div class="spec-row">
+            <span class="spec-num">03</span>
+            <h3 class="spec-title">Noten, Filter &amp; Zeugnis</h3>
+            <p class="spec-desc">Eigene Noten ergänzen, Musik und BG kombiniert berechnen, im Stundenplan nach anderen Klassen oder Lehrpersonen filtern und ein simuliertes Zwischenzeugnis als PDF exportieren.</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-num">04</span>
+            <h3 class="spec-title">Kein eigener Server</h3>
+            <p class="spec-desc">Kein Backend, keine Werbung, kein Tracking. Alle Daten bleiben ausschliesslich auf deinem Gerät und lassen sich in den Einstellungen mit einem Tippen vollständig löschen.</p>
           </div>
         </div>
       </div>
@@ -153,9 +151,10 @@
 
     <section id="download" class="section section-soft">
       <div class="container">
+        <div class="section-label"><span class="idx">03</span><span>Download</span></div>
         <div class="section-head">
           <h2>App laden</h2>
-          <p>Kostenlose Beta für beide Plattformen – direkt installierbar in unter einer Minute.</p>
+          <p>Kostenlose Beta für iPhone und Android – in unter einer Minute installiert.</p>
         </div>
 
         <div class="download-grid">
@@ -178,10 +177,10 @@
           <div class="download-card">
             <span class="platform-tag">Android · ab Android 8.0</span>
             <h3>Direkt als signierte .apk laden</h3>
-            <p>Native Kotlin- &amp; Jetpack-Compose-App mit Keystore-Verschlüsselung, WorkManager-Sync, 72h-Prüfungserinnerung und Home-Widget.</p>
+            <p>Native Kotlin- &amp; Jetpack-Compose-App mit Keystore-Verschlüsselung, Hintergrund-Sync, 72h-Prüfungserinnerung und Home-Widget.</p>
             <ol class="download-steps">
-              <li>Auf <strong>MyGymi.apk laden</strong> tippen und Datei herunterladen.</li>
-              <li>Beim Öffnen einmalig <em>«Aus dieser Quelle zulassen»</em> bestätigen.</li>
+              <li>Auf <strong>MyGymi.apk herunterladen</strong> tippen.</li>
+              <li>Beim Öffnen einmalig <em>«Aus dieser Quelle zulassen»</em> bestätigen (falls Google Play Protect fragt: <em>«Weitere Details → Trotzdem installieren»</em>).</li>
               <li>Installieren und direkt mit deinem Schul-Intranet anmelden.</li>
             </ol>
             <div>
@@ -200,7 +199,7 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="30" height="30">
+            <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="28" height="28">
             <span>MyGymi</span>
           </a>
           <p style="margin: 10px 0 0; color: var(--text-secondary); font-size: 0.9rem; max-width: 360px;">

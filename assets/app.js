@@ -1,27 +1,27 @@
 (function () {
-  // 1. Dark-First Theme Switcher & Mobile Nav
+  // 1. Light-First Theme Switcher & Mobile Nav
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem("mygymi_theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
+  const savedTheme = localStorage.getItem("mygymi_theme_v2");
+  if (savedTheme === "dark" || savedTheme === "light") {
     root.setAttribute("data-theme", savedTheme);
   }
 
   const themeBtn = document.getElementById("theme-toggle");
   function syncThemeIcon() {
     if (!themeBtn) return;
-    const isLight = root.getAttribute("data-theme") === "light";
-    themeBtn.setAttribute("aria-label", isLight ? "Dunklen Modus aktivieren" : "Hellen Modus aktivieren");
-    themeBtn.innerHTML = isLight
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+    const isDark = root.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-label", isDark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren");
+    themeBtn.innerHTML = isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
   }
   syncThemeIcon();
 
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("mygymi_theme", next);
+      localStorage.setItem("mygymi_theme_v2", next);
       syncThemeIcon();
     });
   }
@@ -32,32 +32,6 @@
     menuToggle.addEventListener("click", function () {
       const expanded = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(expanded));
-    });
-  }
-
-  // 2. Subtle 3D Tilt on Desktop iPhone Stage + Cursor Sheen on Pro Cards
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-    const stage = document.getElementById("phone-stage");
-    const tiltBox = document.getElementById("iphone-3d");
-    if (stage && tiltBox) {
-      stage.addEventListener("mousemove", function (e) {
-        const rect = stage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltBox.style.transform = `rotateY(${(x * 11).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
-      });
-      stage.addEventListener("mouseleave", function () {
-        tiltBox.style.transform = "rotateY(0deg) rotateX(0deg)";
-      });
-    }
-
-    document.querySelectorAll(".pro-card").forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
     });
   }
 
@@ -669,15 +643,6 @@
       });
     }
 
-    // Floating chip shortcuts beside the iPhone
-    document.querySelectorAll("[data-chip-tab]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        state.tab = chip.dataset.chipTab;
-        state.sheetItem = null;
-        renderPhone();
-      });
-    });
-
     renderPhone();
     loadLiveSearchCh();
   }
@@ -691,39 +656,39 @@
       widgetToggles.forEach((el) => { prefs[el.dataset.widgetKey] = el.checked; });
 
       let badge = "Aktuell";
-      let badgeBg = "rgba(59,130,246,0.16)";
-      let badgeFg = "#3B82F6";
+      let badgeBg = "rgba(0,85,184,0.12)";
+      let badgeFg = "#0055B8";
       let title = "Keine Ausfälle heute";
       let sub = prefs.exams ? "Keine Prüfung in den nächsten 7 Tagen" : "Alles ruhig";
 
       if (prefs.alerts) {
         badge = "Ausfall heute";
-        badgeBg = "rgba(239,68,68,0.16)";
-        badgeFg = "#EF4444";
+        badgeBg = "rgba(217,30,24,0.12)";
+        badgeFg = "#D91E18";
         title = "PH entfällt";
         sub = "10:15 – 11:00 · Physik";
       } else if (prefs.newGrades) {
         badge = "Neue Note";
-        badgeBg = "rgba(34,197,94,0.16)";
-        badgeFg = "#22C55E";
+        badgeBg = "rgba(22,163,74,0.14)";
+        badgeFg = "#15803D";
         title = "MA: 5.5";
         sub = "Integralrechnung · heute eingetragen";
       } else if (prefs.exams) {
         badge = "Nächste Prüfung";
-        badgeBg = "rgba(249,115,22,0.16)";
-        badgeFg = "#FB923C";
+        badgeBg = "rgba(217,119,6,0.14)";
+        badgeFg = "#B45309";
         title = "MA: Vektorrechnung";
         sub = "Do, 11.12. 09:10 · C204";
       } else if (prefs.nextLesson) {
         badge = "Nächste Lektion";
-        badgeBg = "rgba(59,130,246,0.16)";
-        badgeFg = "#3B82F6";
+        badgeBg = "rgba(0,85,184,0.12)";
+        badgeFg = "#0055B8";
         title = "DE · Deutsch";
         sub = "13:15 – 14:00 · A112";
       } else if (prefs.absences) {
         badge = "Absenzen";
-        badgeBg = "rgba(249,115,22,0.16)";
-        badgeFg = "#FB923C";
+        badgeBg = "rgba(217,119,6,0.14)";
+        badgeFg = "#B45309";
         title = "1 offene Absenz";
         sub = "Deutsch · Abwesend";
       } else if (prefs.average) {
@@ -733,13 +698,13 @@
       }
 
       const rightBadges = [];
-      if (prefs.absences) rightBadges.push(`<span style="color:#FB923C; font-weight:700;">1 offen</span>`);
+      if (prefs.absences) rightBadges.push(`<span style="color:#B45309; font-weight:700;">1 offen</span>`);
       if (prefs.average) rightBadges.push(`<span style="color:var(--text-muted); font-weight:700;">Schnitt 5.25</span>`);
 
       const examsStrip = prefs.exams
         ? `<div style="border-top:1px solid var(--ios-sep); margin-top:10px; padding-top:8px; display:flex; gap:14px; font-size:0.72rem; color:var(--text-secondary);">
-             <span><strong style="color:#FB923C;">MA</strong> Vektorrechnung</span>
-             <span><strong style="color:#FB923C;">EN</strong> Essay Analysis</span>
+             <span><strong style="color:#B45309;">MA</strong> Vektorrechnung</span>
+             <span><strong style="color:#B45309;">EN</strong> Essay Analysis</span>
            </div>`
         : "";
 
