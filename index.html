@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyGymi – Dein Schul-Intranet für iOS (KSH &amp; KZO)</title>
-  <meta name="description" content="MyGymi bringt Noten, Stundenplan, Ausfälle, Prüfungen, Absenzen, SBB live und anpassbare iOS-Widgets für KSH &amp; KZO direkt aufs iPhone – schnell und zu 100 % lokal.">
-  <meta property="og:title" content="MyGymi – Dein Schul-Intranet für iOS">
-  <meta property="og:description" content="Noten, Stundenplan, Prüfungen, Absenzen und SBB live für KSH &amp; KZO. Kostenlose iOS-Beta über Apple TestFlight.">
+  <title>MyGymi – KSH &amp; KZO Intranet-App für iOS</title>
+  <meta name="description" content="MyGymi ist die iPhone-App für das TAM-Intranet (KSH &amp; KZO): Noten, Was-wäre-wenn-Rechner, Stundenplan, Prüfungen, Absenzen, SBB live und anpassbare Widgets.">
+  <meta property="og:title" content="MyGymi – KSH &amp; KZO Intranet-App für iOS">
+  <meta property="og:description" content="Noten, Stundenplan, Prüfungen, Absenzen, SBB live und anpassbare Widgets direkt auf dem iPhone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mygymi.ch/">
-  <meta property="og:image" content="https://mygymi.ch/assets/images/hero-iphone-showcase.png">
+  <meta property="og:image" content="https://mygymi.ch/assets/images/mygymi-logo.png">
   <link rel="icon" type="image/png" href="assets/images/mygymi-logo.png">
   <link rel="apple-touch-icon" href="assets/images/mygymi-logo.png">
   <link rel="stylesheet" href="assets/style.css">
@@ -18,7 +18,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="/">
-        <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="34" height="34">
+        <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="30" height="30">
         <span>MyGymi</span>
       </a>
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
@@ -30,7 +30,7 @@
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
-        <a class="btn btn-primary btn-sm" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">Beta testen</a>
+        <a class="btn btn-primary btn-sm" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">TestFlight</a>
         <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -39,148 +39,68 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-center reveal">
-          <div class="eyebrow">iOS 17+ · KSH &amp; KZO · Kostenlose Beta</div>
-          <h1>Dein Schul-Intranet.<br><span class="gradient-text">Endlich auf iPhone-Niveau.</span></h1>
-          <p class="hero-sub">Noten, Stundenplan, Ausfälle, Prüfungen, Absenzen und SBB live in einer schnellen, nativen iPhone-App – zu 100 % lokal auf deinem Gerät.</p>
-          <div class="cta-row">
+    <section class="hero-split">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-tag">iPhone-App für KSH &amp; KZO · Öffentliche Beta</span>
+          <h1>Dein Schul-Intranet als native iOS-App.</h1>
+          <p>Noten mit Was-wäre-wenn-Rechner, Stundenplan mit Lehrpersonen- &amp; Klassenfilter, Prüfungen, offene Absenzen und live SBB-Abfahrten – ohne jedes Mal die Web-Ansicht neu zu laden.</p>
+          <div class="hero-cta-row">
             <a class="btn btn-primary" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">
-              Jetzt Beta testen (TestFlight)
+              Über TestFlight laden
             </a>
-            <a class="btn btn-secondary" href="#features">Features entdecken</a>
+            <a class="btn btn-secondary" href="#widget-demo">Widget ausprobieren</a>
           </div>
-          <div class="trust-strip">
-            <span>✓ Kein eigener Server</span>
-            <span>✓ Kein Tracking</span>
-            <span>✓ Verschlüsselter iOS-Keychain</span>
-            <span>✓ Kostenlos</span>
+          <div class="hero-meta">
+            Ab iOS 17 · Kostenlos · Login bleibt lokal im iOS-Keychain
           </div>
         </div>
 
-        <div class="hero-showcase reveal">
-          <img src="assets/images/hero-iphone-showcase.png" alt="MyGymi iPhone-App mit Heute-Dashboard und Notenübersicht" width="1600" height="1100">
+        <div>
+          <div id="demo-phone" aria-label="Interaktive MyGymi iPhone-Demo"></div>
+          <div class="demo-hint">Interaktive Demo: Tabs antippen, SBB-Verbindung öffnen, Schieberegler bei «Noten» testen.</div>
         </div>
       </div>
     </section>
 
-    <section id="features" class="section section-soft">
+    <section id="widget-demo" class="section section-soft">
       <div class="container">
-        <div class="section-head reveal">
-          <h2>Alles Wichtige auf einen Blick</h2>
-          <p>Entwickelt für den Alltag an der Kantonsschule – ohne Umwege durch verschachtelte Web-Menüs.</p>
+        <div class="section-head">
+          <h2>Widget nach deinen Regeln</h2>
+          <p>Keine Lust, auf dem Home-Bildschirm ständig deinen Schnitt zu sehen? Schalt Noten einfach aus – dann zeigt das Widget nur Ausfälle, Prüfungen oder Absenzen.</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="card reveal">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <h3>Noten &amp; Zeugnis</h3>
-            <p>Gesamtschnitt auf einen Blick, eigene Noten ergänzen, MU+BG automatisch als eine Zeugnisnote verrechnen und ein simuliertes Zwischenzeugnis als PDF exportieren.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            </div>
-            <h3>Stundenplan &amp; Ausfälle</h3>
-            <p>Klare Tagesansicht mit Ausfällen, Verschiebungen und automatischer Mittagspause – inklusive Filter für Lehrpersonen, andere Klassen und Zimmer.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            </div>
-            <h3>Prüfungen &amp; 72h-Erinnerung</h3>
-            <p>Alle Prüfungen der nächsten 7 Tage direkt auf «Heute» (spätere einklappbar) samt konfigurierbarer Erinnerung – standardmässig 72 Stunden vorher.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <h3>Offene Absenzen</h3>
-            <p>Noch nicht entschuldigte Einträge («Abwesend» / «Offen») erscheinen sofort als Hinweis auf «Heute» und als Badge am Absenzen-Tab.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3m12-3 2 3M8 15h.01M16 15h.01"/></svg>
-            </div>
-            <h3>SBB live &amp; Abfahrtstafel</h3>
-            <p>Echtzeitdaten über search.ch mit originalen Linienfarben, Richtung, Haltekante/Gleis, Verspätungen, Zwischenhalten und umschaltbarer Abfahrtstafel.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-            </div>
-            <h3>Anpassbares Smart-Widget</h3>
-            <p>Entscheide selbst auf deinem Home- und Sperrbildschirm: Zeige Ausfälle, Prüfungen oder Absenzen – und blende Noten komplett aus, wenn du willst.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="spotlight reveal">
-          <div class="spotlight-media">
-            <img src="assets/images/feature-grades-preview.png" alt="Notenverlauf Sparkline, Was-wäre-wenn-Rechner und Zwischenzeugnis-PDF" width="1400" height="920" loading="lazy">
+        <div class="widget-lab">
+          <div class="widget-controls">
+            <label class="switch-row">
+              <span>Ausfälle &amp; Verschiebungen</span>
+              <input type="checkbox" data-widget-key="alerts" checked>
+            </label>
+            <label class="switch-row">
+              <span>Prüfungen (nächste 7 Tage)</span>
+              <input type="checkbox" data-widget-key="exams" checked>
+            </label>
+            <label class="switch-row">
+              <span>Nächste Lektion</span>
+              <input type="checkbox" data-widget-key="nextLesson" checked>
+            </label>
+            <label class="switch-row">
+              <span>Offene Absenzen</span>
+              <input type="checkbox" data-widget-key="absences" checked>
+            </label>
+            <label class="switch-row">
+              <span>Neue Noten</span>
+              <input type="checkbox" data-widget-key="newGrades">
+            </label>
+            <label class="switch-row">
+              <span>Notenschnitt anzeigen</span>
+              <input type="checkbox" data-widget-key="average">
+            </label>
           </div>
-          <div class="spotlight-copy">
-            <h2>Noten, Trends &amp; Zeugnis im Griff</h2>
-            <p>Verstehe auf einen Blick, wie sich deine Leistungen über das Semester entwickeln – und rechne Szenarien durch, bevor die nächste Prüfung ansteht.</p>
-            <ul class="check-list">
-              <li><span class="check-dot">✓</span><span><strong>Was-wäre-wenn-Rechner:</strong> Fiktive Note testen oder direkt die benötigte Note für dein Wunschergebnis berechnen.</span></li>
-              <li><span class="check-dot">✓</span><span><strong>Verlauf-Sparkline:</strong> Zeigt pro Fach sofort, ob deine Tendenz steigt oder sinkt.</span></li>
-              <li><span class="check-dot">✓</span><span><strong>Eigene Noten &amp; MU+BG:</strong> Ergänze fehlende Prüfungen lokal und kombiniere Musik + BG zu einer Zeugnisnote.</span></li>
-              <li><span class="check-dot">✓</span><span><strong>Zwischenzeugnis-PDF:</strong> Sauberes A4-PDF direkt auf dem iPhone generieren und teilen.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-soft">
-      <div class="container">
-        <div class="spotlight reverse reveal">
-          <div class="spotlight-copy">
-            <h2>SBB live &amp; Widgets nach deinem Stil</h2>
-            <p>Ob schnelles Umsteigen am Bellevue oder ein ruhiger Home-Bildschirm ohne Notendruck: MyGymi passt sich deinem Alltag an.</p>
-            <ul class="check-list">
-              <li><span class="check-dot">✓</span><span><strong>Echte Tram-, Bus- &amp; Zugdaten:</strong> Über search.ch inklusive Haltekante, Verspätung, Ausfall-Warnung und allen Zwischenhalten.</span></li>
-              <li><span class="check-dot">✓</span><span><strong>Umschaltbare Abfahrtstafel:</strong> Wechsel mit einem Tippen zwischen deiner Verbindung und allen Live-Abfahrten ab der Starthaltestelle.</span></li>
-              <li><span class="check-dot">✓</span><span><strong>Widget-Schalter in den Einstellungen:</strong> Jede Kategorie lässt sich einzeln ein- oder ausschalten – Noten sind standardmässig ausgeblendet.</span></li>
-            </ul>
-          </div>
-          <div class="spotlight-media">
-            <img src="assets/images/feature-widget-sbb-preview.png" alt="Anpassbares iOS Widget und live search.ch SBB Abfahrtstafel" width="1400" height="920" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="privacy-band">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>100 % lokal. Null eigene Server.</h2>
-          <p>Deine Schuldaten gehören dir allein – nicht einem fremden Backend.</p>
-        </div>
-        <div class="privacy-grid">
-          <div class="glass-card reveal">
-            <h3>Direkte Verbindung</h3>
-            <p>Dein iPhone kommuniziert direkt per verschlüsseltem HTTPS mit dem offiziellen Schulportal (in2.tam.ch / intranet.tam.ch) und search.ch.</p>
-          </div>
-          <div class="glass-card reveal">
-            <h3>iOS-Keychain</h3>
-            <p>Sitzungs-Token und Cookies werden ausschliesslich im geschützten Keychain auf deinem iPhone gespeichert und nie an Dritte übertragen.</p>
-          </div>
-          <div class="glass-card reveal">
-            <h3>Kein Tracking</h3>
-            <p>Keine Werbung, keine Analyse-SDKs, kein Benutzerkonto bei MyGymi. Alle Daten lassen sich mit einem Tippen vollständig löschen.</p>
+          <div class="widget-stage">
+            <div id="widget-preview" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="widget-caption">Live-Vorschau · Prioritätslogik wie auf dem iPhone</div>
           </div>
         </div>
       </div>
@@ -188,34 +108,24 @@
 
     <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <h2>In 1 Minute starten</h2>
-          <p>Aktuell als kostenlose Beta für iPhone (ab iOS 17) über Apple TestFlight verfügbar.</p>
+        <div class="section-head">
+          <h2>So läuft es im Alltag</h2>
+          <p>Gebaut als unabhängiges Schülerprojekt – ohne eigene Server und ohne Tracking.</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="card reveal">
-            <div class="step-num">01</div>
-            <h3>TestFlight laden</h3>
-            <p>Installiere die kostenlose Apple TestFlight-App aus dem App Store auf deinem iPhone.</p>
+        <div class="fact-grid">
+          <div class="fact-card">
+            <h3>1. Lokal im iOS-Keychain</h3>
+            <p>Du meldest dich direkt am Portal deiner Schule (<code>in2.tam.ch</code>) an. Tokens bleiben verschlüsselt auf deinem iPhone und werden still erneuert, damit du dich nicht ständig neu einloggen musst.</p>
           </div>
-          <div class="card reveal">
-            <div class="step-num">02</div>
-            <h3>Beta beitreten</h3>
-            <p>Öffne den Einladungslink und lade MyGymi direkt über TestFlight herunter.</p>
+          <div class="fact-card">
+            <h3>2. SBB live über search.ch</h3>
+            <p>Hinterlege Zuhause und Schule einmal in den Einstellungen: Tram, Bus und S-Bahn inkl. Kante, Gleis, Verspätung und umschaltbarer Abfahrtstafel.</p>
           </div>
-          <div class="card reveal">
-            <div class="step-num">03</div>
-            <h3>Einloggen &amp; loslegen</h3>
-            <p>Melde dich mit deinem regulären KSH- oder KZO-Intranet-Login an – fertig.</p>
+          <div class="fact-card">
+            <h3>3. Beta testen in 1 Minute</h3>
+            <p>Kostenlose <a href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">Apple TestFlight</a>-App laden, Link öffnen, fertig. Feedback oder Bugs gerne direkt an <a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a>.</p>
           </div>
-        </div>
-
-        <div class="cta-row reveal">
-          <a class="btn btn-primary" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">
-            Beta via TestFlight öffnen
-          </a>
-          <a class="btn btn-secondary" href="mailto:mark@sklyar.ch">Feedback an mark@sklyar.ch</a>
         </div>
       </div>
     </section>
@@ -226,11 +136,11 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="34" height="34">
+            <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="30" height="30">
             <span>MyGymi</span>
           </a>
-          <p style="margin: 12px 0 0; color: var(--text-secondary); font-size: 0.93rem; max-width: 360px;">
-            Unabhängige iOS-App für Schülerinnen und Schüler der KSH &amp; KZO (TAM-Intranet). Keine offizielle App der Schulen oder des Kantons Zürich.
+          <p style="margin: 10px 0 0; color: var(--text-secondary); font-size: 0.9rem; max-width: 360px;">
+            Privates Schülerprojekt für KSH &amp; KZO (TAM-Intranet). Keine offizielle App der Schulen oder des Kantons Zürich.
           </p>
         </div>
         <div>
