@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support &amp; FAQ – MyGymi</title>
-  <meta name="description" content="Hilfe, häufige Fragen und direkter Kontakt zu MyGymi für iOS (KSH &amp; KZO).">
+  <title>Support &amp; FAQ – MyGymi (iOS &amp; Android)</title>
+  <meta name="description" content="Hilfe, häufige Fragen zur iOS-TestFlight-Beta und Android-APK sowie direkter Kontakt zu MyGymi (KSH &amp; KZO).">
   <link rel="icon" type="image/png" href="../assets/images/mygymi-logo.png">
   <link rel="apple-touch-icon" href="../assets/images/mygymi-logo.png">
   <link rel="stylesheet" href="../assets/style.css">
@@ -13,11 +13,12 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="/">
-        <img src="../assets/images/mygymi-logo.png" alt="MyGymi Logo" width="34" height="34">
+        <img src="../assets/images/mygymi-logo.png" alt="MyGymi Logo" width="30" height="30">
         <span>MyGymi</span>
       </a>
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
         <a href="/">Startseite</a>
+        <a href="/#download">Download</a>
         <a class="active" href="/support">Support &amp; FAQ</a>
         <a href="/datenschutz">Datenschutz</a>
         <a href="/impressum">Impressum</a>
@@ -25,7 +26,7 @@
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
-        <a class="btn btn-primary btn-sm" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">Beta testen</a>
+        <a class="btn btn-primary btn-sm" href="/#download">App laden</a>
         <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -37,18 +38,19 @@
     <section class="page-hero">
       <div class="container">
         <h1>Support &amp; FAQ</h1>
-        <p>Schnelle Antworten zur MyGymi-App sowie direkter Kontakt für Fehlermeldungen und Ideen.</p>
+        <p>Schnelle Antworten zu MyGymi für iOS und Android sowie direkter Kontakt für Fehlermeldungen und Ideen.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container legal-wrap">
-        <div class="legal-card reveal">
+        <div class="legal-card">
           <h2>Direkter Kontakt</h2>
-          <p>Du hast einen Fehler entdeckt, ein Feature fehlt oder deine Schule nutzt ebenfalls das TAM-Intranet? Schreib mir gerne direkt – oder sende Screenshots über Apple TestFlight.</p>
-          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
+          <p>Du hast einen Fehler entdeckt, ein Feature fehlt oder deine Schule nutzt ebenfalls das TAM-Intranet? Schreib mir gerne direkt – oder sende Feedback über Apple TestFlight.</p>
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
             <a class="btn btn-primary btn-sm" href="mailto:mark@sklyar.ch?subject=MyGymi%20Support">E-Mail an mark@sklyar.ch</a>
-            <a class="btn btn-secondary btn-sm" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">TestFlight öffnen</a>
+            <a class="btn btn-secondary btn-sm" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">iOS TestFlight</a>
+            <a class="btn btn-secondary btn-sm" href="/download/MyGymi.apk" download>Android APK</a>
           </div>
         </div>
 
@@ -57,7 +59,12 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Welche Geräte werden unterstützt?</summary>
-            <p>MyGymi ist eine native iOS-App für das iPhone und benötigt <strong>iOS 17 oder neuer</strong>. Für die Beta brauchst du ausserdem die kostenlose Apple TestFlight-App aus dem App Store.</p>
+            <p>MyGymi gibt es nativ für <strong>iPhone (ab iOS 17)</strong> über Apple TestFlight sowie für <strong>Android (ab Android 8.0)</strong> direkt als signierte APK über <a href="/#download">mygymi.ch</a>.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Wie installiere ich die Android-APK?</summary>
+            <p>Lade <a href="/download/MyGymi.apk" download>MyGymi.apk</a> direkt auf dein Android-Handy, tippe nach dem Download auf die Datei und erlaube einmalig <em>«Apps aus dieser Quelle installieren»</em>. Die APK ist kryptografisch signiert, sodass spätere Updates deine gespeicherten Daten behalten.</p>
           </details>
 
           <details class="faq-item">
@@ -67,7 +74,7 @@
 
           <details class="faq-item">
             <summary>Sind meine Login-Daten sicher?</summary>
-            <p>Ja. Du meldest dich direkt über die offizielle Login-Seite des Schulportals (<code>in2.tam.ch</code> / <code>intranet.tam.ch</code>) an. Sitzungs-Token und Cookies werden ausschliesslich lokal im verschlüsselten <strong>iOS-Keychain</strong> gespeichert und niemals an Server von MyGymi übertragen.</p>
+            <p>Ja. Du meldest dich auf beiden Plattformen direkt über die offizielle Login-Seite des Schulportals (<code>in2.tam.ch</code> / <code>intranet.tam.ch</code>) an. Sitzungs-Token und Cookies werden ausschliesslich lokal im verschlüsselten <strong>iOS-Keychain</strong> bzw. <strong>Android-Keystore</strong> gespeichert und niemals an Server von MyGymi übertragen.</p>
           </details>
 
           <details class="faq-item">
@@ -87,7 +94,7 @@
 
           <details class="faq-item">
             <summary>Wie lösche ich alle gespeicherten Daten?</summary>
-            <p>Öffne in der App <strong>Einstellungen → Abmelden &amp; Cache löschen</strong> oder deinstalliere die App vollständig vom iPhone.</p>
+            <p>Öffne in der App <strong>Einstellungen → Abmelden &amp; Cache löschen</strong> oder deinstalliere die App vollständig von deinem Gerät.</p>
           </details>
         </div>
       </div>
@@ -99,17 +106,18 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="/">
-            <img src="../assets/images/mygymi-logo.png" alt="MyGymi Logo" width="34" height="34">
+            <img src="../assets/images/mygymi-logo.png" alt="MyGymi Logo" width="30" height="30">
             <span>MyGymi</span>
           </a>
-          <p style="margin: 12px 0 0; color: var(--text-secondary); font-size: 0.93rem; max-width: 360px;">
-            Unabhängige iOS-App für Schülerinnen und Schüler der KSH &amp; KZO (TAM-Intranet). Keine offizielle App der Schulen oder des Kantons Zürich.
+          <p style="margin: 10px 0 0; color: var(--text-secondary); font-size: 0.9rem; max-width: 360px;">
+            Privates Schülerprojekt für KSH &amp; KZO (iOS &amp; Android). Keine offizielle App der Schulen oder des Kantons Zürich.
           </p>
         </div>
         <div>
           <h4>App &amp; Hilfe</h4>
           <ul class="footer-links">
-            <li><a href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">Beta testen (TestFlight)</a></li>
+            <li><a href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">iOS Beta (TestFlight)</a></li>
+            <li><a href="/download/MyGymi.apk" download>Android APK laden</a></li>
             <li><a href="/support">Support &amp; FAQ</a></li>
             <li><a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a></li>
           </ul>

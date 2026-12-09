@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyGymi – KSH &amp; KZO Intranet-App für iOS</title>
-  <meta name="description" content="MyGymi ist die iPhone-App für das TAM-Intranet (KSH &amp; KZO): Noten, Was-wäre-wenn-Rechner, Stundenplan, Prüfungen, Absenzen, SBB live und anpassbare Widgets.">
-  <meta property="og:title" content="MyGymi – KSH &amp; KZO Intranet-App für iOS">
-  <meta property="og:description" content="Noten, Stundenplan, Prüfungen, Absenzen, SBB live und anpassbare Widgets direkt auf dem iPhone.">
+  <title>MyGymi – KSH &amp; KZO Intranet-App für iOS &amp; Android</title>
+  <meta name="description" content="MyGymi ist die App für das TAM-Intranet (KSH &amp; KZO) für iOS und Android: Noten, Was-wäre-wenn-Rechner, Stundenplan, Prüfungen, Absenzen, live SBB-Abfahrten und anpassbare Widgets.">
+  <meta property="og:title" content="MyGymi – KSH &amp; KZO Intranet-App für iOS &amp; Android">
+  <meta property="og:description" content="Noten, Stundenplan, Prüfungen, Absenzen, live SBB-Abfahrten und anpassbare Widgets für iPhone &amp; Android.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mygymi.ch/">
   <meta property="og:image" content="https://mygymi.ch/assets/images/mygymi-logo.png">
@@ -23,6 +23,7 @@
       </a>
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
         <a class="active" href="/">Startseite</a>
+        <a href="#download">Download</a>
         <a href="/support">Support &amp; FAQ</a>
         <a href="/datenschutz">Datenschutz</a>
         <a href="/impressum">Impressum</a>
@@ -30,7 +31,7 @@
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
-        <a class="btn btn-primary btn-sm" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">TestFlight</a>
+        <a class="btn btn-primary btn-sm" href="#download">App laden</a>
         <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -42,23 +43,43 @@
     <section class="hero-split">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="hero-tag">iPhone-App für KSH &amp; KZO · Öffentliche Beta</span>
-          <h1>Dein Schul-Intranet als native iOS-App.</h1>
-          <p>Noten mit Was-wäre-wenn-Rechner, Stundenplan mit Lehrpersonen- &amp; Klassenfilter, Prüfungen, offene Absenzen und live SBB-Abfahrten – ohne jedes Mal die Web-Ansicht neu zu laden.</p>
+          <div class="live-pill">
+            <span class="live-dot"></span>
+            <span>KSH &amp; KZO · Live-Demo mit echten search.ch-Daten</span>
+          </div>
+          <h1>Schul-Intranet.<br>Schnell statt mühsam.</h1>
+          <p>Noten mit Was-wäre-wenn-Rechner, Stundenplan mit Klassen- &amp; Lehrerfilter, Prüfungen, offene Absenzen und live SBB-Abfahrten in einer nativen App für iOS und Android.</p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">
-              Über TestFlight laden
+              iOS Beta (TestFlight)
             </a>
-            <a class="btn btn-secondary" href="#widget-demo">Widget ausprobieren</a>
+            <a class="btn btn-secondary" href="download/MyGymi.apk" download>
+              Android (.apk) laden
+            </a>
           </div>
           <div class="hero-meta">
-            Ab iOS 17 · Kostenlos · Login bleibt lokal im iOS-Keychain
+            iOS 17+ &amp; Android 8+ · Kostenlos · Login bleibt lokal auf deinem Gerät
           </div>
         </div>
 
-        <div>
-          <div id="demo-phone" aria-label="Interaktive MyGymi iPhone-Demo"></div>
-          <div class="demo-hint">Interaktive Demo: Tabs antippen, SBB-Verbindung öffnen, Schieberegler bei «Noten» testen.</div>
+        <div id="phone-stage" class="phone-stage">
+          <button class="float-chip chip-left-top" type="button" data-chip-tab="stundenplan">
+            <span style="width:8px;height:8px;border-radius:50%;background:#EF4444;"></span>
+            <span>PH entfällt · 10:15</span>
+          </button>
+          <button class="float-chip chip-right-mid" type="button" data-chip-tab="heute">
+            <span style="width:8px;height:8px;border-radius:50%;background:#22C55E;"></span>
+            <span>SBB Live · KSH / KZO</span>
+          </button>
+          <button class="float-chip chip-left-bot" type="button" data-chip-tab="noten">
+            <span style="width:8px;height:8px;border-radius:50%;background:#3B82F6;"></span>
+            <span>Was-wäre-wenn: 5.5</span>
+          </button>
+
+          <div id="iphone-3d" class="iphone-3d">
+            <div id="demo-phone" aria-label="Interaktive MyGymi Live-Demo"></div>
+          </div>
+          <div class="demo-hint">Klick dich durch alle 4 Tabs · SBB-Abfahrten sind live von search.ch (KSH &amp; KZO umschaltbar).</div>
         </div>
       </div>
     </section>
@@ -100,7 +121,7 @@
 
           <div class="widget-stage">
             <div id="widget-preview" style="width:100%; display:flex; justify-content:center;"></div>
-            <div class="widget-caption">Live-Vorschau · Prioritätslogik wie auf dem iPhone</div>
+            <div class="widget-caption">Live-Vorschau · Prioritätslogik wie auf iPhone &amp; Android</div>
           </div>
         </div>
       </div>
@@ -109,22 +130,65 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>So läuft es im Alltag</h2>
-          <p>Gebaut als unabhängiges Schülerprojekt – ohne eigene Server und ohne Tracking.</p>
+          <h2>Wie MyGymi gebaut ist</h2>
+          <p>Direkte Verbindungen, verschlüsselte lokale Speicherung und echte Live-Daten – ohne eigenen Server dazwischen.</p>
         </div>
 
-        <div class="fact-grid">
-          <div class="fact-card">
-            <h3>1. Lokal im iOS-Keychain</h3>
-            <p>Du meldest dich direkt am Portal deiner Schule (<code>in2.tam.ch</code>) an. Tokens bleiben verschlüsselt auf deinem iPhone und werden still erneuert, damit du dich nicht ständig neu einloggen musst.</p>
+        <div class="pro-grid">
+          <div class="pro-card">
+            <h3>Kein Login-Stress</h3>
+            <p>Nach dem ersten Login speichert die App deinen OAuth-Token sicher lokal und erneuert abgelaufene Sessions still im Hintergrund, statt jedes Mal neu nach dem Passwort zu fragen.</p>
           </div>
-          <div class="fact-card">
-            <h3>2. SBB live über search.ch</h3>
-            <p>Hinterlege Zuhause und Schule einmal in den Einstellungen: Tram, Bus und S-Bahn inkl. Kante, Gleis, Verspätung und umschaltbarer Abfahrtstafel.</p>
+          <div class="pro-card">
+            <h3>Echte search.ch-Daten</h3>
+            <p>Tram, Bus und S-Bahn inklusive offizieller VBZ-Linienfarben, Haltekante/Gleis, Live-Verspätungen, Ausfällen und umschaltbarer Abfahrtstafel.</p>
           </div>
-          <div class="fact-card">
-            <h3>3. Beta testen in 1 Minute</h3>
-            <p>Kostenlose <a href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">Apple TestFlight</a>-App laden, Link öffnen, fertig. Feedback oder Bugs gerne direkt an <a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a>.</p>
+          <div class="pro-card">
+            <h3>100 % auf deinem Gerät</h3>
+            <p>Kein Backend, keine Werbung, kein Tracking. Zugangsdaten liegen im iOS-Keychain bzw. Android-Keystore und lassen sich mit einem Tippen komplett löschen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>App laden</h2>
+          <p>Kostenlose Beta für beide Plattformen – direkt installierbar in unter einer Minute.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <span class="platform-tag">iOS · iPhone (ab iOS 17)</span>
+            <h3>Über Apple TestFlight</h3>
+            <p>Native SwiftUI-App mit Home- &amp; Sperrbildschirm-Widgets, Hintergrund-Sync, Zwischenzeugnis-PDF und lokalem Keychain.</p>
+            <ol class="download-steps">
+              <li>Kostenlose <strong>TestFlight</strong>-App aus dem App Store laden.</li>
+              <li>Unten auf den Einladungslink tippen und MyGymi installieren.</li>
+              <li>Mit deinem regulären KSH- oder KZO-Intranet einloggen.</li>
+            </ol>
+            <div>
+              <a class="btn btn-primary" href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">
+                TestFlight öffnen
+              </a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <span class="platform-tag">Android · ab Android 8.0</span>
+            <h3>Direkt als signierte .apk laden</h3>
+            <p>Native Kotlin- &amp; Jetpack-Compose-App mit Keystore-Verschlüsselung, WorkManager-Sync, 72h-Prüfungserinnerung und Home-Widget.</p>
+            <ol class="download-steps">
+              <li>Auf <strong>MyGymi.apk laden</strong> tippen und Datei herunterladen.</li>
+              <li>Beim Öffnen einmalig <em>«Aus dieser Quelle zulassen»</em> bestätigen.</li>
+              <li>Installieren und direkt mit deinem Schul-Intranet anmelden.</li>
+            </ol>
+            <div>
+              <a class="btn btn-primary" href="download/MyGymi.apk" download>
+                MyGymi.apk herunterladen
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -146,7 +210,8 @@
         <div>
           <h4>App &amp; Hilfe</h4>
           <ul class="footer-links">
-            <li><a href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">Beta testen (TestFlight)</a></li>
+            <li><a href="https://testflight.apple.com/join/M3hafxhh" target="_blank" rel="noopener">iOS Beta (TestFlight)</a></li>
+            <li><a href="download/MyGymi.apk" download>Android APK laden</a></li>
             <li><a href="/support">Support &amp; FAQ</a></li>
             <li><a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a></li>
           </ul>
