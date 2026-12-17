@@ -1,11 +1,12 @@
 {
-  "id": "msg-1797530478",
-  "active": false,
-  "title": "Intranet-Wartung",
-  "body": "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten in MyGymi bleiben sichtbar.",
-  "style": "urgent",
+  "id": "msg-1797541955",
+  "active": true,
+  "title": "Hinweis",
+  "body": "Kurze Info an alle MyGymi-Nutzer.\nGerade wird an einem Update gearbeitet!",
+  "style": "info",
   "target": "both",
   "actionTitle": "",
   "actionURL": "",
-  "updatedAt": "2026-12-17T18:01:18.362Z"
+  "updatedAt": "2026-12-17T21:12:35.904Z",
+  "expiresAt": "2026-12-19T11:00:00.000Z"
 }
