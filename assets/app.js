@@ -732,4 +732,131 @@
     widgetToggles.forEach((el) => el.addEventListener("change", () => renderWidget(false)));
     renderWidget(false);
   }
+
+  // Broadcast Banner (reads /config/broadcast.json published from the iOS Admin-Center)
+  (function initBroadcastBanner() {
+    const DISMISS_KEY = "mygymi_web_dismissed_broadcast_id";
+
+    function resolveSafeUrl(rawUrl) {
+      if (typeof rawUrl !== "string") return null;
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return null;
+      if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+        return { href: trimmed, external: false };
+      }
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return { href: parsed.toString(), external: true };
+        }
+      } catch (_) {
+        return null;
+      }
+      return null;
+    }
+
+    const bucket = Math.floor(Date.now() / 60000);
+    fetch(`/config/broadcast.json?t=${bucket}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data !== "object") return;
+
+        const id = typeof data.id === "string" ? data.id.trim() : "";
+        const title = typeof data.title === "string" ? data.title.trim() : "";
+        const body = typeof data.body === "string" ? data.body.trim() : "";
+        const isMaintenance = data.maintenanceMode === true;
+        const isActive = data.active === true || isMaintenance;
+
+        if (!isActive || (!title && !body)) return;
+
+        if (!isMaintenance && id) {
+          try {
+            if (localStorage.getItem(DISMISS_KEY) === id) return;
+          } catch (_) {}
+        }
+
+        const rawStyle = typeof data.style === "string" ? data.style.toLowerCase() : "info";
+        const variant = isMaintenance
+          ? "urgent"
+          : (rawStyle === "warning" || rawStyle === "urgent" ? rawStyle : "info");
+        const badgeLabel = isMaintenance
+          ? "Wartung"
+          : (variant === "urgent" ? "Wichtig" : (variant === "warning" ? "Hinweis" : "Info"));
+
+        const banner = document.createElement("div");
+        banner.className = `broadcast-banner broadcast-banner--${variant}`;
+        banner.setAttribute("role", "region");
+        banner.setAttribute("aria-label", "Mitteilung");
+
+        const inner = document.createElement("div");
+        inner.className = "container broadcast-inner";
+
+        const content = document.createElement("div");
+        content.className = "broadcast-content";
+
+        const badge = document.createElement("span");
+        badge.className = "broadcast-badge";
+        badge.textContent = badgeLabel;
+        content.appendChild(badge);
+
+        if (title) {
+          const titleEl = document.createElement("strong");
+          titleEl.className = "broadcast-title";
+          titleEl.textContent = title;
+          content.appendChild(titleEl);
+        }
+
+        if (body) {
+          const bodyEl = document.createElement("span");
+          bodyEl.className = "broadcast-body";
+          bodyEl.textContent = body;
+          content.appendChild(bodyEl);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "broadcast-actions";
+
+        const safeUrl = resolveSafeUrl(data.actionURL);
+        if (safeUrl) {
+          const cta = document.createElement("a");
+          cta.className = "broadcast-cta";
+          cta.href = safeUrl.href;
+          cta.textContent = (typeof data.actionTitle === "string" && data.actionTitle.trim()) || "Mehr erfahren";
+          if (safeUrl.external) {
+            cta.target = "_blank";
+            cta.rel = "noopener noreferrer";
+          }
+          actions.appendChild(cta);
+        }
+
+        if (!isMaintenance) {
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "broadcast-close";
+          closeBtn.setAttribute("aria-label", "Hinweis schliessen");
+          closeBtn.textContent = "×";
+          closeBtn.addEventListener("click", () => {
+            banner.remove();
+            if (id) {
+              try {
+                localStorage.setItem(DISMISS_KEY, id);
+              } catch (_) {}
+            }
+          });
+          actions.appendChild(closeBtn);
+        }
+
+        inner.appendChild(content);
+        inner.appendChild(actions);
+        banner.appendChild(inner);
+
+        const navbar = document.querySelector(".navbar");
+        if (navbar && navbar.parentNode) {
+          navbar.parentNode.insertBefore(banner, navbar);
+        } else if (document.body) {
+          document.body.insertBefore(banner, document.body.firstChild);
+        }
+      })
+      .catch(() => {});
+  })();
 })();
