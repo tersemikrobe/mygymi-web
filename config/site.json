@@ -6,10 +6,10 @@
   "emergencyText": "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten in MyGymi bleiben sichtbar.",
   "themeSkin": "winter",
   "milestoneText": "",
-  "supportNotice": "dies ist ein test",
+  "supportNotice": "",
   "abEnabled": true,
-  "abHeadlineA": "TAM Intranet.\nDirekt als App.",
-  "abHeadlineB": "Dein Gymi-Alltag.\nEndlich schnell.",
+  "abHeadlineA": "TAM Intranet.Direkt als App.",
+  "abHeadlineB": "Dein Gymi-Alltag.Endlich schnell.",
   "testerCalloutEnabled": true,
   "testerCalloutText": "Deine Kanti fehlt noch? Melde dich über Support als Tester an.",
   "whatsNewPopup": {
