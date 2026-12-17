@@ -130,8 +130,11 @@
             <div class="admin-row">
               <span class="admin-pill admin-pill--ok">✓ Entsperrt (AES-GCM Tresor)</span>
               <span id="autolock-pill" class="admin-pill">Auto-Lock: 15:00</span>
+              <button id="btn-extend-lock" class="btn btn-secondary btn-sm" type="button" title="15 Min. verlängern">+15m</button>
             </div>
             <div class="admin-row">
+              <button id="btn-density" class="btn btn-secondary btn-sm" type="button">Kompakt</button>
+              <button id="btn-shortcuts" class="btn btn-secondary btn-sm" type="button">?</button>
               <button id="btn-cmdk" class="btn btn-secondary btn-sm" type="button">Befehle (⌘K)</button>
               <button id="btn-lock" class="btn btn-secondary btn-sm" type="button">Sperren</button>
               <button id="btn-reset-vault" class="btn btn-secondary btn-sm" type="button">Tresor löschen</button>
@@ -146,6 +149,8 @@
             <button class="admin-tab-btn" type="button" data-admin-tab="studio">Studio &amp; Growth</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="tickets">Tickets</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="marketing">Marketing &amp; QR</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="tools">Tools &amp; Rechner</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="system">System &amp; Live</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="mission">Dev &amp; Mission Control</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="security">Sicherheit &amp; Backup</button>
           </div>
@@ -410,8 +415,12 @@
           <div data-admin-pane="flags" hidden>
             <div class="admin-subcard">
               <h3>Remote Feature-Flags (<code>config/features.json</code>, #31)</h3>
-              <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-secondary);">Steuert, welche App-Module aktiv geschaltet sind.</p>
+              <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-secondary);">Steuert, welche Tabs und Module aktiv sind. Deaktivierte Bereiche zeigen in der iOS-App einen «Wartung»-Screen (ab iOS v1.0.1 / Build 16).</p>
               <div id="flags-grid" class="admin-dashboard-grid"></div>
+              <div class="admin-field" style="margin-top:12px;">
+                <label for="flags-maintenance-note">Optionaler Wartungs-Hinweis (wird bei deaktivierten Bereichen angezeigt)</label>
+                <input id="flags-maintenance-note" class="admin-input" type="text" placeholder="z. B. Kurze Anpassung am Intranet-Parser – gleich wieder da.">
+              </div>
               <button id="btn-save-flags" class="btn btn-primary btn-sm" type="button">Feature-Flags speichern</button>
             </div>
             <div class="admin-subcard" style="margin-bottom:0;">
@@ -500,6 +509,200 @@
               </div>
             </div>
             <div id="studio-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB: TOOLS & RECHNER (#62-#75) -->
+          <div data-admin-pane="tools" hidden>
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Schweizer Noten- &amp; Pluspunkte-Simulator (#62)</h3>
+                <div class="admin-field"><label for="u-grades">Noten (kommagetrennt, z. B. 5.5, 4.75, 3.5, 5.25)</label><input id="u-grades" class="admin-input" value="5.5, 4.75, 3.5, 5.25, 5.0"></div>
+                <button id="btn-calc-grades" class="btn btn-primary btn-sm" type="button">Berechnen</button>
+                <div id="u-grades-out" style="margin-top:8px; font-size:0.86rem; color:var(--text-secondary);"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Was-wäre-wenn-Prüfungsrechner (#63)</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div class="admin-field"><label for="u-w-cur">Aktueller Schnitt</label><input id="u-w-cur" class="admin-input" type="number" step="0.05" value="4.85"></div>
+                  <div class="admin-field"><label for="u-w-n">Anzahl Noten</label><input id="u-w-n" class="admin-input" type="number" value="4"></div>
+                  <div class="admin-field"><label for="u-w-target">Wunschschnitt</label><input id="u-w-target" class="admin-input" type="number" step="0.05" value="5.0"></div>
+                  <div class="admin-field"><label for="u-w-weight">Gewicht</label><input id="u-w-weight" class="admin-input" type="number" step="0.25" value="1"></div>
+                </div>
+                <button id="btn-calc-whatif" class="btn btn-primary btn-sm" type="button">Benötigte Note</button>
+                <div id="u-whatif-out" style="margin-top:8px; font-size:0.86rem; color:var(--text-secondary);"></div>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Stunden- &amp; Pausen-Countdown (#64)</h3>
+                <div id="u-bell-status" style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">Lade…</div>
+                <div id="u-bell-detail" style="font-size:0.84rem; color:var(--text-secondary);">Standard-Gymi-Raster (07:55–17:05)</div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Smart-Stapel-Widget-Vorschau (#66)</h3>
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <select id="u-widget-card" class="admin-select" style="flex:1;">
+                    <option value="0">1 · Übersicht</option>
+                    <option value="1">2 · Nächste Stunde &amp; Pause</option>
+                    <option value="2">3 · Noten &amp; Schnitt</option>
+                    <option value="3">4 · Prüfungen (7 Tage)</option>
+                    <option value="4">5 · Absenzen &amp; Ausfälle</option>
+                  </select>
+                </div>
+                <div id="u-widget-preview" style="padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--bg); font-size:0.86rem;"></div>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Entschuldigungs-PDF-Generator (#65)</h3>
+                <div class="admin-field"><label for="u-exc-name">Name &amp; Klasse</label><input id="u-exc-name" class="admin-input" placeholder="Vorname Nachname · W3a"></div>
+                <div class="admin-field"><label for="u-exc-date">Datum &amp; Grund</label><input id="u-exc-date" class="admin-input" placeholder="17.12.2026 · Arzttermin"></div>
+                <button id="btn-print-excuse" class="btn btn-primary btn-sm" type="button">Druckfertiges PDF öffnen</button>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Live ÖV-Verbindungs-Finder (<code>search.ch</code>, #71)</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <input id="u-ov-from" class="admin-input" value="Zürich HB">
+                  <input id="u-ov-to" class="admin-input" value="Zürich, Kantonsschule">
+                </div>
+                <button id="btn-find-route" class="btn btn-primary btn-sm" type="button" style="margin-top:8px;">Verbindungen suchen</button>
+                <div id="u-route-out" class="admin-item-list"></div>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>SHA-256 Admin-Passwort-Hash (#67)</h3>
+                <div class="admin-field"><label for="u-sha-in"><code>benutzer:passwort</code> für <code>Info.plist</code></label><input id="u-sha-in" class="admin-input" type="password" placeholder="admin:neuespasswort"></div>
+                <button id="btn-sha256" class="btn btn-primary btn-sm" type="button">SHA-256 berechnen &amp; kopieren</button>
+                <div id="u-sha-out" style="margin-top:8px; font-family:var(--font-mono); font-size:0.76rem; word-break:break-all; color:var(--text-secondary);"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Akzentfarben-Tester (#72)</h3>
+                <div class="admin-row">
+                  <input id="u-color-accent" type="color" value="#38BDF8">
+                  <button id="btn-apply-color" class="btn btn-secondary btn-sm" type="button">Testen</button>
+                  <button id="btn-reset-color" class="btn btn-secondary btn-sm" type="button">Zurücksetzen</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>JSON-Diff-Vergleicher (#68)</h3>
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <select id="u-diff-file" class="admin-select" style="flex:1;"><option value="config/broadcast.json">broadcast.json</option><option value="config/site.json">site.json</option><option value="config/features.json">features.json</option></select>
+                  <button id="btn-run-diff" class="btn btn-secondary btn-sm" type="button">Vergleichen</button>
+                </div>
+                <textarea id="u-diff-right" class="admin-textarea" rows="4" placeholder="Vergleichs-JSON hier einfügen…"></textarea>
+                <pre id="u-diff-out" style="margin:8px 0 0; font-size:0.76rem; color:var(--text-secondary); white-space:pre-wrap;"></pre>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Release-Notes-Vorschau (#69) &amp; Checkliste (#70)</h3>
+                <textarea id="u-rel-notes" class="admin-textarea" rows="3" placeholder="App Store What's New (max 4000 Zeichen)…"></textarea>
+                <div id="u-rel-count" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">0 / 4000</div>
+                <div id="u-checklist" class="admin-item-list"></div>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>URL-Decoder (#73) &amp; Base64 (#74)</h3>
+                <input id="u-codec-in" class="admin-input" placeholder="Text, URL oder Base64…" style="margin-bottom:8px;">
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <button id="btn-url-dec" class="btn btn-secondary btn-sm" type="button">URL Decode</button>
+                  <button id="btn-b64-enc" class="btn btn-secondary btn-sm" type="button">Base64 Enc</button>
+                  <button id="btn-b64-dec" class="btn btn-secondary btn-sm" type="button">Base64 Dec</button>
+                </div>
+                <div id="u-codec-out" style="font-family:var(--font-mono); font-size:0.8rem; word-break:break-all; color:var(--text-secondary);"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Zürcher Kanti- &amp; Fachkürzel (#75)</h3>
+                <input id="u-dict-q" class="admin-input" placeholder="Suche (z. B. GuSt, BG, KSH)…" style="margin-bottom:8px;">
+                <div id="u-dict-out" class="admin-item-list" style="max-height:170px; overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: SYSTEM & LIVE (#76-#90) -->
+          <div data-admin-pane="system" hidden>
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>GitHub Rate-Limit (#76) &amp; DNS-Check (#79)</h3>
+                <button id="btn-sys-checks" class="btn btn-primary btn-sm" type="button" style="margin-bottom:8px;">Jetzt prüfen</button>
+                <div id="u-rate-out" style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:6px;">–</div>
+                <div id="u-dns-out" style="font-size:0.84rem; color:var(--text-secondary);">–</div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Auto-Lock-Steuerung (#90)</h3>
+                <div class="admin-row">
+                  <button class="btn btn-secondary btn-sm" type="button" data-autolock-min="5">5 Min.</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-autolock-min="15">15 Min.</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-autolock-min="30">30 Min.</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-subcard" style="margin-top:16px;">
+              <h3>Geplante Broadcast-Entwürfe (<code>config/scheduled_broadcasts.json</code>, #78)</h3>
+              <div id="u-drafts-list" class="admin-item-list"></div>
+            </div>
+
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Konversions-Rechner (#80) &amp; 30-Tage-Prognose (#81)</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:8px;">
+                  <input id="u-conv-views" class="admin-input" type="number" value="300" title="Views">
+                  <input id="u-conv-clicks" class="admin-input" type="number" value="18" title="Klicks">
+                  <input id="u-conv-inst" class="admin-input" type="number" value="6" title="Installs">
+                </div>
+                <button id="btn-calc-growth" class="btn btn-primary btn-sm" type="button">Auswerten</button>
+                <div id="u-growth-out" style="margin-top:8px; font-size:0.84rem; color:var(--text-secondary);"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Hashtag-Mixer (#82) &amp; Hook-Generator (#83)</h3>
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <button id="btn-gen-tags" class="btn btn-secondary btn-sm" type="button">Hashtags mixen</button>
+                  <button id="btn-gen-hook" class="btn btn-primary btn-sm" type="button">Neuer Video-Hook</button>
+                </div>
+                <textarea id="u-social-out" class="admin-textarea" rows="3" readonly></textarea>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Schnell-Ticket erstellen (#84)</h3>
+                <input id="u-new-iss-t" class="admin-input" placeholder="Titel" style="margin-bottom:6px;">
+                <textarea id="u-new-iss-b" class="admin-textarea" rows="2" placeholder="Beschreibung" style="margin-bottom:8px;"></textarea>
+                <button id="btn-create-issue" class="btn btn-primary btn-sm" type="button">GitHub Issue erstellen</button>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Backup-Import (#89) &amp; Config-Reset (#85)</h3>
+                <input id="u-import-file" type="file" accept="application/json" style="margin-bottom:8px; width:100%;">
+                <div class="admin-row">
+                  <select id="u-reset-pick" class="admin-select" style="flex:1;"><option value="config/broadcast.json">broadcast.json</option><option value="config/features.json">features.json</option></select>
+                  <button id="btn-reset-cfg" class="btn btn-secondary btn-sm" type="button">Zurücksetzen</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Repo-Datei-Explorer (#77)</h3>
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <input id="u-tree-q" class="admin-input" style="flex:1;" placeholder="Filter (z. B. config/)…">
+                  <button id="btn-load-tree" class="btn btn-secondary btn-sm" type="button">Laden</button>
+                </div>
+                <div id="u-tree-list" class="admin-item-list" style="max-height:200px; overflow-y:auto;"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Browser-Speicher-Inspektor (#86)</h3>
+                <button id="btn-load-ls" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:8px;">Keys anzeigen</button>
+                <div id="u-ls-list" class="admin-item-list" style="max-height:200px; overflow-y:auto;"></div>
+              </div>
+            </div>
           </div>
 
           <!-- TAB: DEV & MISSION CONTROL (#51-#60) -->
@@ -691,9 +894,21 @@
     </div>
   </div>
 
+  <!-- Shortcuts Modal (#88) -->
+  <div id="shortcuts-modal" class="cmdk-backdrop" hidden>
+    <div class="cmdk-box" style="padding:18px;">
+      <h3 style="margin:0 0 10px;">Tastatur-Shortcuts</h3>
+      <p style="margin:0 0 8px; font-size:0.88rem;"><code>Cmd/Ctrl + K</code> · Befehlspalette öffnen</p>
+      <p style="margin:0 0 8px; font-size:0.88rem;"><code>1</code> bis <code>9</code> · Direkt zum Tab springen</p>
+      <p style="margin:0 0 14px; font-size:0.88rem;"><code>Esc</code> · Dialog schliessen</p>
+      <button id="btn-close-shortcuts" class="btn btn-primary btn-sm" type="button">Schliessen</button>
+    </div>
+  </div>
+
   <script src="../assets/qr.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/admin.js"></script>
   <script src="../assets/admin_pro.js"></script>
+  <script src="../assets/admin_ultra.js"></script>
 </body>
 </html>

@@ -13,17 +13,39 @@
 
   // #31 Remote Feature-Flags
   async function loadFlags() {
-    const res = await A().readRepoJSON("config/features.json", {
-      freeRooms: true, studentIdCard: true, homework: true, liveTransit: true, gradeWhatIf: true, absencesPdf: true
+    const defaults = {
+      timetable: true,
+      grades: true,
+      absences: true,
+      freeRooms: true,
+      studentIdCard: true,
+      homework: true,
+      liveTransit: true,
+      gradeWhatIf: true,
+      absencesPdf: true,
+      maintenanceNote: ""
+    };
+    const res = await A().readRepoJSON("config/features.json", defaults);
+    const raw = res.data || {};
+    featuresData = { ...defaults, ...raw };
+    Object.keys(defaults).forEach((k) => {
+      if (k === "maintenanceNote") {
+        featuresData[k] = typeof featuresData[k] === "string" ? featuresData[k] : "";
+      } else {
+        featuresData[k] = featuresData[k] !== false;
+      }
     });
-    featuresData = res.data || {};
+
     const labels = {
+      timetable: "Tab: Stundenplan",
+      grades: "Tab: Noten",
+      absences: "Tab: Absenzen",
       freeRooms: "Freie Schulzimmer",
       studentIdCard: "Digitaler Legi (QR)",
       homework: "Hausaufgaben-Tracker",
       liveTransit: "Live SBB/ZVV-ÖV",
       gradeWhatIf: "Was-wäre-wenn-Notenrechner",
-      absencesPdf: "Absenzen & PDF-Export"
+      absencesPdf: "Absenzen PDF-Export"
     };
     const box = $("flags-grid");
     if (!box) return;
@@ -41,6 +63,9 @@
       card.appendChild(sp);
       box.appendChild(card);
     });
+    if ($("flags-maintenance-note")) {
+      $("flags-maintenance-note").value = featuresData.maintenanceNote || "";
+    }
   }
 
   $("btn-save-flags").addEventListener("click", async () => {
@@ -48,6 +73,9 @@
     btn.disabled = true;
     A().setStatus($("flags-status"), "Speichere Feature-Flags…", "");
     try {
+      if ($("flags-maintenance-note")) {
+        featuresData.maintenanceNote = $("flags-maintenance-note").value.trim();
+      }
       await A().writeRepoJSON("config/features.json", featuresData, "chore: update remote feature flags");
       A().audit("Feature-Flags gespeichert");
       A().setStatus($("flags-status"), "Feature-Flags gespeichert.", "ok");

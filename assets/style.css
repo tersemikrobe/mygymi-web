@@ -1457,3 +1457,49 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
   background: var(--surface-muted);
   outline: none;
 }
+
+/* Global Toast Pop-ups (#61) & Compact Mode (#87) */
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: grid;
+  gap: 10px;
+  max-width: 380px;
+  width: calc(100vw - 40px);
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  cursor: pointer;
+  animation: toastSlideIn 0.2s ease-out;
+}
+
+.toast-item--ok { border-left-color: #22C55E; }
+.toast-item--err { border-left-color: #EF4444; }
+.toast-item--warn { border-left-color: #F59E0B; }
+.toast-item--info { border-left-color: #38BDF8; }
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.admin-compact .admin-subcard { padding: 11px; margin-bottom: 10px; }
+.admin-compact .admin-field { margin-bottom: 8px; }
+.admin-compact .admin-item-row { padding: 8px 10px; }

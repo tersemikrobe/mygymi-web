@@ -11,6 +11,7 @@
 
   let sessionPat = "";
   let sessionPassword = "";
+  let autoLockMinutes = 15;
   let autoLockSeconds = 900;
   let autoLockTimer = null;
   let activeIssueState = "open";
@@ -52,8 +53,36 @@
   function utf8ToBase64(str) { return bytesToBase64(new TextEncoder().encode(str)); }
   function base64ToUtf8(b64) { return new TextDecoder().decode(base64ToBytes(b64)); }
 
+  function showToast(message, kind) {
+    if (!message) return;
+    let stack = document.getElementById("toast-stack");
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.id = "toast-stack";
+      stack.className = "toast-stack";
+      document.body.appendChild(stack);
+    }
+    const toast = document.createElement("div");
+    const clsKind = kind === "ok" ? "ok" : (kind === "err" ? "err" : (kind === "warn" ? "warn" : "info"));
+    toast.className = `toast-item toast-item--${clsKind}`;
+    const txt = document.createElement("span");
+    txt.textContent = message;
+    const close = document.createElement("span");
+    close.textContent = "×";
+    close.style.cssText = "opacity:0.6; font-weight:700; flex-shrink:0;";
+    toast.appendChild(txt);
+    toast.appendChild(close);
+    toast.addEventListener("click", () => toast.remove());
+    stack.appendChild(toast);
+    while (stack.children.length > 4) stack.firstElementChild.remove();
+    setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3800);
+  }
+
   function setStatus(el, msg, kind) {
-    if (!el) return;
+    if (!el) {
+      if (msg) showToast(msg, kind);
+      return;
+    }
     if (!msg) {
       el.textContent = "";
       el.className = "admin-status";
@@ -61,6 +90,7 @@
     }
     el.textContent = msg;
     el.className = "admin-status visible" + (kind ? " admin-status--" + kind : "");
+    showToast(msg, kind);
   }
 
   function readVault() {
@@ -206,7 +236,7 @@
 
   // Auto-Lock
   function resetAutoLock() {
-    autoLockSeconds = 900;
+    autoLockSeconds = autoLockMinutes * 60;
   }
   function startAutoLockLoop() {
     clearInterval(autoLockTimer);
@@ -218,7 +248,7 @@
       const s = Math.max(0, autoLockSeconds) % 60;
       if (autoLockPill) autoLockPill.textContent = `Auto-Lock: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       if (autoLockSeconds <= 0) {
-        setStatus(authStatus, "Automatisch nach 15 Min. Inaktivität gesperrt.", "");
+        setStatus(authStatus, `Automatisch nach ${autoLockMinutes} Min. Inaktivität gesperrt.`, "warn");
         showAuthMode(readVault() ? "unlock" : "setup");
       }
     }, 1000);
@@ -264,6 +294,9 @@
     bootAdminData();
     if (window.MyGymiAdminPro && typeof window.MyGymiAdminPro.onUnlock === "function") {
       window.MyGymiAdminPro.onUnlock();
+    }
+    if (window.MyGymiAdminUltra && typeof window.MyGymiAdminUltra.onUnlock === "function") {
+      window.MyGymiAdminUltra.onUnlock();
     }
   }
 
@@ -340,6 +373,9 @@
     if (target === "security") loadTokenStatus();
     if (window.MyGymiAdminPro && typeof window.MyGymiAdminPro.onTab === "function") {
       window.MyGymiAdminPro.onTab(target);
+    }
+    if (window.MyGymiAdminUltra && typeof window.MyGymiAdminUltra.onTab === "function") {
+      window.MyGymiAdminUltra.onTab(target);
     }
   }
   document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
@@ -991,6 +1027,16 @@
     decryptWithPassword: decryptVault,
     base64ToUtf8: base64ToUtf8,
     setStatus: setStatus,
+    toast: showToast,
+    setAutoLockMinutes: function (mins) {
+      autoLockMinutes = Math.max(1, Math.min(120, Number(mins) || 15));
+      resetAutoLock();
+      showToast(`Auto-Lock auf ${autoLockMinutes} Min. gestellt.`, "ok");
+    },
+    extendAutoLock: function (extraSec) {
+      autoLockSeconds += (Number(extraSec) || 900);
+      showToast("Session um 15 Minuten verlängert.", "ok");
+    },
     switchTab: switchAdminTab,
     lockNow: () => {
       setStatus(authStatus, "Admin-Bereich gesperrt.", "");
