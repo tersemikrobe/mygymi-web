@@ -106,12 +106,16 @@
     return fetch(url, Object.assign({}, o, { headers: headers, cache: "no-store" }));
   }
 
+  const knownShas = {};
+  let writeChain = Promise.resolve();
+
   async function readRepoJSON(path, fallback) {
     try {
       const res = await ghFetch(CONTENTS_BASE + path + "?ref=main&t=" + Date.now());
       if (res.ok) {
         const obj = await res.json();
         if (obj && typeof obj.content === "string") {
+          if (obj.sha && !knownShas[path]) knownShas[path] = obj.sha;
           return { data: JSON.parse(base64ToUtf8(obj.content)), sha: obj.sha || null };
         }
       }
@@ -123,33 +127,81 @@
     return { data: fallback, sha: null };
   }
 
-  async function writeRepoJSON(path, dataObj, commitMessage) {
-    if (!sessionPat) throw new Error("Sitzung gesperrt.");
-    let sha = null;
-    const getRes = await ghFetch(CONTENTS_BASE + path + "?ref=main&t=" + Date.now());
-    if (getRes.ok) {
-      const getObj = await getRes.json();
-      sha = getObj.sha || null;
-    } else if (getRes.status !== 404) {
-      throw new Error("GitHub GET HTTP " + getRes.status + ": " + (await getRes.text()));
+  async function fetchAuthoritativeSha(path) {
+    try {
+      const cRes = await ghFetch(REPO_API + "/commits/main?t=" + Date.now());
+      if (cRes.ok) {
+        const cObj = await cRes.json();
+        const treeSha = cObj && cObj.commit && cObj.commit.tree && cObj.commit.tree.sha;
+        if (treeSha) {
+          const tRes = await ghFetch(REPO_API + "/git/trees/" + treeSha + "?recursive=1&t=" + Date.now());
+          if (tRes.ok) {
+            const tObj = await tRes.json();
+            const match = (tObj.tree || []).find((item) => item.path === path);
+            if (match && match.sha) return match.sha;
+          }
+        }
+      }
+    } catch (_) {}
+
+    const gRes = await ghFetch(CONTENTS_BASE + path + "?ref=main&t=" + Date.now());
+    if (gRes.ok) {
+      const gObj = await gRes.json();
+      return gObj.sha || null;
     }
+    if (gRes.status === 404) return null;
+    throw new Error("GitHub GET HTTP " + gRes.status + ": " + (await gRes.text()));
+  }
 
-    const payload = {
-      message: commitMessage,
-      content: utf8ToBase64(JSON.stringify(dataObj, null, 2) + "\n"),
-      branch: "main"
-    };
-    if (sha) payload.sha = sha;
+  function writeRepoBase64(path, base64Content, commitMessage) {
+    const task = writeChain.then(async () => {
+      if (!sessionPat) throw new Error("Sitzung gesperrt.");
+      let sha = knownShas[path] || (await fetchAuthoritativeSha(path));
 
-    const putRes = await ghFetch(CONTENTS_BASE + path, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const payload = {
+          message: commitMessage,
+          content: base64Content,
+          branch: "main"
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await ghFetch(CONTENTS_BASE + path, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (putRes.ok) {
+          const okObj = await putRes.json();
+          if (okObj && okObj.content && okObj.content.sha) {
+            knownShas[path] = okObj.content.sha;
+          }
+          return okObj;
+        }
+
+        const errText = await putRes.text();
+        if (putRes.status === 409 && attempt < 2) {
+          const m = errText.match(/is at ([0-9a-f]{40})/i);
+          if (m && m[1]) {
+            sha = m[1];
+          } else {
+            await new Promise((r) => setTimeout(r, 350));
+            sha = await fetchAuthoritativeSha(path);
+          }
+          continue;
+        }
+
+        throw new Error("GitHub PUT HTTP " + putRes.status + ": " + errText);
+      }
+      throw new Error("GitHub PUT HTTP 409: Konflikt konnte nicht aufgelöst werden.");
     });
-    if (!putRes.ok) {
-      throw new Error("GitHub PUT HTTP " + putRes.status + ": " + (await putRes.text()));
-    }
-    return putRes.json();
+    writeChain = task.catch(() => {});
+    return task;
+  }
+
+  function writeRepoJSON(path, dataObj, commitMessage) {
+    return writeRepoBase64(path, utf8ToBase64(JSON.stringify(dataObj, null, 2) + "\n"), commitMessage);
   }
 
   // Auto-Lock
@@ -934,17 +986,7 @@
     ghFetch: ghFetch,
     readRepoJSON: readRepoJSON,
     writeRepoJSON: writeRepoJSON,
-    writeRepoBase64: async function (path, base64Content, commitMessage) {
-      if (!sessionPat) throw new Error("Sitzung gesperrt.");
-      let sha = null;
-      const g = await ghFetch(CONTENTS_BASE + path + "?ref=main&t=" + Date.now());
-      if (g.ok) { sha = (await g.json()).sha || null; }
-      const payload = { message: commitMessage, content: base64Content, branch: "main" };
-      if (sha) payload.sha = sha;
-      const p = await ghFetch(CONTENTS_BASE + path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      if (!p.ok) throw new Error("GitHub PUT HTTP " + p.status + ": " + (await p.text()));
-      return p.json();
-    },
+    writeRepoBase64: writeRepoBase64,
     encryptWithPassword: encryptVault,
     decryptWithPassword: decryptVault,
     base64ToUtf8: base64ToUtf8,

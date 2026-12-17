@@ -44,6 +44,8 @@
   }
 
   $("btn-save-flags").addEventListener("click", async () => {
+    const btn = $("btn-save-flags");
+    btn.disabled = true;
     A().setStatus($("flags-status"), "Speichere Feature-Flags…", "");
     try {
       await A().writeRepoJSON("config/features.json", featuresData, "chore: update remote feature flags");
@@ -51,6 +53,8 @@
       A().setStatus($("flags-status"), "Feature-Flags gespeichert.", "ok");
     } catch (e) {
       A().setStatus($("flags-status"), e.message, "err");
+    } finally {
+      btn.disabled = false;
     }
   });
 
@@ -248,6 +252,8 @@
   });
 
   $("btn-save-social").addEventListener("click", async () => {
+    const btn = $("btn-save-social");
+    btn.disabled = true;
     A().setStatus($("studio-status"), "Speichere Posting-Plan & Views…", "");
     try {
       await A().writeRepoJSON("config/social_plan.json", socialPlanData, "chore: update social plan and views");
@@ -255,6 +261,8 @@
       A().setStatus($("studio-status"), "Posting-Plan & Views gespeichert.", "ok");
     } catch (e) {
       A().setStatus($("studio-status"), e.message, "err");
+    } finally {
+      btn.disabled = false;
     }
   });
 
@@ -385,7 +393,9 @@
   }
   $("btn-raw-load").addEventListener("click", loadRawAndHistory);
   $("btn-raw-save").addEventListener("click", async () => {
+    const btn = $("btn-raw-save");
     const path = $("raw-file-pick").value;
+    btn.disabled = true;
     try {
       const parsed = JSON.parse($("raw-json-area").value);
       await A().writeRepoJSON(path, parsed, `chore: edit ${path} via raw JSON editor`);
@@ -393,6 +403,8 @@
       A().setStatus($("mission-status"), `${path} validiert & gespeichert.`, "ok");
     } catch (e) {
       A().setStatus($("mission-status"), e.message, "err");
+    } finally {
+      btn.disabled = false;
     }
   });
 
