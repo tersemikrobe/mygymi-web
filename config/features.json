@@ -5,7 +5,7 @@
   "freeRooms": true,
   "studentIdCard": true,
   "homework": true,
-  "liveTransit": true,
+  "liveTransit": false,
   "gradeWhatIf": false,
   "absencesPdf": true,
   "maintenanceNote": ""
