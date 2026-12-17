@@ -118,6 +118,15 @@
     :root[data-theme="dark"] .admin-status--err {
       color: #FCA5A5;
     }
+    .admin-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--brand-blue);
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -155,24 +164,53 @@
 
     <section class="section">
       <div class="container legal-wrap admin-grid">
-        <div class="legal-card">
-          <div class="admin-row" style="justify-content: space-between; margin-bottom: 12px;">
-            <h2 style="margin: 0;">1. GitHub Token (lokal im Browser)</h2>
-            <span id="pat-pill" class="admin-pill">Kein Token gespeichert</span>
-          </div>
-          <p style="margin-bottom: 12px;">Nutze ein Fine-grained Token nur für <code>mygymi-web</code> mit <code>Contents: Read and write</code>. Der Token bleibt ausschliesslich lokal in deinem Browser (<code>localStorage</code>).</p>
-          <div class="admin-field">
-            <label for="pat-input">GitHub Personal Access Token</label>
-            <input id="pat-input" class="admin-input" type="password" autocomplete="off" placeholder="github_pat_... oder ghp_...">
-          </div>
-          <div class="admin-row">
-            <button id="btn-save-pat" class="btn btn-primary btn-sm" type="button">Token speichern</button>
-            <button id="btn-clear-pat" class="btn btn-secondary btn-sm" type="button">Token löschen</button>
-          </div>
+        <div id="auth-gate" class="legal-card">
+          <form id="unlock-form" hidden>
+            <h2 style="margin-top: 0;">Admin-Login</h2>
+            <p style="margin-bottom: 14px;">Gib dein Admin-Passwort ein, um den lokal verschlüsselten Tresor auf diesem Gerät zu entsperren.</p>
+            <div class="admin-field">
+              <label for="unlock-password">Admin-Passwort</label>
+              <input id="unlock-password" class="admin-input" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="admin-row" style="justify-content: space-between;">
+              <button id="btn-unlock" class="btn btn-primary btn-sm" type="submit">Entsperren</button>
+              <button id="btn-switch-setup" class="admin-link-btn" type="button">Tresor zurücksetzen / Neues Token einrichten</button>
+            </div>
+          </form>
+
+          <form id="setup-form" hidden>
+            <h2 style="margin-top: 0;">Admin-Login · Ersteinrichtung</h2>
+            <p style="margin-bottom: 14px;">Kein Passwort im Code gespeichert. Gib einmalig dein GitHub PAT (mit Schreibrecht auf <code>mygymi-web</code>) ein und wähle dein persönliches Admin-Passwort für dieses Gerät.</p>
+            <div class="admin-field">
+              <label for="setup-pat">GitHub Personal Access Token (Fine-grained: <code>mygymi-web</code> -&gt; Contents Read/Write)</label>
+              <input id="setup-pat" class="admin-input" type="password" autocomplete="off" placeholder="github_pat_... oder ghp_..." required>
+            </div>
+            <div class="admin-field">
+              <label for="setup-password">Admin-Passwort festlegen (mind. 6 Zeichen)</label>
+              <input id="setup-password" class="admin-input" type="password" minlength="6" autocomplete="new-password" required>
+            </div>
+            <div class="admin-field">
+              <label for="setup-password-confirm">Admin-Passwort bestätigen</label>
+              <input id="setup-password-confirm" class="admin-input" type="password" minlength="6" autocomplete="new-password" required>
+            </div>
+            <div class="admin-row">
+              <button id="btn-setup" class="btn btn-primary btn-sm" type="submit">Verifizieren &amp; entsperren</button>
+            </div>
+          </form>
+
+          <div id="auth-status" class="admin-status" role="status"></div>
         </div>
 
-        <div class="legal-card">
-          <h2 style="margin-top: 0;">2. Nachricht bearbeiten</h2>
+        <div id="admin-panel" class="legal-card" hidden>
+          <div class="admin-row" style="justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+            <span class="admin-pill admin-pill--ok">✓ Entsperrt (AES-GCM Tresor)</span>
+            <div class="admin-row">
+              <button id="btn-lock" class="btn btn-secondary btn-sm" type="button">Sperren</button>
+              <button id="btn-reset-vault" class="btn btn-secondary btn-sm" type="button">Tresor löschen</button>
+            </div>
+          </div>
+
+          <h2 style="margin-top: 0;">Nachricht bearbeiten</h2>
           <div class="admin-presets">
             <button class="btn btn-secondary btn-sm" type="button" data-preset="update">Preset: Update</button>
             <button class="btn btn-secondary btn-sm" type="button" data-preset="wartung">Preset: Wartung</button>
@@ -261,13 +299,33 @@
   <script src="../assets/app.js"></script>
   <script>
     (function () {
-      const PAT_KEY = "mygymi_admin_github_pat";
-      const API_URL = "https://api.github.com/repos/tersemikrobe/mygymi-web/contents/config/broadcast.json";
+      const VAULT_KEY = "mygymi_admin_vault_v1";
+      const LEGACY_PAT_KEY = "mygymi_admin_github_pat";
+      const REPO_API_URL = "https://api.github.com/repos/tersemikrobe/mygymi-web";
+      const CONTENTS_API_URL = REPO_API_URL + "/contents/config/broadcast.json";
 
-      const patInput = document.getElementById("pat-input");
-      const patPill = document.getElementById("pat-pill");
-      const btnSavePat = document.getElementById("btn-save-pat");
-      const btnClearPat = document.getElementById("btn-clear-pat");
+      // Clean up any legacy plaintext PAT entry
+      try {
+        localStorage.removeItem(LEGACY_PAT_KEY);
+      } catch (_) {}
+
+      let sessionPat = "";
+
+      const authGate = document.getElementById("auth-gate");
+      const unlockForm = document.getElementById("unlock-form");
+      const setupForm = document.getElementById("setup-form");
+      const unlockPasswordInput = document.getElementById("unlock-password");
+      const setupPatInput = document.getElementById("setup-pat");
+      const setupPasswordInput = document.getElementById("setup-password");
+      const setupPasswordConfirmInput = document.getElementById("setup-password-confirm");
+      const btnUnlock = document.getElementById("btn-unlock");
+      const btnSetup = document.getElementById("btn-setup");
+      const btnSwitchSetup = document.getElementById("btn-switch-setup");
+      const authStatus = document.getElementById("auth-status");
+
+      const adminPanel = document.getElementById("admin-panel");
+      const btnLock = document.getElementById("btn-lock");
+      const btnResetVault = document.getElementById("btn-reset-vault");
 
       const fTitle = document.getElementById("b-title");
       const fBody = document.getElementById("b-body");
@@ -286,6 +344,15 @@
 
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
+        return bytesToBase64(bytes);
+      }
+
+      function base64ToUtf8(b64) {
+        const bytes = base64ToBytes(b64);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function bytesToBase64(bytes) {
         let binary = "";
         for (let i = 0; i < bytes.length; i++) {
           binary += String.fromCharCode(bytes[i]);
@@ -293,40 +360,121 @@
         return btoa(binary);
       }
 
-      function base64ToUtf8(b64) {
+      function base64ToBytes(b64) {
         const clean = b64.replace(/\s+/g, "");
         const binary = atob(clean);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) {
           bytes[i] = binary.charCodeAt(i);
         }
-        return new TextDecoder().decode(bytes);
+        return bytes;
       }
 
-      function getSavedPat() {
+      function setBoxStatus(el, text, kind) {
+        if (!text) {
+          el.textContent = "";
+          el.className = "admin-status";
+          return;
+        }
+        el.textContent = text;
+        el.className = "admin-status visible" + (kind ? " admin-status--" + kind : "");
+      }
+
+      function readVault() {
         try {
-          return (localStorage.getItem(PAT_KEY) || "").trim();
-        } catch (_) {
-          return "";
-        }
+          const raw = localStorage.getItem(VAULT_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.v === 1 && parsed.salt && parsed.iv && parsed.ct) {
+            return parsed;
+          }
+        } catch (_) {}
+        return null;
       }
 
-      function refreshPatUI() {
-        const pat = getSavedPat();
-        if (pat) {
-          patInput.value = pat;
-          patPill.textContent = "✓ Token lokal gespeichert";
-          patPill.classList.add("admin-pill--ok");
+      async function deriveAesKey(password, saltBytes) {
+        const baseKey = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(password),
+          { name: "PBKDF2" },
+          false,
+          ["deriveKey"]
+        );
+        return crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: saltBytes,
+            iterations: 100000,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function encryptVault(pat, password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveAesKey(password, salt);
+        const ctBuf = await crypto.subtle.encrypt(
+          { name: "AES-GCM", iv: iv },
+          key,
+          new TextEncoder().encode(pat)
+        );
+        return {
+          v: 1,
+          salt: bytesToBase64(salt),
+          iv: bytesToBase64(iv),
+          ct: bytesToBase64(new Uint8Array(ctBuf))
+        };
+      }
+
+      async function decryptVault(vault, password) {
+        const salt = base64ToBytes(vault.salt);
+        const iv = base64ToBytes(vault.iv);
+        const ct = base64ToBytes(vault.ct);
+        const key = await deriveAesKey(password, salt);
+        const ptBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: iv },
+          key,
+          ct
+        );
+        return new TextDecoder().decode(ptBuf);
+      }
+
+      function showAuthMode(mode) {
+        sessionPat = "";
+        adminPanel.hidden = true;
+        authGate.hidden = false;
+        setBoxStatus(publishStatus, "", "");
+        if (mode === "unlock") {
+          unlockForm.hidden = false;
+          setupForm.hidden = true;
+          unlockPasswordInput.value = "";
+          unlockPasswordInput.focus();
         } else {
-          patInput.value = "";
-          patPill.textContent = "Kein Token gespeichert";
-          patPill.classList.remove("admin-pill--ok");
+          unlockForm.hidden = true;
+          setupForm.hidden = false;
+          setupPatInput.value = "";
+          setupPasswordInput.value = "";
+          setupPasswordConfirmInput.value = "";
+          setupPatInput.focus();
         }
       }
 
-      function setStatus(text, kind) {
-        publishStatus.textContent = text;
-        publishStatus.className = "admin-status visible" + (kind ? " admin-status--" + kind : "");
+      function enterUnlockedState(pat) {
+        sessionPat = pat;
+        unlockPasswordInput.value = "";
+        setupPatInput.value = "";
+        setupPasswordInput.value = "";
+        setupPasswordConfirmInput.value = "";
+        setBoxStatus(authStatus, "", "");
+        authGate.hidden = true;
+        adminPanel.hidden = false;
+        renderPreview();
+        loadCurrentBroadcast();
       }
 
       function resolveSafeUrl(rawUrl) {
@@ -417,12 +565,11 @@
       }
 
       async function loadCurrentBroadcast() {
-        const pat = getSavedPat();
-        if (pat) {
+        if (sessionPat) {
           try {
-            const res = await fetch(API_URL + "?ref=main&t=" + Date.now(), {
+            const res = await fetch(CONTENTS_API_URL + "?ref=main&t=" + Date.now(), {
               headers: {
-                "Authorization": "Bearer " + pat,
+                "Authorization": "Bearer " + sessionPat,
                 "Accept": "application/vnd.github+json"
               },
               cache: "no-store"
@@ -470,24 +617,20 @@
       }
 
       async function publish(forceDeactivate) {
-        const pat = patInput.value.trim() || getSavedPat();
-        if (!pat) {
-          setStatus("Bitte zuerst oben ein GitHub Personal Access Token eingeben und speichern.", "err");
+        if (!sessionPat) {
+          showAuthMode(readVault() ? "unlock" : "setup");
+          setBoxStatus(authStatus, "Sitzung gesperrt. Bitte erneut entsperren.", "err");
           return;
         }
-        try {
-          localStorage.setItem(PAT_KEY, pat);
-          refreshPatUI();
-        } catch (_) {}
 
         btnPublish.disabled = true;
         btnDeactivate.disabled = true;
-        setStatus("Veröffentliche über GitHub API...", "");
+        setBoxStatus(publishStatus, "Veröffentliche über GitHub API...", "");
 
         try {
-          const getRes = await fetch(API_URL + "?ref=main&t=" + Date.now(), {
+          const getRes = await fetch(CONTENTS_API_URL + "?ref=main&t=" + Date.now(), {
             headers: {
-              "Authorization": "Bearer " + pat,
+              "Authorization": "Bearer " + sessionPat,
               "Accept": "application/vnd.github+json"
             },
             cache: "no-store"
@@ -517,10 +660,10 @@
             bodyPayload.sha = sha;
           }
 
-          const putRes = await fetch(API_URL, {
+          const putRes = await fetch(CONTENTS_API_URL, {
             method: "PUT",
             headers: {
-              "Authorization": "Bearer " + pat,
+              "Authorization": "Bearer " + sessionPat,
               "Accept": "application/vnd.github+json",
               "Content-Type": "application/json"
             },
@@ -534,39 +677,117 @@
 
           const nowStr = new Date().toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
           if (forceDeactivate) {
-            setStatus("Banner deaktiviert (" + nowStr + "). In ca. 1–2 Min. in App und Website aktiv.", "ok");
+            setBoxStatus(publishStatus, "Banner deaktiviert (" + nowStr + "). In ca. 1–2 Min. in App und Website aktiv.", "ok");
           } else {
-            setStatus("Erfolgreich veröffentlicht (" + nowStr + "). In ca. 1–2 Min. in App und auf mygymi.ch sichtbar.", "ok");
+            setBoxStatus(publishStatus, "Erfolgreich veröffentlicht (" + nowStr + "). In ca. 1–2 Min. in App und auf mygymi.ch sichtbar.", "ok");
           }
         } catch (err) {
-          setStatus(err && err.message ? err.message : "Unbekannter Fehler beim Veröffentlichen.", "err");
+          setBoxStatus(publishStatus, err && err.message ? err.message : "Unbekannter Fehler beim Veröffentlichen.", "err");
         } finally {
           btnPublish.disabled = false;
           btnDeactivate.disabled = false;
         }
       }
 
-      btnSavePat.addEventListener("click", () => {
-        const val = patInput.value.trim();
-        if (!val) {
-          setStatus("Bitte ein gültiges Token eingeben.", "err");
+      unlockForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!(window.crypto && crypto.subtle)) {
+          setBoxStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");
           return;
         }
+        const vault = readVault();
+        if (!vault) {
+          showAuthMode("setup");
+          return;
+        }
+        const pw = unlockPasswordInput.value;
+        if (!pw) return;
+
+        btnUnlock.disabled = true;
+        setBoxStatus(authStatus, "Entsperre Tresor...", "");
         try {
-          localStorage.setItem(PAT_KEY, val);
-          refreshPatUI();
-          setStatus("GitHub Token lokal im Browser gespeichert.", "ok");
+          const decryptedPat = await decryptVault(vault, pw);
+          if (!decryptedPat) {
+            throw new Error("empty");
+          }
+          enterUnlockedState(decryptedPat);
         } catch (_) {
-          setStatus("Konnte Token nicht im Browser speichern.", "err");
+          setBoxStatus(authStatus, "Passwort ist falsch.", "err");
+        } finally {
+          btnUnlock.disabled = false;
         }
       });
 
-      btnClearPat.addEventListener("click", () => {
+      setupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!(window.crypto && crypto.subtle)) {
+          setBoxStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");
+          return;
+        }
+        const pat = setupPatInput.value.trim();
+        const pw = setupPasswordInput.value;
+        const pwConfirm = setupPasswordConfirmInput.value;
+
+        if (!pat) {
+          setBoxStatus(authStatus, "Bitte ein gültiges GitHub PAT eingeben.", "err");
+          return;
+        }
+        if (pw.length < 6) {
+          setBoxStatus(authStatus, "Das Admin-Passwort muss mindestens 6 Zeichen lang sein.", "err");
+          return;
+        }
+        if (pw !== pwConfirm) {
+          setBoxStatus(authStatus, "Die beiden Passwörter stimmen nicht überein.", "err");
+          return;
+        }
+
+        btnSetup.disabled = true;
+        setBoxStatus(authStatus, "Prüfe GitHub-Schreibrecht für mygymi-web...", "");
         try {
-          localStorage.removeItem(PAT_KEY);
+          const res = await fetch(REPO_API_URL, {
+            headers: {
+              "Authorization": "Bearer " + pat,
+              "Accept": "application/vnd.github+json"
+            },
+            cache: "no-store"
+          });
+          if (!res.ok) {
+            throw new Error("Token ungültig oder kein Schreibrecht auf mygymi-web.");
+          }
+          const repoData = await res.json();
+          if (!repoData || !repoData.permissions || repoData.permissions.push !== true) {
+            throw new Error("Token ungültig oder kein Schreibrecht auf mygymi-web.");
+          }
+
+          const vault = await encryptVault(pat, pw);
+          localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+          enterUnlockedState(pat);
+        } catch (err) {
+          setBoxStatus(authStatus, err && err.message ? err.message : "Token ungültig oder kein Schreibrecht auf mygymi-web.", "err");
+        } finally {
+          btnSetup.disabled = false;
+        }
+      });
+
+      btnSwitchSetup.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(VAULT_KEY);
         } catch (_) {}
-        refreshPatUI();
-        setStatus("Token aus dem Browser gelöscht.", "");
+        setBoxStatus(authStatus, "", "");
+        showAuthMode("setup");
+      });
+
+      btnLock.addEventListener("click", () => {
+        setBoxStatus(authStatus, "Admin-Bereich gesperrt.", "");
+        showAuthMode(readVault() ? "unlock" : "setup");
+      });
+
+      btnResetVault.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(VAULT_KEY);
+        } catch (_) {}
+        setBoxStatus(authStatus, "Tresor gelöscht. Bitte neu einrichten.", "");
+        showAuthMode("setup");
       });
 
       document.querySelectorAll("[data-preset]").forEach((btn) => {
@@ -612,12 +833,13 @@
       btnPublish.addEventListener("click", () => publish(false));
       btnDeactivate.addEventListener("click", () => publish(true));
       btnReload.addEventListener("click", () => {
-        loadCurrentBroadcast().then(() => setStatus("Aktueller Stand neu geladen.", ""));
+        loadCurrentBroadcast().then(() => setBoxStatus(publishStatus, "Aktueller Stand neu geladen.", ""));
       });
 
-      refreshPatUI();
-      renderPreview();
-      loadCurrentBroadcast();
+      if (!(window.crypto && crypto.subtle)) {
+        setBoxStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");
+      }
+      showAuthMode(readVault() ? "unlock" : "setup");
     })();
   </script>
 </body>
