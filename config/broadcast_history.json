@@ -1,5 +1,17 @@
 [
   {
+    "id": "msg-1797541955",
+    "active": true,
+    "title": "Hinweis",
+    "body": "Kurze Info an alle MyGymi-Nutzer.\nGerade wird an einem Update gearbeitet!",
+    "style": "info",
+    "target": "both",
+    "actionTitle": "",
+    "actionURL": "",
+    "updatedAt": "2026-12-17T21:12:35.904Z",
+    "expiresAt": "2026-12-19T11:00:00.000Z"
+  },
+  {
     "id": "msg-1797530382",
     "active": true,
     "title": "Intranet-Wartung",
