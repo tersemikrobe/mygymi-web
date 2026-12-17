@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Broadcast Admin – MyGymi</title>
+  <link rel="icon" type="image/png" href="../assets/images/mygymi-logo.png">
+  <link rel="apple-touch-icon" href="../assets/images/mygymi-logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .admin-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .admin-field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .admin-input,
+    .admin-textarea,
+    .admin-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+    }
+    .admin-textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+    .admin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .admin-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+    .admin-pill--ok {
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803D;
+    }
+    :root[data-theme="dark"] .admin-pill--ok {
+      color: #4ADE80;
+    }
+    .admin-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .admin-preview-box {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg);
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    .admin-preview-empty {
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .admin-status {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      display: none;
+    }
+    .admin-status.visible {
+      display: block;
+    }
+    .admin-status--ok {
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803D;
+    }
+    .admin-status--err {
+      background: rgba(217, 30, 24, 0.12);
+      color: #B91C1C;
+    }
+    :root[data-theme="dark"] .admin-status--ok {
+      color: #4ADE80;
+    }
+    :root[data-theme="dark"] .admin-status--err {
+      color: #FCA5A5;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <img src="../assets/images/mygymi-logo.png" alt="MyGymi Logo" width="28" height="28">
+        <span>MyGymi</span>
+      </a>
+      <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
+        <a href="/">Startseite</a>
+        <a href="/#download">Download</a>
+        <a href="/support">Support &amp; FAQ</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="/impressum">Impressum</a>
+        <a href="/agb">AGB</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
+        <a class="btn btn-primary btn-sm" href="/#download">App laden</a>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Broadcast Admin</h1>
+        <p>Steuere hier das globale Banner für die MyGymi iOS-App und die Website mygymi.ch gleichzeitig.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container legal-wrap admin-grid">
+        <div class="legal-card">
+          <div class="admin-row" style="justify-content: space-between; margin-bottom: 12px;">
+            <h2 style="margin: 0;">1. GitHub Token (lokal im Browser)</h2>
+            <span id="pat-pill" class="admin-pill">Kein Token gespeichert</span>
+          </div>
+          <p style="margin-bottom: 12px;">Nutze ein Fine-grained Token nur für <code>mygymi-web</code> mit <code>Contents: Read and write</code>. Der Token bleibt ausschliesslich lokal in deinem Browser (<code>localStorage</code>).</p>
+          <div class="admin-field">
+            <label for="pat-input">GitHub Personal Access Token</label>
+            <input id="pat-input" class="admin-input" type="password" autocomplete="off" placeholder="github_pat_... oder ghp_...">
+          </div>
+          <div class="admin-row">
+            <button id="btn-save-pat" class="btn btn-primary btn-sm" type="button">Token speichern</button>
+            <button id="btn-clear-pat" class="btn btn-secondary btn-sm" type="button">Token löschen</button>
+          </div>
+        </div>
+
+        <div class="legal-card">
+          <h2 style="margin-top: 0;">2. Nachricht bearbeiten</h2>
+          <div class="admin-presets">
+            <button class="btn btn-secondary btn-sm" type="button" data-preset="update">Preset: Update</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-preset="wartung">Preset: Wartung</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-preset="hinweis">Preset: Hinweis</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-preset="leeren">Leeren</button>
+          </div>
+
+          <div class="admin-field">
+            <label for="b-title">Titel</label>
+            <input id="b-title" class="admin-input" type="text" placeholder="z. B. Neues Update verfügbar">
+          </div>
+
+          <div class="admin-field">
+            <label for="b-body">Nachricht</label>
+            <textarea id="b-body" class="admin-textarea" rows="3" placeholder="Nachricht an alle App- und Website-Besucher"></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="b-style">Stil</label>
+            <select id="b-style" class="admin-select">
+              <option value="info">Info (Blau)</option>
+              <option value="warning">Warnung (Orange)</option>
+              <option value="urgent">Wichtig (Rot)</option>
+            </select>
+          </div>
+
+          <div class="admin-field">
+            <label for="b-action-title">Optional: Button-Text</label>
+            <input id="b-action-title" class="admin-input" type="text" placeholder="z. B. Im App Store laden">
+          </div>
+
+          <div class="admin-field">
+            <label for="b-action-url">Optional: Button-URL (https://...)</label>
+            <input id="b-action-url" class="admin-input" type="url" placeholder="https://apps.apple.com/ch/app/mygymi/id6844428673">
+          </div>
+
+          <div class="admin-row" style="margin-bottom: 14px; gap: 18px;">
+            <label class="admin-check">
+              <input id="b-active" type="checkbox" checked>
+              <span>Banner aktiv</span>
+            </label>
+            <label class="admin-check">
+              <input id="b-maintenance" type="checkbox">
+              <span>Wartungsmodus (nicht ausblendbar)</span>
+            </label>
+          </div>
+
+          <div class="admin-field">
+            <label for="b-min-build">Mindest-Build (nur App, 0 = alle)</label>
+            <input id="b-min-build" class="admin-input" type="number" min="0" max="9999" value="0">
+          </div>
+
+          <div class="admin-field" style="margin-bottom: 6px;">
+            <label>Live-Vorschau (Website-Banner)</label>
+            <div id="preview-slot" class="admin-preview-box">
+              <div class="admin-preview-empty">Banner ist deaktiviert oder leer.</div>
+            </div>
+          </div>
+
+          <div class="admin-row">
+            <button id="btn-publish" class="btn btn-primary btn-sm" type="button">Live veröffentlichen (App &amp; Website)</button>
+            <button id="btn-deactivate" class="btn btn-secondary btn-sm" type="button">Banner deaktivieren</button>
+            <button id="btn-reload" class="btn btn-secondary btn-sm" type="button">Aktuellen Stand neu laden</button>
+          </div>
+
+          <div id="publish-status" class="admin-status" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>© 2026 MyGymi</span>
+        <div class="footer-links-inline">
+          <a href="/">Startseite</a>
+          <a href="/support">Support</a>
+          <a href="/datenschutz">Datenschutz</a>
+          <a href="/impressum">Impressum</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const PAT_KEY = "mygymi_admin_github_pat";
+      const API_URL = "https://api.github.com/repos/tersemikrobe/mygymi-web/contents/config/broadcast.json";
+
+      const patInput = document.getElementById("pat-input");
+      const patPill = document.getElementById("pat-pill");
+      const btnSavePat = document.getElementById("btn-save-pat");
+      const btnClearPat = document.getElementById("btn-clear-pat");
+
+      const fTitle = document.getElementById("b-title");
+      const fBody = document.getElementById("b-body");
+      const fStyle = document.getElementById("b-style");
+      const fActionTitle = document.getElementById("b-action-title");
+      const fActionUrl = document.getElementById("b-action-url");
+      const fActive = document.getElementById("b-active");
+      const fMaintenance = document.getElementById("b-maintenance");
+      const fMinBuild = document.getElementById("b-min-build");
+
+      const previewSlot = document.getElementById("preview-slot");
+      const publishStatus = document.getElementById("publish-status");
+      const btnPublish = document.getElementById("btn-publish");
+      const btnDeactivate = document.getElementById("btn-deactivate");
+      const btnReload = document.getElementById("btn-reload");
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.replace(/\s+/g, "");
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function getSavedPat() {
+        try {
+          return (localStorage.getItem(PAT_KEY) || "").trim();
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function refreshPatUI() {
+        const pat = getSavedPat();
+        if (pat) {
+          patInput.value = pat;
+          patPill.textContent = "✓ Token lokal gespeichert";
+          patPill.classList.add("admin-pill--ok");
+        } else {
+          patInput.value = "";
+          patPill.textContent = "Kein Token gespeichert";
+          patPill.classList.remove("admin-pill--ok");
+        }
+      }
+
+      function setStatus(text, kind) {
+        publishStatus.textContent = text;
+        publishStatus.className = "admin-status visible" + (kind ? " admin-status--" + kind : "");
+      }
+
+      function resolveSafeUrl(rawUrl) {
+        const trimmed = (rawUrl || "").trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.toString();
+        } catch (_) {}
+        return null;
+      }
+
+      function renderPreview() {
+        previewSlot.innerHTML = "";
+        const title = fTitle.value.trim();
+        const body = fBody.value.trim();
+        const isMaint = fMaintenance.checked;
+        const isActive = fActive.checked || isMaint;
+
+        if (!isActive || (!title && !body)) {
+          const empty = document.createElement("div");
+          empty.className = "admin-preview-empty";
+          empty.textContent = "Banner ist deaktiviert oder leer.";
+          previewSlot.appendChild(empty);
+          return;
+        }
+
+        const rawStyle = fStyle.value;
+        const variant = isMaint ? "urgent" : (rawStyle === "warning" || rawStyle === "urgent" ? rawStyle : "info");
+        const badgeLabel = isMaint ? "Wartung" : (variant === "urgent" ? "Wichtig" : (variant === "warning" ? "Hinweis" : "Info"));
+
+        const banner = document.createElement("div");
+        banner.className = "broadcast-banner broadcast-banner--" + variant;
+        const inner = document.createElement("div");
+        inner.className = "container broadcast-inner";
+        const content = document.createElement("div");
+        content.className = "broadcast-content";
+
+        const badge = document.createElement("span");
+        badge.className = "broadcast-badge";
+        badge.textContent = badgeLabel;
+        content.appendChild(badge);
+
+        if (title) {
+          const tEl = document.createElement("strong");
+          tEl.className = "broadcast-title";
+          tEl.textContent = title;
+          content.appendChild(tEl);
+        }
+        if (body) {
+          const bEl = document.createElement("span");
+          bEl.className = "broadcast-body";
+          bEl.textContent = body;
+          content.appendChild(bEl);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "broadcast-actions";
+        const safeUrl = resolveSafeUrl(fActionUrl.value);
+        if (safeUrl) {
+          const cta = document.createElement("a");
+          cta.className = "broadcast-cta";
+          cta.href = safeUrl;
+          cta.textContent = fActionTitle.value.trim() || "Mehr erfahren";
+          cta.target = "_blank";
+          cta.rel = "noopener noreferrer";
+          actions.appendChild(cta);
+        }
+
+        inner.appendChild(content);
+        inner.appendChild(actions);
+        banner.appendChild(inner);
+        previewSlot.appendChild(banner);
+      }
+
+      function applyMessageToForm(data) {
+        if (!data || typeof data !== "object") return;
+        fTitle.value = typeof data.title === "string" ? data.title : "";
+        fBody.value = typeof data.body === "string" ? data.body : "";
+        fStyle.value = (data.style === "warning" || data.style === "urgent") ? data.style : "info";
+        fActionTitle.value = typeof data.actionTitle === "string" ? data.actionTitle : "";
+        fActionUrl.value = typeof data.actionURL === "string" ? data.actionURL : "";
+        fActive.checked = data.active === true;
+        fMaintenance.checked = data.maintenanceMode === true;
+        fMinBuild.value = Number.isInteger(data.minBuildNumber) && data.minBuildNumber > 0 ? String(data.minBuildNumber) : "0";
+        renderPreview();
+      }
+
+      async function loadCurrentBroadcast() {
+        const pat = getSavedPat();
+        if (pat) {
+          try {
+            const res = await fetch(API_URL + "?ref=main&t=" + Date.now(), {
+              headers: {
+                "Authorization": "Bearer " + pat,
+                "Accept": "application/vnd.github+json"
+              },
+              cache: "no-store"
+            });
+            if (res.ok) {
+              const obj = await res.json();
+              if (obj && typeof obj.content === "string") {
+                const decoded = JSON.parse(base64ToUtf8(obj.content));
+                applyMessageToForm(decoded);
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const res = await fetch("/config/broadcast.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            applyMessageToForm(data);
+          }
+        } catch (_) {}
+      }
+
+      function buildPayloadObject(forceDeactivate) {
+        const id = "msg-" + Math.floor(Date.now() / 1000);
+        const minBuild = parseInt(fMinBuild.value, 10);
+        const obj = {
+          id: id,
+          active: forceDeactivate ? false : fActive.checked,
+          title: fTitle.value.trim(),
+          body: fBody.value.trim(),
+          style: fStyle.value,
+          actionTitle: fActionTitle.value.trim(),
+          actionURL: fActionUrl.value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+        if (!forceDeactivate && fMaintenance.checked) {
+          obj.maintenanceMode = true;
+        }
+        if (!forceDeactivate && Number.isFinite(minBuild) && minBuild > 0) {
+          obj.minBuildNumber = minBuild;
+        }
+        return obj;
+      }
+
+      async function publish(forceDeactivate) {
+        const pat = patInput.value.trim() || getSavedPat();
+        if (!pat) {
+          setStatus("Bitte zuerst oben ein GitHub Personal Access Token eingeben und speichern.", "err");
+          return;
+        }
+        try {
+          localStorage.setItem(PAT_KEY, pat);
+          refreshPatUI();
+        } catch (_) {}
+
+        btnPublish.disabled = true;
+        btnDeactivate.disabled = true;
+        setStatus("Veröffentliche über GitHub API...", "");
+
+        try {
+          const getRes = await fetch(API_URL + "?ref=main&t=" + Date.now(), {
+            headers: {
+              "Authorization": "Bearer " + pat,
+              "Accept": "application/vnd.github+json"
+            },
+            cache: "no-store"
+          });
+
+          if (!getRes.ok) {
+            const errTxt = await getRes.text();
+            throw new Error("GitHub GET HTTP " + getRes.status + ": " + errTxt);
+          }
+          const getObj = await getRes.json();
+          const sha = getObj.sha;
+
+          const messageObj = buildPayloadObject(forceDeactivate);
+          if (forceDeactivate) {
+            fActive.checked = false;
+            fMaintenance.checked = false;
+            renderPreview();
+          }
+
+          const jsonText = JSON.stringify(messageObj, null, 2) + "\n";
+          const bodyPayload = {
+            message: "chore: update app broadcast (" + messageObj.id + ")",
+            content: utf8ToBase64(jsonText),
+            branch: "main"
+          };
+          if (sha) {
+            bodyPayload.sha = sha;
+          }
+
+          const putRes = await fetch(API_URL, {
+            method: "PUT",
+            headers: {
+              "Authorization": "Bearer " + pat,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bodyPayload)
+          });
+
+          if (!putRes.ok) {
+            const putErr = await putRes.text();
+            throw new Error("GitHub PUT HTTP " + putRes.status + ": " + putErr);
+          }
+
+          const nowStr = new Date().toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
+          if (forceDeactivate) {
+            setStatus("Banner deaktiviert (" + nowStr + "). In ca. 1–2 Min. in App und Website aktiv.", "ok");
+          } else {
+            setStatus("Erfolgreich veröffentlicht (" + nowStr + "). In ca. 1–2 Min. in App und auf mygymi.ch sichtbar.", "ok");
+          }
+        } catch (err) {
+          setStatus(err && err.message ? err.message : "Unbekannter Fehler beim Veröffentlichen.", "err");
+        } finally {
+          btnPublish.disabled = false;
+          btnDeactivate.disabled = false;
+        }
+      }
+
+      btnSavePat.addEventListener("click", () => {
+        const val = patInput.value.trim();
+        if (!val) {
+          setStatus("Bitte ein gültiges Token eingeben.", "err");
+          return;
+        }
+        try {
+          localStorage.setItem(PAT_KEY, val);
+          refreshPatUI();
+          setStatus("GitHub Token lokal im Browser gespeichert.", "ok");
+        } catch (_) {
+          setStatus("Konnte Token nicht im Browser speichern.", "err");
+        }
+      });
+
+      btnClearPat.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(PAT_KEY);
+        } catch (_) {}
+        refreshPatUI();
+        setStatus("Token aus dem Browser gelöscht.", "");
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = btn.getAttribute("data-preset");
+          if (p === "update") {
+            fTitle.value = "Neues Update verfügbar";
+            fBody.value = "Installiere die neueste Version im App Store für Verbesserungen und Fehlerbehebungen.";
+            fStyle.value = "info";
+            fMaintenance.checked = false;
+            fActive.checked = true;
+          } else if (p === "wartung") {
+            fTitle.value = "Intranet-Wartung";
+            fBody.value = "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten bleiben sichtbar.";
+            fStyle.value = "urgent";
+            fMaintenance.checked = true;
+            fActive.checked = true;
+          } else if (p === "hinweis") {
+            fTitle.value = "Hinweis";
+            fBody.value = "Kurze Info an alle MyGymi-Nutzer.";
+            fStyle.value = "warning";
+            fMaintenance.checked = false;
+            fActive.checked = true;
+          } else if (p === "leeren") {
+            fTitle.value = "";
+            fBody.value = "";
+            fActionTitle.value = "";
+            fActionUrl.value = "";
+            fStyle.value = "info";
+            fMaintenance.checked = false;
+            fMinBuild.value = "0";
+            fActive.checked = false;
+          }
+          renderPreview();
+        });
+      });
+
+      [fTitle, fBody, fStyle, fActionTitle, fActionUrl, fActive, fMaintenance, fMinBuild].forEach((el) => {
+        el.addEventListener("input", renderPreview);
+        el.addEventListener("change", renderPreview);
+      });
+
+      btnPublish.addEventListener("click", () => publish(false));
+      btnDeactivate.addEventListener("click", () => publish(true));
+      btnReload.addEventListener("click", () => {
+        loadCurrentBroadcast().then(() => setStatus("Aktueller Stand neu geladen.", ""));
+      });
+
+      refreshPatUI();
+      renderPreview();
+      loadCurrentBroadcast();
+    })();
+  </script>
+</body>
+</html>
