@@ -1348,4 +1348,52 @@
       }, 250);
     } catch (_) {}
   })();
+
+  // Privacy-first Live-Chat (tawk.to loads only on user click; never on /admin/)
+  if (!window.location.pathname.startsWith("/admin")) {
+    let tawkInjected = false;
+    const launcher = document.createElement("button");
+    launcher.id = "mygymi-chat-launcher";
+    launcher.className = "chat-launcher-btn";
+    launcher.type = "button";
+    launcher.setAttribute("aria-label", "Live-Chat öffnen");
+    launcher.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+      "<span>Live-Chat</span>";
+
+    window.openMyGymiLiveChat = function () {
+      if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+        try { window.Tawk_API.maximize(); } catch (_) {}
+        return;
+      }
+      if (tawkInjected) return;
+      tawkInjected = true;
+      const lbl = launcher.querySelector("span");
+      if (lbl) lbl.textContent = "Verbinde…";
+
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_LoadStart = new Date();
+      window.Tawk_API.onLoad = function () {
+        launcher.hidden = true;
+        try { window.Tawk_API.maximize(); } catch (_) {}
+      };
+
+      const s1 = document.createElement("script");
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/6b24570f2576db43c3bdc01e/1ka2v85mh";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s1.onerror = function () {
+        tawkInjected = false;
+        if (lbl) lbl.textContent = "Live-Chat";
+      };
+      document.head.appendChild(s1);
+    };
+
+    launcher.addEventListener("click", window.openMyGymiLiveChat);
+    document.body.appendChild(launcher);
+    document.querySelectorAll("[data-open-live-chat]").forEach((btn) => {
+      btn.addEventListener("click", window.openMyGymiLiveChat);
+    });
+  }
 })();
