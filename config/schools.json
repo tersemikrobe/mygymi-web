@@ -1,0 +1,14 @@
+[
+  { "acronym": "KSH", "name": "Kantonsschule Hottingen", "status": "tested" },
+  { "acronym": "KZO", "name": "Kantonsschule Zürcher Oberland", "status": "tested" },
+  { "acronym": "RG", "name": "Realgymnasium Rämibühl", "status": "supported" },
+  { "acronym": "MNG", "name": "Mathematisch-Naturwissenschaftliches Gymnasium", "status": "supported" },
+  { "acronym": "LG", "name": "Literargymnasium Rämibühl", "status": "supported" },
+  { "acronym": "KUE", "name": "Kantonsschule Enge", "status": "supported" },
+  { "acronym": "KSL", "name": "Kantonsschule Limmattal", "status": "supported" },
+  { "acronym": "KWI", "name": "Kantonsschule Wiedikon", "status": "supported" },
+  { "acronym": "KME", "name": "Kantonsschule Hohe Promenade", "status": "supported" },
+  { "acronym": "KNW", "name": "Kantonsschule Zürich Nord", "status": "supported" },
+  { "acronym": "KBU", "name": "Kantonsschule Bülach", "status": "supported" },
+  { "acronym": "KST", "name": "Kantonsschule Stadelhofen", "status": "supported" }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Welche Geräte werden unterstützt?",
+    "answer": "MyGymi gibt es nativ für iPhone (ab iOS 17) im Apple App Store sowie als signierte Android-APK (ab Android 8.0) über mygymi.ch."
+  },
+  {
+    "question": "Für welche Schulen funktioniert MyGymi?",
+    "answer": "MyGymi unterstützt alle Kantonsschulen und Berufsfachschulen mit TAM-/IN2-Intranet – darunter KSH, KZO, RG, MNG, KUE, KSL, KWI, LG, KME, KNW, KBU und KST. Deine Schule wird beim Login automatisch erkannt."
+  },
+  {
+    "question": "Sind meine Login-Daten sicher?",
+    "answer": "Ja. Du meldest dich direkt über die offizielle Login-Seite des Schulportals (in2.tam.ch / intranet.tam.ch) an. Sitzungs-Token und Cookies werden ausschliesslich lokal im verschlüsselten iOS-Keychain bzw. Android-Keystore gespeichert und niemals an Server von MyGymi übertragen."
+  },
+  {
+    "question": "Woher stammen die SBB-Abfahrten und Verspätungen?",
+    "answer": "Über die öffentliche Schweizer Fahrplan-API von search.ch. Übertragen wird ausschliesslich deine gewählte Haltestelle bzw. Strecke – keine Kontodaten und kein GPS-Standort."
+  },
+  {
+    "question": "Wie funktioniert das Smart-Stapel-Widget mit Pausen-Countdown?",
+    "answer": "Auf iOS gibt es fünf einzelne Widgets (Übersicht, Stunde & Pause, Noten & Schnitt, Prüfungen, Absenzen & Ausfälle), die du auf dem Home-Bildschirm zu einem Apple-Smart-Stapel übereinanderziehen kannst. Unter Einstellungen → Widget bestimmst du selbst, was sichtbar ist."
+  },
+  {
+    "question": "Wann erinnert mich die App an Prüfungen und offene Absenzen?",
+    "answer": "Prüfungen melden sich standardmässig 72 Stunden vorher (wählbar: 24h, 48h, 72h, 7 Tage). Offene Absenzen erinnern auf Wunsch ab der gewählten Frist (z. B. nach 7 Tagen) täglich zur gewählten Uhrzeit, bis sie entschuldigt sind."
+  },
+  {
+    "question": "Wie installiere ich die Android-APK?",
+    "answer": "Lade MyGymi.apk direkt auf dein Android-Handy, tippe nach dem Download auf die Datei und erlaube einmalig «Apps aus dieser Quelle installieren». Die APK ist signiert, sodass spätere Updates deine gespeicherten Daten behalten."
+  },
+  {
+    "question": "Wie lösche ich alle gespeicherten Daten?",
+    "answer": "Öffne in der App Einstellungen → Abmelden & Cache löschen oder deinstalliere die App vollständig von deinem Gerät."
+  }
+]

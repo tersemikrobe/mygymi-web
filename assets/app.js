@@ -1,30 +1,57 @@
 (function () {
-  // 1. Light-First Theme Switcher & Mobile Nav
+  // 1. Midnight-Glass Default Theme Switcher & Mobile Nav
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem("mygymi_theme_v2");
-  if (savedTheme === "dark" || savedTheme === "light") {
+  const savedTheme = localStorage.getItem("mygymi_theme_v3");
+  if (savedTheme === "light" || savedTheme === "dark") {
     root.setAttribute("data-theme", savedTheme);
   }
 
   const themeBtn = document.getElementById("theme-toggle");
   function syncThemeIcon() {
     if (!themeBtn) return;
-    const isDark = root.getAttribute("data-theme") === "dark";
-    themeBtn.setAttribute("aria-label", isDark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren");
-    themeBtn.innerHTML = isDark
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const isLight = root.getAttribute("data-theme") === "light";
+    themeBtn.setAttribute("aria-label", isLight ? "Midnight-Glass aktivieren" : "Hellen Modus aktivieren");
+    themeBtn.innerHTML = isLight
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
   }
   syncThemeIcon();
 
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("mygymi_theme_v2", next);
+      localStorage.setItem("mygymi_theme_v3", next);
       syncThemeIcon();
     });
   }
+
+  // Discreet Admin Shortcuts: 5 rapid clicks on brand or Shift+A
+  (function initAdminShortcuts() {
+    let brandClicks = 0;
+    let brandTimer = null;
+    document.querySelectorAll(".brand").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        brandClicks += 1;
+        clearTimeout(brandTimer);
+        if (brandClicks >= 5) {
+          e.preventDefault();
+          brandClicks = 0;
+          window.location.href = "/admin/";
+          return;
+        }
+        brandTimer = setTimeout(() => { brandClicks = 0; }, 1400);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key === "A" || e.key === "a")) {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        window.location.href = "/admin/";
+      }
+    });
+  })();
 
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
@@ -584,10 +611,10 @@
             </div>
             <div class="ios-body">${bodyHTML}</div>
             <div class="ios-tabbar">
-              <button class="ios-tab ${state.tab === "heute" ? "active" : ""}" data-tab="heute"><span>⌂</span><span>Heute</span></button>
-              <button class="ios-tab ${state.tab === "noten" ? "active" : ""}" data-tab="noten"><span>★</span><span>Noten</span></button>
-              <button class="ios-tab ${state.tab === "stundenplan" ? "active" : ""}" data-tab="stundenplan"><span>▦</span><span>Plan</span></button>
-              <button class="ios-tab ${state.tab === "absenzen" ? "active" : ""}" data-tab="absenzen"><span class="ios-badge">1</span><span>!</span><span>Absenzen</span></button>
+              <button class="ios-tab ${state.tab === "heute" ? "active" : ""}" data-tab="heute"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Heute</span></button>
+              <button class="ios-tab ${state.tab === "noten" ? "active" : ""}" data-tab="noten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Noten</span></button>
+              <button class="ios-tab ${state.tab === "stundenplan" ? "active" : ""}" data-tab="stundenplan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Plan</span></button>
+              <button class="ios-tab ${state.tab === "absenzen" ? "active" : ""}" data-tab="absenzen"><span class="ios-badge">1</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg><span>Absenzen</span></button>
             </div>
             ${sheetHTML}
           </div>
@@ -733,7 +760,7 @@
     renderWidget(false);
   }
 
-  // Broadcast Banner (reads /config/broadcast.json published from the iOS Admin-Center)
+  // 5. Broadcast Banner (reads /config/broadcast.json + /config/site.json)
   (function initBroadcastBanner() {
     const DISMISS_KEY = "mygymi_web_dismissed_broadcast_id";
 
@@ -755,112 +782,403 @@
       return null;
     }
 
-    const bucket = Math.floor(Date.now() / 60000);
-    fetch(`/config/broadcast.json?t=${bucket}`, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data || typeof data !== "object") return;
+    function formatCountdown(msLeft) {
+      if (msLeft <= 0) return "Jetzt live";
+      const totalSec = Math.floor(msLeft / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      if (d > 0) return `noch ${d}T ${h}h ${pad(m)}m`;
+      return `noch ${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
 
-        const id = typeof data.id === "string" ? data.id.trim() : "";
-        const title = typeof data.title === "string" ? data.title.trim() : "";
-        const body = typeof data.body === "string" ? data.body.trim() : "";
-        const isMaintenance = data.maintenanceMode === true;
-        const isActive = data.active === true || isMaintenance;
+    function renderTopBanner(data) {
+      const id = typeof data.id === "string" ? data.id.trim() : "";
+      const title = typeof data.title === "string" ? data.title.trim() : "";
+      const body = typeof data.body === "string" ? data.body.trim() : "";
+      const target = typeof data.target === "string" ? data.target.toLowerCase().trim() : "both";
+      const isMaintenance = data.maintenanceMode === true;
+      const isActive = data.active === true || isMaintenance;
 
-        if (!isActive || (!title && !body)) return;
+      if (target === "app") return false;
+      if (!isActive || (!title && !body)) return false;
 
-        if (!isMaintenance && id) {
-          try {
-            if (localStorage.getItem(DISMISS_KEY) === id) return;
-          } catch (_) {}
+      if (typeof data.expiresAt === "string" && data.expiresAt.trim()) {
+        const expMs = Date.parse(data.expiresAt.trim());
+        if (Number.isFinite(expMs) && Date.now() > expMs) return false;
+      }
+
+      if (!isMaintenance && id) {
+        try {
+          if (localStorage.getItem(DISMISS_KEY) === id) return false;
+        } catch (_) {}
+      }
+
+      const rawStyle = typeof data.style === "string" ? data.style.toLowerCase() : "info";
+      const variant = isMaintenance
+        ? "urgent"
+        : (rawStyle === "warning" || rawStyle === "urgent" ? rawStyle : "info");
+      const badgeLabel = isMaintenance
+        ? "Wartung"
+        : (variant === "urgent" ? "Wichtig" : (variant === "warning" ? "Hinweis" : "Info"));
+
+      const banner = document.createElement("div");
+      banner.className = `broadcast-banner broadcast-banner--${variant}`;
+      banner.setAttribute("role", "region");
+      banner.setAttribute("aria-label", "Mitteilung");
+
+      const inner = document.createElement("div");
+      inner.className = "container broadcast-inner";
+
+      const content = document.createElement("div");
+      content.className = "broadcast-content";
+
+      const badge = document.createElement("span");
+      badge.className = "broadcast-badge";
+      badge.textContent = badgeLabel;
+      content.appendChild(badge);
+
+      if (title) {
+        const titleEl = document.createElement("strong");
+        titleEl.className = "broadcast-title";
+        titleEl.textContent = title;
+        content.appendChild(titleEl);
+      }
+
+      if (body) {
+        const bodyEl = document.createElement("span");
+        bodyEl.className = "broadcast-body";
+        bodyEl.textContent = body;
+        content.appendChild(bodyEl);
+      }
+
+      let countdownTimer = null;
+      if (typeof data.countdownTo === "string" && data.countdownTo.trim()) {
+        const targetMs = Date.parse(data.countdownTo.trim());
+        if (Number.isFinite(targetMs)) {
+          const cdEl = document.createElement("span");
+          cdEl.className = "broadcast-countdown";
+          const tick = () => { cdEl.textContent = formatCountdown(targetMs - Date.now()); };
+          tick();
+          countdownTimer = setInterval(tick, 1000);
+          content.appendChild(cdEl);
         }
+      }
 
-        const rawStyle = typeof data.style === "string" ? data.style.toLowerCase() : "info";
-        const variant = isMaintenance
-          ? "urgent"
-          : (rawStyle === "warning" || rawStyle === "urgent" ? rawStyle : "info");
-        const badgeLabel = isMaintenance
-          ? "Wartung"
-          : (variant === "urgent" ? "Wichtig" : (variant === "warning" ? "Hinweis" : "Info"));
+      const actions = document.createElement("div");
+      actions.className = "broadcast-actions";
 
-        const banner = document.createElement("div");
-        banner.className = `broadcast-banner broadcast-banner--${variant}`;
-        banner.setAttribute("role", "region");
-        banner.setAttribute("aria-label", "Mitteilung");
-
-        const inner = document.createElement("div");
-        inner.className = "container broadcast-inner";
-
-        const content = document.createElement("div");
-        content.className = "broadcast-content";
-
-        const badge = document.createElement("span");
-        badge.className = "broadcast-badge";
-        badge.textContent = badgeLabel;
-        content.appendChild(badge);
-
-        if (title) {
-          const titleEl = document.createElement("strong");
-          titleEl.className = "broadcast-title";
-          titleEl.textContent = title;
-          content.appendChild(titleEl);
+      const safeUrl = resolveSafeUrl(data.actionURL);
+      if (safeUrl) {
+        const cta = document.createElement("a");
+        cta.className = "broadcast-cta";
+        cta.href = safeUrl.href;
+        cta.textContent = (typeof data.actionTitle === "string" && data.actionTitle.trim()) || "Mehr erfahren";
+        if (safeUrl.external) {
+          cta.target = "_blank";
+          cta.rel = "noopener noreferrer";
         }
+        actions.appendChild(cta);
+      }
 
-        if (body) {
-          const bodyEl = document.createElement("span");
-          bodyEl.className = "broadcast-body";
-          bodyEl.textContent = body;
-          content.appendChild(bodyEl);
-        }
-
-        const actions = document.createElement("div");
-        actions.className = "broadcast-actions";
-
-        const safeUrl = resolveSafeUrl(data.actionURL);
-        if (safeUrl) {
-          const cta = document.createElement("a");
-          cta.className = "broadcast-cta";
-          cta.href = safeUrl.href;
-          cta.textContent = (typeof data.actionTitle === "string" && data.actionTitle.trim()) || "Mehr erfahren";
-          if (safeUrl.external) {
-            cta.target = "_blank";
-            cta.rel = "noopener noreferrer";
+      if (!isMaintenance) {
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "broadcast-close";
+        closeBtn.setAttribute("aria-label", "Hinweis schliessen");
+        closeBtn.textContent = "×";
+        closeBtn.addEventListener("click", () => {
+          if (countdownTimer) clearInterval(countdownTimer);
+          banner.remove();
+          if (id) {
+            try {
+              localStorage.setItem(DISMISS_KEY, id);
+            } catch (_) {}
           }
-          actions.appendChild(cta);
-        }
+        });
+        actions.appendChild(closeBtn);
+      }
 
-        if (!isMaintenance) {
-          const closeBtn = document.createElement("button");
-          closeBtn.type = "button";
-          closeBtn.className = "broadcast-close";
-          closeBtn.setAttribute("aria-label", "Hinweis schliessen");
-          closeBtn.textContent = "×";
-          closeBtn.addEventListener("click", () => {
-            banner.remove();
-            if (id) {
-              try {
-                localStorage.setItem(DISMISS_KEY, id);
-              } catch (_) {}
-            }
+      inner.appendChild(content);
+      inner.appendChild(actions);
+      banner.appendChild(inner);
+
+      const navbar = document.querySelector(".navbar");
+      if (navbar && navbar.parentNode) {
+        navbar.parentNode.insertBefore(banner, navbar);
+      } else if (document.body) {
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+      return true;
+    }
+
+    const bucket = Math.floor(Date.now() / 60000);
+    Promise.all([
+      fetch(`/config/broadcast.json?t=${bucket}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(`/config/site.json?t=${bucket}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([broadcastData, siteData]) => {
+      if (siteData && typeof siteData === "object") {
+        const heroBadge = document.getElementById("hero-badge-text");
+        if (heroBadge && typeof siteData.heroBadge === "string" && siteData.heroBadge.trim()) {
+          heroBadge.textContent = siteData.heroBadge.trim();
+        }
+        const heroNotice = document.getElementById("hero-meta-text");
+        if (heroNotice && typeof siteData.heroNotice === "string" && siteData.heroNotice.trim()) {
+          heroNotice.textContent = siteData.heroNotice.trim();
+        }
+        if (siteData.showAndroidApk === false) {
+          document.querySelectorAll("[data-android-block]").forEach((el) => { el.hidden = true; });
+        }
+      }
+
+      const shown = broadcastData ? renderTopBanner(broadcastData) : false;
+      if (!shown && siteData && siteData.emergencyMaintenance === true) {
+        renderTopBanner({
+          id: "site-emergency",
+          active: true,
+          maintenanceMode: true,
+          style: "urgent",
+          title: "Intranet-Wartung",
+          body: siteData.emergencyText || "Das Schul-Intranet meldet aktuell Störungen."
+        });
+      }
+    });
+  })();
+
+  // 6. Screenshot Gallery + Lightbox
+  (function initGallery() {
+    const gallery = document.getElementById("screen-gallery");
+    const prevBtn = document.getElementById("gallery-prev");
+    const nextBtn = document.getElementById("gallery-next");
+    const lightbox = document.getElementById("screen-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    if (gallery) {
+      if (prevBtn) prevBtn.addEventListener("click", () => gallery.scrollBy({ left: -260, behavior: "smooth" }));
+      if (nextBtn) nextBtn.addEventListener("click", () => gallery.scrollBy({ left: 260, behavior: "smooth" }));
+      gallery.querySelectorAll(".screen-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const img = card.querySelector("img");
+          if (img && lightbox && lightboxImg) {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.hidden = false;
+          }
+        });
+      });
+    }
+    if (lightbox) {
+      const closeBox = () => { lightbox.hidden = true; };
+      if (lightboxClose) lightboxClose.addEventListener("click", closeBox);
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeBox(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeBox(); });
+    }
+  })();
+
+  // 7. Live App Store Lookup (Version & Rating)
+  (function initAppStoreMeta() {
+    const versionEls = document.querySelectorAll("[data-appstore-version]");
+    const ratingEls = document.querySelectorAll("[data-appstore-rating]");
+    if (!versionEls.length && !ratingEls.length) return;
+
+    fetch("https://itunes.apple.com/lookup?id=6844428673&country=ch")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const app = json && json.results && json.results[0];
+        if (!app) return;
+        if (app.version) {
+          versionEls.forEach((el) => { el.textContent = `v${app.version}`; });
+        }
+        if (typeof app.averageUserRating === "number" && app.userRatingCount > 0) {
+          ratingEls.forEach((el) => {
+            el.textContent = `★ ${app.averageUserRating.toFixed(1)} (${app.userRatingCount})`;
           });
-          actions.appendChild(closeBtn);
-        }
-
-        inner.appendChild(content);
-        inner.appendChild(actions);
-        banner.appendChild(inner);
-
-        const navbar = document.querySelector(".navbar");
-        if (navbar && navbar.parentNode) {
-          navbar.parentNode.insertBefore(banner, navbar);
-        } else if (document.body) {
-          document.body.insertBefore(banner, document.body.firstChild);
         }
       })
       .catch(() => {});
   })();
 
-  // Track App Store & APK clicks via GoatCounter (cookieless)
+  // 8. Desktop Download QR Code
+  (function initDownloadQR() {
+    const qrTarget = document.getElementById("download-qr");
+    if (!qrTarget || !(window.MyGymiQR && typeof window.MyGymiQR.renderSVG === "function")) return;
+    qrTarget.innerHTML = window.MyGymiQR.renderSVG("https://apps.apple.com/ch/app/mygymi/id6844428673", {
+      ecc: "M",
+      margin: 2,
+      fg: "#070E1E",
+      bg: "#FFFFFF"
+    });
+  })();
+
+  // 9. Dynamic Hydration (Schools, Roadmap, Changelog, FAQ)
+  (function initDynamicContent() {
+    const bucket = Math.floor(Date.now() / 60000);
+
+    const schoolsEl = document.getElementById("schools-grid");
+    if (schoolsEl) {
+      fetch(`/config/schools.json?t=${bucket}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list) || !list.length) return;
+          schoolsEl.innerHTML = "";
+          list.forEach((s) => {
+            const card = document.createElement("div");
+            card.className = "school-pill-card";
+            const left = document.createElement("div");
+            const code = document.createElement("div");
+            code.className = "school-pill-code";
+            code.textContent = s.acronym || "";
+            const name = document.createElement("div");
+            name.className = "school-pill-name";
+            name.textContent = s.name || "";
+            left.appendChild(code);
+            left.appendChild(name);
+
+            const dot = document.createElement("span");
+            dot.className = "status-dot " + (s.status === "tested" ? "status-dot--ok" : "status-dot--info");
+            dot.title = s.status === "tested" ? "Verifiziert getestet" : "Unterstützt";
+
+            card.appendChild(left);
+            card.appendChild(dot);
+            schoolsEl.appendChild(card);
+          });
+        })
+        .catch(() => {});
+    }
+
+    const roadmapEl = document.getElementById("roadmap-grid");
+    if (roadmapEl) {
+      fetch(`/config/roadmap.json?t=${bucket}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list) || !list.length) return;
+          roadmapEl.innerHTML = "";
+          list.forEach((item) => {
+            const card = document.createElement("div");
+            card.className = "legal-card";
+            const top = document.createElement("div");
+            top.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;";
+            const h = document.createElement("h3");
+            h.style.cssText = "margin:0; font-size:1rem;";
+            h.textContent = item.title || "";
+            const badge = document.createElement("span");
+            const st = item.status === "done" ? "done" : (item.status === "in_progress" ? "progress" : "planned");
+            badge.className = `status-badge status-badge--${st}`;
+            badge.textContent = item.status === "done" ? "Fertig" : (item.status === "in_progress" ? "In Arbeit" : "Geplant");
+            top.appendChild(h);
+            top.appendChild(badge);
+            const p = document.createElement("p");
+            p.style.cssText = "margin:0; color:var(--text-secondary); font-size:0.88rem;";
+            p.textContent = item.detail || "";
+            card.appendChild(top);
+            card.appendChild(p);
+            roadmapEl.appendChild(card);
+          });
+        })
+        .catch(() => {});
+    }
+
+    const changelogEl = document.getElementById("changelog-list");
+    if (changelogEl) {
+      fetch(`/config/changelog.json?t=${bucket}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list) || !list.length) return;
+          changelogEl.innerHTML = "";
+          list.forEach((rel) => {
+            const card = document.createElement("div");
+            card.className = "legal-card";
+            const head = document.createElement("div");
+            head.style.cssText = "display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;";
+            const h = document.createElement("h2");
+            h.style.cssText = "margin:0; font-size:1.15rem;";
+            h.textContent = `Version ${rel.version || ""}`;
+            const meta = document.createElement("span");
+            meta.className = "status-badge status-badge--progress";
+            meta.textContent = [rel.badge, rel.date].filter(Boolean).join(" · ");
+            head.appendChild(h);
+            head.appendChild(meta);
+            card.appendChild(head);
+
+            if (Array.isArray(rel.items)) {
+              const ul = document.createElement("ul");
+              ul.style.cssText = "margin:0; padding-left:18px; color:var(--text-secondary);";
+              rel.items.forEach((txt) => {
+                const li = document.createElement("li");
+                li.textContent = txt;
+                ul.appendChild(li);
+              });
+              card.appendChild(ul);
+            }
+            changelogEl.appendChild(card);
+          });
+        })
+        .catch(() => {});
+    }
+
+    const faqEl = document.getElementById("faq-list");
+    if (faqEl) {
+      fetch(`/config/faq.json?t=${bucket}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list) || !list.length) return;
+          faqEl.innerHTML = "";
+          list.forEach((entry, idx) => {
+            const det = document.createElement("details");
+            det.className = "faq-item";
+            if (idx === 0) det.open = true;
+            const sum = document.createElement("summary");
+            sum.textContent = entry.question || "";
+            const p = document.createElement("p");
+            p.textContent = entry.answer || "";
+            det.appendChild(sum);
+            det.appendChild(p);
+            faqEl.appendChild(det);
+          });
+        })
+        .catch(() => {});
+    }
+  })();
+
+  // 10. Structured Support Form (/support/)
+  (function initSupportForm() {
+    const form = document.getElementById("support-form");
+    if (!form) return;
+    const catEl = document.getElementById("sup-category");
+    const schoolEl = document.getElementById("sup-school");
+    const iosEl = document.getElementById("sup-ios");
+    const msgEl = document.getElementById("sup-message");
+    const mailBtn = document.getElementById("sup-mailto");
+
+    function buildSummary() {
+      const cat = (catEl && catEl.value) || "Fehler";
+      const school = (schoolEl && schoolEl.value.trim()) || "Nicht angegeben";
+      const ios = (iosEl && iosEl.value.trim()) || "iOS";
+      const msg = (msgEl && msgEl.value.trim()) || "";
+      const title = `[${cat}] ${school}: ${msg.slice(0, 60) || "Support-Anfrage"}`;
+      const body = `Kategorie: ${cat}\nSchule: ${school}\nGerät / iOS: ${ios}\n\nBeschreibung:\n${msg}`;
+      return { title, body };
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { title, body } = buildSummary();
+      const url = `https://github.com/tersemikrobe/mygymi-web/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    if (mailBtn) {
+      mailBtn.addEventListener("click", () => {
+        const { title, body } = buildSummary();
+        window.location.href = `mailto:mark@sklyar.ch?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+  })();
+
+  // 11. GoatCounter Download Clicks + ?src= Campaign Tracking
   document.addEventListener("click", (e) => {
     const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!link) return;
@@ -881,4 +1199,26 @@
       });
     }
   });
+
+  (function trackCampaignSource() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const src = (params.get("src") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      if (!src) return;
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries += 1;
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          clearInterval(timer);
+          window.goatcounter.count({
+            path: `src-${src}`,
+            title: `Kampagne: ${src}`,
+            event: true
+          });
+        } else if (tries > 20) {
+          clearInterval(timer);
+        }
+      }, 250);
+    } catch (_) {}
+  })();
 })();

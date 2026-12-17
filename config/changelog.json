@@ -1,0 +1,24 @@
+[
+  {
+    "version": "1.0 (Build 15)",
+    "date": "2026-12-16",
+    "badge": "App Store Launch",
+    "items": [
+      "Offiziell im Apple App Store für iPhone (iOS 17+) verfügbar",
+      "Automatische Schulerkennung beim Login über in2.tam.ch",
+      "Exakte Fach-Abkürzungen direkt aus dem TAM-Intranet (BG, B, D, E, F, GG, GuSt)",
+      "Freie Schulzimmer live finden, abhakbare Hausaufgaben & digitaler Legi per Wischgeste",
+      "Absenzen für einzelne Lektionen erfassen & Entschuldigungs-PDF generieren"
+    ]
+  },
+  {
+    "version": "0.9 Beta",
+    "date": "2026-12-09",
+    "badge": "TestFlight",
+    "items": [
+      "5 Smart-Stapel-Widgets inklusive Pausen-Countdown",
+      "Live SBB/VBZ-Abfahrten & Verbindungen über search.ch",
+      "Erinnerungen für Prüfungen und offene Absenzen"
+    ]
+  }
+]

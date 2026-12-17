@@ -27,10 +27,10 @@
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
         <a class="active" href="/">Startseite</a>
         <a href="#download">Download</a>
+        <a href="/changelog">Neuigkeiten</a>
         <a href="/support">Support &amp; FAQ</a>
         <a href="/datenschutz">Datenschutz</a>
         <a href="/impressum">Impressum</a>
-        <a href="/agb">AGB</a>
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
@@ -48,20 +48,22 @@
         <div class="hero-copy">
           <div class="swiss-eyebrow">
             <span class="swiss-mark" aria-hidden="true"></span>
-            <span>Zürich · Alle TAM-/IN2-Schulen · iOS 17+ / Android 8+</span>
+            <span id="hero-badge-text">Zürich · Alle TAM-/IN2-Schulen · iOS 17+</span>
+            <span class="status-badge status-badge--done" data-appstore-version>v1.0</span>
+            <span class="status-badge status-badge--progress" data-appstore-rating>App Store</span>
           </div>
           <h1>TAM Intranet.<br>Direkt als App.</h1>
-          <p>Ein Schülerprojekt aus Zürich für iPhone und Android. Midnight-Glass Design, Noten mit Plus-/Minuspunkten &amp; Was-wäre-wenn-Rechner, Tag/Woche-Stundenplan, Freie Zimmer, Hausaufgaben, digitaler Schülerausweis (Legi), Absenzen mit Einzel-Lektionswahl &amp; Entschuldigungs-PDF sowie live SBB/VBZ-Abfahrten.</p>
+          <p>Ein Schülerprojekt aus Zürich für dein iPhone. Midnight-Glass Design, Noten mit Plus-/Minuspunkten &amp; Was-wäre-wenn-Rechner, Tag/Woche-Stundenplan, Freie Zimmer, Hausaufgaben, digitaler Schülerausweis (Legi), Absenzen mit Einzel-Lektionswahl &amp; Entschuldigungs-PDF sowie live SBB/VBZ-Abfahrten.</p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
-              Im App Store laden
+              Kostenlos im App Store laden
             </a>
-            <a class="btn btn-secondary" href="download/MyGymi.apk" download>
-              Android (.apk) laden
+            <a class="btn btn-secondary" href="download/MyGymi.apk" data-android-block download>
+              Android (.apk)
             </a>
           </div>
-          <div class="hero-meta">
-            Kostenlos · Keine Werbung · Login bleibt lokal im Keychain / Keystore
+          <div id="hero-meta-text" class="hero-meta">
+            Kostenlos · Keine Werbung · 100% lokal im Keychain
           </div>
         </div>
 
@@ -118,7 +120,46 @@
 
     <section class="section">
       <div class="container">
-        <div class="section-label"><span class="idx">02</span><span>Aufbau</span></div>
+        <div class="section-label"><span class="idx">02</span><span>Einblick</span></div>
+        <div class="section-head">
+          <h2>Echte iPhone-Screenshots</h2>
+          <p>Midnight-Glass UI aus der Live-App – antippen zum Vergrössern.</p>
+        </div>
+
+        <div class="gallery-wrap">
+          <div id="screen-gallery" class="screen-gallery">
+            <div class="screen-card"><img src="assets/images/screens/01_start.png" alt="MyGymi Start &amp; Übersicht" loading="lazy"><div class="screen-card-cap">Übersicht &amp; Hausaufgaben</div></div>
+            <div class="screen-card"><img src="assets/images/screens/02_noten.png" alt="MyGymi Noten &amp; Rechner" loading="lazy"><div class="screen-card-cap">Noten &amp; Pluspunkte</div></div>
+            <div class="screen-card"><img src="assets/images/screens/03_stundenplan.png" alt="MyGymi Stundenplan" loading="lazy"><div class="screen-card-cap">Stundenplan &amp; Ausfälle</div></div>
+            <div class="screen-card"><img src="assets/images/screens/04_oev_pruefungen.png" alt="MyGymi ÖV &amp; Prüfungen" loading="lazy"><div class="screen-card-cap">Live SBB/ZVV &amp; Tests</div></div>
+            <div class="screen-card"><img src="assets/images/screens/05_freie_zimmer.png" alt="MyGymi Freie Zimmer" loading="lazy"><div class="screen-card-cap">Freie Schulzimmer</div></div>
+            <div class="screen-card"><img src="assets/images/screens/06_absenzen.png" alt="MyGymi Absenzen &amp; PDF" loading="lazy"><div class="screen-card-cap">Absenzen &amp; PDF</div></div>
+          </div>
+          <div class="gallery-controls">
+            <button id="gallery-prev" class="btn btn-secondary btn-sm" type="button">← Zurück</button>
+            <button id="gallery-next" class="btn btn-secondary btn-sm" type="button">Weiter →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-label"><span class="idx">03</span><span>Schulen &amp; Roadmap</span></div>
+        <div class="section-head">
+          <h2>Für alle TAM-/IN2-Schulen</h2>
+          <p>Deine Schule wird beim Login automatisch erkannt (grün = verifiziert getestet, blau = unterstützt).</p>
+        </div>
+        <div id="schools-grid" class="schools-grid" style="margin-bottom: 42px;"></div>
+
+        <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Aktuelle Roadmap</h3>
+        <div id="roadmap-grid" class="roadmap-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-label"><span class="idx">04</span><span>Aufbau</span></div>
         <div class="section-head">
           <h2>Wie MyGymi funktioniert</h2>
           <p>Direkte Verbindungen zu Schulportal und Fahrplan-API – ohne eigenen Server dazwischen.</p>
@@ -151,10 +192,10 @@
 
     <section id="download" class="section section-soft">
       <div class="container">
-        <div class="section-label"><span class="idx">03</span><span>Download</span></div>
+        <div class="section-label"><span class="idx">05</span><span>Download</span></div>
         <div class="section-head">
           <h2>App laden</h2>
-          <p>Kostenlos für iPhone (App Store) und Android – in unter einer Minute installiert.</p>
+          <p>Kostenlos für iPhone im Apple App Store (<span data-appstore-version>v1.0</span>) – in unter einer Minute eingerichtet.</p>
         </div>
 
         <div class="download-grid">
@@ -163,28 +204,29 @@
             <h3>Direkt im Apple App Store</h3>
             <p>Native SwiftUI-App mit Home- &amp; Sperrbildschirm-Widgets, Legi, Freie-Zimmer-Check, Zwischenzeugnis-PDF und lokalem Keychain.</p>
             <ol class="download-steps">
-              <li>Auf <strong>Im App Store laden</strong> tippen und MyGymi kostenlos installieren.</li>
+              <li>Auf <strong>Im App Store laden</strong> tippen (oder rechts mit der iPhone-Kamera scannen).</li>
               <li>Einmalig über dein gewohntes Schulportal (<code>in2.tam.ch</code>) anmelden.</li>
               <li>Deine Schule wird automatisch erkannt – danach bleiben die Daten aktuell.</li>
             </ol>
-            <div>
+            <div class="download-qr-row">
               <a class="btn btn-primary" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
                 Im App Store laden
               </a>
+              <div id="download-qr" class="download-qr-box" title="Mit iPhone scannen"></div>
             </div>
           </div>
 
-          <div class="download-card">
+          <div class="download-card" data-android-block>
             <span class="platform-tag">Android · ab Android 8.0</span>
             <h3>Direkt als signierte .apk laden</h3>
             <p>Native Kotlin- &amp; Jetpack-Compose-App mit Keystore-Verschlüsselung, Hintergrund-Sync, 72h-Prüfungserinnerung und Home-Widget.</p>
             <ol class="download-steps">
               <li>Auf <strong>MyGymi.apk herunterladen</strong> tippen.</li>
-              <li>Beim Öffnen einmalig <em>«Aus dieser Quelle zulassen»</em> bestätigen (falls Google Play Protect fragt: <em>«Weitere Details → Trotzdem installieren»</em>).</li>
+              <li>Beim Öffnen einmalig <em>«Aus dieser Quelle zulassen»</em> bestätigen.</li>
               <li>Installieren und direkt mit deinem Schul-Intranet anmelden.</li>
             </ol>
             <div>
-              <a class="btn btn-primary" href="download/MyGymi.apk" download>
+              <a class="btn btn-secondary" href="download/MyGymi.apk" download>
                 MyGymi.apk herunterladen
               </a>
             </div>
@@ -192,6 +234,11 @@
         </div>
       </div>
     </section>
+
+    <div id="screen-lightbox" class="lightbox" hidden>
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Schliessen">×</button>
+      <img id="lightbox-img" src="" alt="">
+    </div>
   </main>
 
   <footer class="footer">
@@ -210,7 +257,8 @@
           <h4>App &amp; Hilfe</h4>
           <ul class="footer-links">
             <li><a href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">iOS (App Store)</a></li>
-            <li><a href="download/MyGymi.apk" download>Android APK laden</a></li>
+            <li data-android-block><a href="download/MyGymi.apk" download>Android APK laden</a></li>
+            <li><a href="/changelog">Neuigkeiten</a></li>
             <li><a href="/support">Support &amp; FAQ</a></li>
             <li><a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a></li>
           </ul>
@@ -226,11 +274,15 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 MyGymi · Mark Sklyar, Zürich</span>
-        <span>Privates Schülerprojekt · KSH &amp; KZO</span>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <span>Privates Schülerprojekt · KSH &amp; KZO</span>
+          <a class="footer-admin-link" href="/admin/">Admin</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <script src="assets/qr.js"></script>
   <script src="assets/app.js"></script>
   <script data-goatcounter="https://mygymi.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>

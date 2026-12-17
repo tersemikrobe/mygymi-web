@@ -4,129 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Broadcast Admin – MyGymi</title>
+  <title>Control Tower · Admin – MyGymi</title>
   <link rel="icon" type="image/png" href="../assets/images/mygymi-logo.png">
   <link rel="apple-touch-icon" href="../assets/images/mygymi-logo.png">
   <link rel="stylesheet" href="../assets/style.css">
   <style>
-    .admin-grid {
-      display: grid;
-      gap: 20px;
+    .admin-grid { display: grid; gap: 20px; }
+    .admin-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .admin-field label { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+    .admin-input, .admin-textarea, .admin-select {
+      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 0.94rem;
     }
-    .admin-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .admin-field label {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .admin-input,
-    .admin-textarea,
-    .admin-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 0.94rem;
-    }
-    .admin-textarea {
-      resize: vertical;
-      min-height: 84px;
-    }
-    .admin-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .admin-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      color: var(--text);
-      cursor: pointer;
-    }
+    .admin-textarea { resize: vertical; min-height: 84px; }
+    .admin-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .admin-check { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--text); cursor: pointer; }
     .admin-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      font-family: var(--font-mono);
-      background: var(--surface-muted);
-      color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 600; font-family: var(--font-mono);
+      background: var(--surface-muted); color: var(--text-secondary);
     }
-    .admin-pill--ok {
-      background: rgba(22, 163, 74, 0.14);
-      color: #15803D;
-    }
-    :root[data-theme="dark"] .admin-pill--ok {
-      color: #4ADE80;
-    }
-    .admin-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .admin-pill--ok { background: rgba(34, 197, 94, 0.16); color: #4ADE80; }
+    :root[data-theme="light"] .admin-pill--ok { color: #15803D; }
+    .admin-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .admin-preview-box {
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: var(--bg);
-      margin-top: 8px;
-      margin-bottom: 16px;
+      border: 1px dashed var(--border); border-radius: var(--radius-md);
+      overflow: hidden; background: var(--bg); margin-top: 8px; margin-bottom: 16px;
     }
-    .admin-preview-empty {
-      padding: 14px 18px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+    .admin-preview-empty { padding: 14px 18px; font-size: 0.86rem; color: var(--text-muted); }
     .admin-status {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      background: var(--surface-muted);
-      color: var(--text-secondary);
-      display: none;
+      margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: 0.88rem; background: var(--surface-muted); color: var(--text-secondary); display: none;
     }
-    .admin-status.visible {
-      display: block;
-    }
-    .admin-status--ok {
-      background: rgba(22, 163, 74, 0.12);
-      color: #15803D;
-    }
-    .admin-status--err {
-      background: rgba(217, 30, 24, 0.12);
-      color: #B91C1C;
-    }
-    :root[data-theme="dark"] .admin-status--ok {
-      color: #4ADE80;
-    }
-    :root[data-theme="dark"] .admin-status--err {
-      color: #FCA5A5;
-    }
+    .admin-status.visible { display: block; }
+    .admin-status--ok { background: rgba(34, 197, 94, 0.14); color: #4ADE80; }
+    .admin-status--err { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; }
+    :root[data-theme="light"] .admin-status--ok { color: #15803D; }
+    :root[data-theme="light"] .admin-status--err { color: #B91C1C; }
     .admin-link-btn {
-      background: transparent;
-      border: none;
-      padding: 0;
-      color: var(--brand-blue);
-      font-size: 0.86rem;
-      cursor: pointer;
-      text-decoration: underline;
+      background: transparent; border: none; padding: 0; color: var(--brand-blue);
+      font-size: 0.86rem; cursor: pointer; text-decoration: underline;
     }
+    .admin-subcard {
+      padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--bg-soft); margin-bottom: 16px;
+    }
+    .admin-subcard h3 { margin: 0 0 10px; font-size: 1.02rem; }
   </style>
 </head>
 <body>
@@ -138,15 +62,13 @@
       </a>
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
         <a href="/">Startseite</a>
-        <a href="/#download">Download</a>
+        <a href="/changelog">Neuigkeiten</a>
         <a href="/support">Support &amp; FAQ</a>
         <a href="/datenschutz">Datenschutz</a>
-        <a href="/impressum">Impressum</a>
-        <a href="/agb">AGB</a>
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
-        <a class="btn btn-primary btn-sm" href="/#download">App laden</a>
+        <a class="btn btn-primary btn-sm" href="/">Zur Website</a>
         <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -157,13 +79,14 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>Broadcast Admin</h1>
-        <p>Steuere hier das globale Banner für die MyGymi iOS-App und die Website mygymi.ch gleichzeitig.</p>
+        <h1>MyGymi Control Tower</h1>
+        <p>Steuere App- &amp; Website-Banner, Inhalte, Tickets, Analysen, QR-Poster und Sicherheit an einem Ort.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container legal-wrap admin-grid">
+        <!-- Lock Gate -->
         <div id="auth-gate" class="legal-card">
           <form id="unlock-form" hidden>
             <h2 style="margin-top: 0;">Admin-Login</h2>
@@ -182,8 +105,8 @@
             <h2 style="margin-top: 0;">Admin-Login · Ersteinrichtung</h2>
             <p style="margin-bottom: 14px;">Kein Passwort im Code gespeichert. Gib einmalig dein GitHub PAT (mit Schreibrecht auf <code>mygymi-web</code>) ein und wähle dein persönliches Admin-Passwort für dieses Gerät.</p>
             <div class="admin-field">
-              <label for="setup-pat">GitHub Personal Access Token (Fine-grained: <code>mygymi-web</code> -&gt; Contents Read/Write)</label>
-              <input id="setup-pat" class="admin-input" type="password" autocomplete="off" placeholder="github_pat_... oder ghp_..." required>
+              <label for="setup-pat">GitHub Personal Access Token (<code>public_repo</code> oder Fine-grained: <code>mygymi-web</code> -&gt; Contents Read/Write)</label>
+              <input id="setup-pat" class="admin-input" type="password" autocomplete="off" placeholder="ghp_... oder github_pat_..." required>
             </div>
             <div class="admin-field">
               <label for="setup-password">Admin-Passwort festlegen (mind. 6 Zeichen)</label>
@@ -201,82 +124,308 @@
           <div id="auth-status" class="admin-status" role="status"></div>
         </div>
 
+        <!-- Unlocked 6-Tab Admin Panel -->
         <div id="admin-panel" class="legal-card" hidden>
           <div class="admin-row" style="justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
-            <span class="admin-pill admin-pill--ok">✓ Entsperrt (AES-GCM Tresor)</span>
+            <div class="admin-row">
+              <span class="admin-pill admin-pill--ok">✓ Entsperrt (AES-GCM Tresor)</span>
+              <span id="autolock-pill" class="admin-pill">Auto-Lock: 15:00</span>
+            </div>
             <div class="admin-row">
               <button id="btn-lock" class="btn btn-secondary btn-sm" type="button">Sperren</button>
               <button id="btn-reset-vault" class="btn btn-secondary btn-sm" type="button">Tresor löschen</button>
             </div>
           </div>
 
-          <h2 style="margin-top: 0;">Nachricht bearbeiten</h2>
-          <div class="admin-presets">
-            <button class="btn btn-secondary btn-sm" type="button" data-preset="update">Preset: Update</button>
-            <button class="btn btn-secondary btn-sm" type="button" data-preset="wartung">Preset: Wartung</button>
-            <button class="btn btn-secondary btn-sm" type="button" data-preset="hinweis">Preset: Hinweis</button>
-            <button class="btn btn-secondary btn-sm" type="button" data-preset="leeren">Leeren</button>
+          <div class="admin-tabs" role="tablist">
+            <button class="admin-tab-btn active" type="button" data-admin-tab="overview">Übersicht</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="broadcasts">Broadcasts</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="content">Website-Inhalte</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="tickets">Tickets</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="marketing">Marketing &amp; QR</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="security">Sicherheit &amp; Backup</button>
           </div>
 
-          <div class="admin-field">
-            <label for="b-title">Titel</label>
-            <input id="b-title" class="admin-input" type="text" placeholder="z. B. Neues Update verfügbar">
-          </div>
+          <!-- TAB 1: OVERVIEW -->
+          <div data-admin-pane="overview">
+            <div class="admin-subcard">
+              <div class="admin-row" style="justify-content: space-between; margin-bottom: 10px;">
+                <h3 style="margin:0;">Live-Ampel-Status &amp; Kill-Switch</h3>
+                <div class="admin-row">
+                  <button id="btn-refresh-overview" class="btn btn-secondary btn-sm" type="button">Status prüfen</button>
+                  <button id="btn-killswitch" class="btn btn-primary btn-sm" type="button">1-Klick Wartungsmodus</button>
+                </div>
+              </div>
+              <div id="health-grid" class="admin-dashboard-grid"></div>
+            </div>
 
-          <div class="admin-field">
-            <label for="b-body">Nachricht</label>
-            <textarea id="b-body" class="admin-textarea" rows="3" placeholder="Nachricht an alle App- und Website-Besucher"></textarea>
-          </div>
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>App Store Monitor (CH)</h3>
+                <div id="appstore-monitor" style="font-size:0.88rem; color:var(--text-secondary);">Lade App Store Daten…</div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>GitHub Pages &amp; Deploy</h3>
+                <div id="deploy-status" style="font-size:0.88rem; color:var(--text-secondary);">Lade Deploy-Status…</div>
+              </div>
+            </div>
 
-          <div class="admin-field">
-            <label for="b-style">Stil</label>
-            <select id="b-style" class="admin-select">
-              <option value="info">Info (Blau)</option>
-              <option value="warning">Warnung (Orange)</option>
-              <option value="urgent">Wichtig (Rot)</option>
-            </select>
-          </div>
+            <div class="admin-subcard" style="margin-top:16px;">
+              <div class="admin-row" style="justify-content: space-between; margin-bottom:8px;">
+                <h3 style="margin:0;">GoatCounter Website-Analysen</h3>
+                <div class="admin-row">
+                  <a class="btn btn-primary btn-sm" href="https://mygymi.goatcounter.com" target="_blank" rel="noopener">Dashboard öffnen</a>
+                  <button id="btn-toggle-gc" class="btn btn-secondary btn-sm" type="button">Live-Vorschau ein/aus</button>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Zählt Besuche auf allen öffentlichen Seiten plus Events <code>click-app-store</code>, <code>click-android-apk</code> und Kampagnen (<code>src-insta</code>, <code>src-tiktok</code>, …).</p>
+              <div id="gc-frame-wrap" hidden style="margin-top:12px;">
+                <iframe id="gc-iframe" title="GoatCounter" style="width:100%; height:460px; border:1px solid var(--border); border-radius:8px; background:#fff;"></iframe>
+              </div>
+            </div>
 
-          <div class="admin-field">
-            <label for="b-action-title">Optional: Button-Text</label>
-            <input id="b-action-title" class="admin-input" type="text" placeholder="z. B. Im App Store laden">
-          </div>
-
-          <div class="admin-field">
-            <label for="b-action-url">Optional: Button-URL (https://...)</label>
-            <input id="b-action-url" class="admin-input" type="url" placeholder="https://apps.apple.com/ch/app/mygymi/id6844428673">
-          </div>
-
-          <div class="admin-row" style="margin-bottom: 14px; gap: 18px;">
-            <label class="admin-check">
-              <input id="b-active" type="checkbox" checked>
-              <span>Banner aktiv</span>
-            </label>
-            <label class="admin-check">
-              <input id="b-maintenance" type="checkbox">
-              <span>Wartungsmodus (nicht ausblendbar)</span>
-            </label>
-          </div>
-
-          <div class="admin-field">
-            <label for="b-min-build">Mindest-Build (nur App, 0 = alle)</label>
-            <input id="b-min-build" class="admin-input" type="number" min="0" max="9999" value="0">
-          </div>
-
-          <div class="admin-field" style="margin-bottom: 6px;">
-            <label>Live-Vorschau (Website-Banner)</label>
-            <div id="preview-slot" class="admin-preview-box">
-              <div class="admin-preview-empty">Banner ist deaktiviert oder leer.</div>
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Letzte Commits (mygymi-web)</h3>
+                <div id="commit-list" class="admin-item-list"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>App Store Rezensionen (CH)</h3>
+                <div id="reviews-list" class="admin-item-list"></div>
+              </div>
             </div>
           </div>
 
-          <div class="admin-row">
-            <button id="btn-publish" class="btn btn-primary btn-sm" type="button">Live veröffentlichen (App &amp; Website)</button>
-            <button id="btn-deactivate" class="btn btn-secondary btn-sm" type="button">Banner deaktivieren</button>
-            <button id="btn-reload" class="btn btn-secondary btn-sm" type="button">Aktuellen Stand neu laden</button>
+          <!-- TAB 2: BROADCASTS -->
+          <div data-admin-pane="broadcasts" hidden>
+            <div class="admin-presets">
+              <button class="btn btn-secondary btn-sm" type="button" data-preset="update">Preset: Update</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-preset="wartung">Preset: Wartung</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-preset="hinweis">Preset: Hinweis</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-preset="leeren">Leeren</button>
+            </div>
+
+            <div class="admin-field">
+              <label for="b-title">Titel</label>
+              <input id="b-title" class="admin-input" type="text" placeholder="z. B. Neues Update verfügbar">
+            </div>
+
+            <div class="admin-field">
+              <label for="b-body">Nachricht</label>
+              <textarea id="b-body" class="admin-textarea" rows="3" placeholder="Nachricht an alle App- und Website-Besucher"></textarea>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+              <div class="admin-field">
+                <label for="b-style">Stil</label>
+                <select id="b-style" class="admin-select">
+                  <option value="info">Info (Blau)</option>
+                  <option value="warning">Warnung (Orange)</option>
+                  <option value="urgent">Wichtig (Rot)</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="b-target">Ziel</label>
+                <select id="b-target" class="admin-select">
+                  <option value="both">App &amp; Website</option>
+                  <option value="app">Nur iOS-App</option>
+                  <option value="web">Nur Website</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="b-min-build">Mindest-Build (nur App, 0 = alle)</label>
+                <input id="b-min-build" class="admin-input" type="number" min="0" max="9999" value="0">
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+              <div class="admin-field">
+                <label for="b-action-title">Optional: Button-Text</label>
+                <input id="b-action-title" class="admin-input" type="text" placeholder="z. B. Im App Store laden">
+              </div>
+              <div class="admin-field">
+                <label for="b-action-url">Optional: Button-URL (https://...)</label>
+                <input id="b-action-url" class="admin-input" type="url" placeholder="https://apps.apple.com/ch/app/mygymi/id6844428673">
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+              <div class="admin-field">
+                <label for="b-expires">Optional: Automatisch ausblenden ab (Datum/Zeit)</label>
+                <input id="b-expires" class="admin-input" type="datetime-local">
+              </div>
+              <div class="admin-field">
+                <label for="b-countdown">Optional: Live-Countdown bis (Datum/Zeit)</label>
+                <input id="b-countdown" class="admin-input" type="datetime-local">
+              </div>
+            </div>
+
+            <div class="admin-row" style="margin-bottom: 14px; gap: 18px;">
+              <label class="admin-check">
+                <input id="b-active" type="checkbox" checked>
+                <span>Banner aktiv</span>
+              </label>
+              <label class="admin-check">
+                <input id="b-maintenance" type="checkbox">
+                <span>Wartungsmodus (nicht ausblendbar)</span>
+              </label>
+            </div>
+
+            <div class="admin-field" style="margin-bottom: 6px;">
+              <label>Live-Vorschau (Website-Banner)</label>
+              <div id="preview-slot" class="admin-preview-box">
+                <div class="admin-preview-empty">Banner ist deaktiviert oder leer.</div>
+              </div>
+            </div>
+
+            <div class="admin-row">
+              <button id="btn-publish" class="btn btn-primary btn-sm" type="button">Live veröffentlichen</button>
+              <button id="btn-deactivate" class="btn btn-secondary btn-sm" type="button">Banner deaktivieren</button>
+              <button id="btn-reload" class="btn btn-secondary btn-sm" type="button">Stand neu laden</button>
+            </div>
+
+            <div id="publish-status" class="admin-status" role="status"></div>
+
+            <div class="admin-subcard" style="margin-top:20px; margin-bottom:0;">
+              <h3 style="margin-bottom:6px;">Verlauf (letzte 10 Meldungen)</h3>
+              <div id="history-list" class="admin-item-list"></div>
+            </div>
           </div>
 
-          <div id="publish-status" class="admin-status" role="status"></div>
+          <!-- TAB 3: WEBSITE CONTENT -->
+          <div data-admin-pane="content" hidden>
+            <div class="admin-subcard">
+              <h3>Startseiten-Texte &amp; Android-Anzeige (<code>config/site.json</code>)</h3>
+              <div class="admin-field">
+                <label for="site-badge">Hero-Badge oben</label>
+                <input id="site-badge" class="admin-input" type="text">
+              </div>
+              <div class="admin-field">
+                <label for="site-notice">Hero-Hinweiszeile darunter</label>
+                <input id="site-notice" class="admin-input" type="text">
+              </div>
+              <label class="admin-check" style="margin-bottom:12px;">
+                <input id="site-android" type="checkbox">
+                <span>Android-APK-Buttons auf der Website anzeigen</span>
+              </label>
+              <button id="btn-save-site" class="btn btn-primary btn-sm" type="button">Startseite speichern</button>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>Changelog (<code>config/changelog.json</code>)</h3>
+              <div id="editor-changelog" class="admin-item-list"></div>
+              <div class="admin-row" style="margin-top:12px;">
+                <button id="btn-add-changelog" class="btn btn-secondary btn-sm" type="button">+ Release hinzufügen</button>
+                <button id="btn-save-changelog" class="btn btn-primary btn-sm" type="button">Changelog speichern</button>
+              </div>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>FAQ (<code>config/faq.json</code>)</h3>
+              <div id="editor-faq" class="admin-item-list"></div>
+              <div class="admin-row" style="margin-top:12px;">
+                <button id="btn-add-faq" class="btn btn-secondary btn-sm" type="button">+ Frage hinzufügen</button>
+                <button id="btn-save-faq" class="btn btn-primary btn-sm" type="button">FAQ speichern</button>
+              </div>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>TAM-Schulen (<code>config/schools.json</code>)</h3>
+              <div id="editor-schools" class="admin-item-list"></div>
+              <div class="admin-row" style="margin-top:12px;">
+                <button id="btn-add-school" class="btn btn-secondary btn-sm" type="button">+ Schule hinzufügen</button>
+                <button id="btn-save-schools" class="btn btn-primary btn-sm" type="button">Schulen speichern</button>
+              </div>
+            </div>
+
+            <div class="admin-subcard" style="margin-bottom:0;">
+              <h3>Roadmap (<code>config/roadmap.json</code>)</h3>
+              <div id="editor-roadmap" class="admin-item-list"></div>
+              <div class="admin-row" style="margin-top:12px;">
+                <button id="btn-add-roadmap" class="btn btn-secondary btn-sm" type="button">+ Eintrag hinzufügen</button>
+                <button id="btn-save-roadmap" class="btn btn-primary btn-sm" type="button">Roadmap speichern</button>
+              </div>
+            </div>
+            <div id="content-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB 4: TICKETS (GITHUB ISSUES) -->
+          <div data-admin-pane="tickets" hidden>
+            <div class="admin-row" style="justify-content: space-between; margin-bottom:12px;">
+              <div class="admin-row">
+                <button class="btn btn-secondary btn-sm" type="button" data-issue-state="open">Offen</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-issue-state="closed">Geschlossen</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-issue-state="all">Alle</button>
+              </div>
+              <button id="btn-reload-issues" class="btn btn-primary btn-sm" type="button">Tickets laden</button>
+            </div>
+            <div id="tickets-list" class="admin-item-list"></div>
+            <div id="tickets-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB 5: MARKETING & QR -->
+          <div data-admin-pane="marketing" hidden>
+            <div class="admin-subcard">
+              <h3>Kampagnen-Link-Generator (für GoatCounter)</h3>
+              <div class="admin-presets">
+                <button class="btn btn-secondary btn-sm" type="button" data-src-preset="insta">insta</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-src-preset="tiktok">tiktok</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-src-preset="whatsapp">whatsapp</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-src-preset="ksh-chat">ksh-chat</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-src-preset="poster">poster</button>
+              </div>
+              <div class="admin-field">
+                <label for="mkt-src">Quelle (<code>?src=...</code>)</label>
+                <input id="mkt-src" class="admin-input" type="text" value="insta">
+              </div>
+              <div class="admin-field">
+                <label for="mkt-url">Fertiger Link</label>
+                <input id="mkt-url" class="admin-input" type="text" readonly>
+              </div>
+              <button id="btn-copy-mkt" class="btn btn-primary btn-sm" type="button">Link kopieren</button>
+            </div>
+
+            <div class="admin-subcard" style="margin-bottom:0;">
+              <h3>QR-Code &amp; A4-Schulhaus-Poster (App Store)</h3>
+              <div class="admin-row" style="align-items:flex-start; gap:20px;">
+                <canvas id="qr-canvas" style="width:220px; height:220px; border-radius:12px; border:1px solid var(--border); background:#fff;"></canvas>
+                <div style="display:grid; gap:10px;">
+                  <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Hochauflösender QR-Code (1024×1024 PNG) mit MyGymi-Logo für Storys, Flyer oder Präsentationen.</p>
+                  <button id="btn-download-qr" class="btn btn-primary btn-sm" type="button">QR-Code als PNG herunterladen</button>
+                  <button id="btn-print-poster" class="btn btn-secondary btn-sm" type="button">A4-Poster drucken / als PDF speichern</button>
+                </div>
+              </div>
+            </div>
+            <div id="marketing-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB 6: SECURITY & BACKUP -->
+          <div data-admin-pane="security" hidden>
+            <div class="admin-subcard">
+              <h3>GitHub Token-Status</h3>
+              <div id="token-info" style="font-size:0.88rem; color:var(--text-secondary);">Prüfe Token…</div>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>Admin-Passwort ändern</h3>
+              <div class="admin-field">
+                <label for="new-pw">Neues Admin-Passwort (mind. 6 Zeichen)</label>
+                <input id="new-pw" class="admin-input" type="password" minlength="6" autocomplete="new-password">
+              </div>
+              <div class="admin-field">
+                <label for="new-pw2">Neues Admin-Passwort bestätigen</label>
+                <input id="new-pw2" class="admin-input" type="password" minlength="6" autocomplete="new-password">
+              </div>
+              <button id="btn-change-pw" class="btn btn-primary btn-sm" type="button">Passwort aktualisieren</button>
+            </div>
+
+            <div class="admin-subcard" style="margin-bottom:0;">
+              <h3>Konfigurations-Backup</h3>
+              <p style="margin:0 0 12px; font-size:0.88rem; color:var(--text-secondary);">Lädt alle <code>config/*.json</code>-Dateien als einzelnes JSON-Backup herunter.</p>
+              <button id="btn-backup-all" class="btn btn-secondary btn-sm" type="button">Komplettes Backup herunterladen</button>
+            </div>
+            <div id="security-status" class="admin-status" role="status"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -288,559 +437,16 @@
         <span>© 2026 MyGymi</span>
         <div class="footer-links-inline">
           <a href="/">Startseite</a>
+          <a href="/changelog">Neuigkeiten</a>
           <a href="/support">Support</a>
           <a href="/datenschutz">Datenschutz</a>
-          <a href="/impressum">Impressum</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="../assets/qr.js"></script>
   <script src="../assets/app.js"></script>
-  <script>
-    (function () {
-      const VAULT_KEY = "mygymi_admin_vault_v1";
-      const LEGACY_PAT_KEY = "mygymi_admin_github_pat";
-      const REPO_API_URL = "https://api.github.com/repos/tersemikrobe/mygymi-web";
-      const CONTENTS_API_URL = REPO_API_URL + "/contents/config/broadcast.json";
-
-      // Clean up any legacy plaintext PAT entry
-      try {
-        localStorage.removeItem(LEGACY_PAT_KEY);
-      } catch (_) {}
-
-      let sessionPat = "";
-
-      const authGate = document.getElementById("auth-gate");
-      const unlockForm = document.getElementById("unlock-form");
-      const setupForm = document.getElementById("setup-form");
-      const unlockPasswordInput = document.getElementById("unlock-password");
-      const setupPatInput = document.getElementById("setup-pat");
-      const setupPasswordInput = document.getElementById("setup-password");
-      const setupPasswordConfirmInput = document.getElementById("setup-password-confirm");
-      const btnUnlock = document.getElementById("btn-unlock");
-      const btnSetup = document.getElementById("btn-setup");
-      const btnSwitchSetup = document.getElementById("btn-switch-setup");
-      const authStatus = document.getElementById("auth-status");
-
-      const adminPanel = document.getElementById("admin-panel");
-      const btnLock = document.getElementById("btn-lock");
-      const btnResetVault = document.getElementById("btn-reset-vault");
-
-      const fTitle = document.getElementById("b-title");
-      const fBody = document.getElementById("b-body");
-      const fStyle = document.getElementById("b-style");
-      const fActionTitle = document.getElementById("b-action-title");
-      const fActionUrl = document.getElementById("b-action-url");
-      const fActive = document.getElementById("b-active");
-      const fMaintenance = document.getElementById("b-maintenance");
-      const fMinBuild = document.getElementById("b-min-build");
-
-      const previewSlot = document.getElementById("preview-slot");
-      const publishStatus = document.getElementById("publish-status");
-      const btnPublish = document.getElementById("btn-publish");
-      const btnDeactivate = document.getElementById("btn-deactivate");
-      const btnReload = document.getElementById("btn-reload");
-
-      function utf8ToBase64(str) {
-        const bytes = new TextEncoder().encode(str);
-        return bytesToBase64(bytes);
-      }
-
-      function base64ToUtf8(b64) {
-        const bytes = base64ToBytes(b64);
-        return new TextDecoder().decode(bytes);
-      }
-
-      function bytesToBase64(bytes) {
-        let binary = "";
-        for (let i = 0; i < bytes.length; i++) {
-          binary += String.fromCharCode(bytes[i]);
-        }
-        return btoa(binary);
-      }
-
-      function base64ToBytes(b64) {
-        const clean = b64.replace(/\s+/g, "");
-        const binary = atob(clean);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        return bytes;
-      }
-
-      function setBoxStatus(el, text, kind) {
-        if (!text) {
-          el.textContent = "";
-          el.className = "admin-status";
-          return;
-        }
-        el.textContent = text;
-        el.className = "admin-status visible" + (kind ? " admin-status--" + kind : "");
-      }
-
-      function readVault() {
-        try {
-          const raw = localStorage.getItem(VAULT_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.v === 1 && parsed.salt && parsed.iv && parsed.ct) {
-            return parsed;
-          }
-        } catch (_) {}
-        return null;
-      }
-
-      async function deriveAesKey(password, saltBytes) {
-        const baseKey = await crypto.subtle.importKey(
-          "raw",
-          new TextEncoder().encode(password),
-          { name: "PBKDF2" },
-          false,
-          ["deriveKey"]
-        );
-        return crypto.subtle.deriveKey(
-          {
-            name: "PBKDF2",
-            salt: saltBytes,
-            iterations: 100000,
-            hash: "SHA-256"
-          },
-          baseKey,
-          { name: "AES-GCM", length: 256 },
-          false,
-          ["encrypt", "decrypt"]
-        );
-      }
-
-      async function encryptVault(pat, password) {
-        const salt = crypto.getRandomValues(new Uint8Array(16));
-        const iv = crypto.getRandomValues(new Uint8Array(12));
-        const key = await deriveAesKey(password, salt);
-        const ctBuf = await crypto.subtle.encrypt(
-          { name: "AES-GCM", iv: iv },
-          key,
-          new TextEncoder().encode(pat)
-        );
-        return {
-          v: 1,
-          salt: bytesToBase64(salt),
-          iv: bytesToBase64(iv),
-          ct: bytesToBase64(new Uint8Array(ctBuf))
-        };
-      }
-
-      async function decryptVault(vault, password) {
-        const salt = base64ToBytes(vault.salt);
-        const iv = base64ToBytes(vault.iv);
-        const ct = base64ToBytes(vault.ct);
-        const key = await deriveAesKey(password, salt);
-        const ptBuf = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: iv },
-          key,
-          ct
-        );
-        return new TextDecoder().decode(ptBuf);
-      }
-
-      function showAuthMode(mode) {
-        sessionPat = "";
-        adminPanel.hidden = true;
-        authGate.hidden = false;
-        setBoxStatus(publishStatus, "", "");
-        if (mode === "unlock") {
-          unlockForm.hidden = false;
-          setupForm.hidden = true;
-          unlockPasswordInput.value = "";
-          unlockPasswordInput.focus();
-        } else {
-          unlockForm.hidden = true;
-          setupForm.hidden = false;
-          setupPatInput.value = "";
-          setupPasswordInput.value = "";
-          setupPasswordConfirmInput.value = "";
-          setupPatInput.focus();
-        }
-      }
-
-      function enterUnlockedState(pat) {
-        sessionPat = pat;
-        unlockPasswordInput.value = "";
-        setupPatInput.value = "";
-        setupPasswordInput.value = "";
-        setupPasswordConfirmInput.value = "";
-        setBoxStatus(authStatus, "", "");
-        authGate.hidden = true;
-        adminPanel.hidden = false;
-        renderPreview();
-        loadCurrentBroadcast();
-      }
-
-      function resolveSafeUrl(rawUrl) {
-        const trimmed = (rawUrl || "").trim();
-        if (!trimmed) return null;
-        if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
-        try {
-          const parsed = new URL(trimmed);
-          if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.toString();
-        } catch (_) {}
-        return null;
-      }
-
-      function renderPreview() {
-        previewSlot.innerHTML = "";
-        const title = fTitle.value.trim();
-        const body = fBody.value.trim();
-        const isMaint = fMaintenance.checked;
-        const isActive = fActive.checked || isMaint;
-
-        if (!isActive || (!title && !body)) {
-          const empty = document.createElement("div");
-          empty.className = "admin-preview-empty";
-          empty.textContent = "Banner ist deaktiviert oder leer.";
-          previewSlot.appendChild(empty);
-          return;
-        }
-
-        const rawStyle = fStyle.value;
-        const variant = isMaint ? "urgent" : (rawStyle === "warning" || rawStyle === "urgent" ? rawStyle : "info");
-        const badgeLabel = isMaint ? "Wartung" : (variant === "urgent" ? "Wichtig" : (variant === "warning" ? "Hinweis" : "Info"));
-
-        const banner = document.createElement("div");
-        banner.className = "broadcast-banner broadcast-banner--" + variant;
-        const inner = document.createElement("div");
-        inner.className = "container broadcast-inner";
-        const content = document.createElement("div");
-        content.className = "broadcast-content";
-
-        const badge = document.createElement("span");
-        badge.className = "broadcast-badge";
-        badge.textContent = badgeLabel;
-        content.appendChild(badge);
-
-        if (title) {
-          const tEl = document.createElement("strong");
-          tEl.className = "broadcast-title";
-          tEl.textContent = title;
-          content.appendChild(tEl);
-        }
-        if (body) {
-          const bEl = document.createElement("span");
-          bEl.className = "broadcast-body";
-          bEl.textContent = body;
-          content.appendChild(bEl);
-        }
-
-        const actions = document.createElement("div");
-        actions.className = "broadcast-actions";
-        const safeUrl = resolveSafeUrl(fActionUrl.value);
-        if (safeUrl) {
-          const cta = document.createElement("a");
-          cta.className = "broadcast-cta";
-          cta.href = safeUrl;
-          cta.textContent = fActionTitle.value.trim() || "Mehr erfahren";
-          cta.target = "_blank";
-          cta.rel = "noopener noreferrer";
-          actions.appendChild(cta);
-        }
-
-        inner.appendChild(content);
-        inner.appendChild(actions);
-        banner.appendChild(inner);
-        previewSlot.appendChild(banner);
-      }
-
-      function applyMessageToForm(data) {
-        if (!data || typeof data !== "object") return;
-        fTitle.value = typeof data.title === "string" ? data.title : "";
-        fBody.value = typeof data.body === "string" ? data.body : "";
-        fStyle.value = (data.style === "warning" || data.style === "urgent") ? data.style : "info";
-        fActionTitle.value = typeof data.actionTitle === "string" ? data.actionTitle : "";
-        fActionUrl.value = typeof data.actionURL === "string" ? data.actionURL : "";
-        fActive.checked = data.active === true;
-        fMaintenance.checked = data.maintenanceMode === true;
-        fMinBuild.value = Number.isInteger(data.minBuildNumber) && data.minBuildNumber > 0 ? String(data.minBuildNumber) : "0";
-        renderPreview();
-      }
-
-      async function loadCurrentBroadcast() {
-        if (sessionPat) {
-          try {
-            const res = await fetch(CONTENTS_API_URL + "?ref=main&t=" + Date.now(), {
-              headers: {
-                "Authorization": "Bearer " + sessionPat,
-                "Accept": "application/vnd.github+json"
-              },
-              cache: "no-store"
-            });
-            if (res.ok) {
-              const obj = await res.json();
-              if (obj && typeof obj.content === "string") {
-                const decoded = JSON.parse(base64ToUtf8(obj.content));
-                applyMessageToForm(decoded);
-                return;
-              }
-            }
-          } catch (_) {}
-        }
-
-        try {
-          const res = await fetch("/config/broadcast.json?t=" + Date.now(), { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            applyMessageToForm(data);
-          }
-        } catch (_) {}
-      }
-
-      function buildPayloadObject(forceDeactivate) {
-        const id = "msg-" + Math.floor(Date.now() / 1000);
-        const minBuild = parseInt(fMinBuild.value, 10);
-        const obj = {
-          id: id,
-          active: forceDeactivate ? false : fActive.checked,
-          title: fTitle.value.trim(),
-          body: fBody.value.trim(),
-          style: fStyle.value,
-          actionTitle: fActionTitle.value.trim(),
-          actionURL: fActionUrl.value.trim(),
-          updatedAt: new Date().toISOString()
-        };
-        if (!forceDeactivate && fMaintenance.checked) {
-          obj.maintenanceMode = true;
-        }
-        if (!forceDeactivate && Number.isFinite(minBuild) && minBuild > 0) {
-          obj.minBuildNumber = minBuild;
-        }
-        return obj;
-      }
-
-      async function publish(forceDeactivate) {
-        if (!sessionPat) {
-          showAuthMode(readVault() ? "unlock" : "setup");
-          setBoxStatus(authStatus, "Sitzung gesperrt. Bitte erneut entsperren.", "err");
-          return;
-        }
-
-        btnPublish.disabled = true;
-        btnDeactivate.disabled = true;
-        setBoxStatus(publishStatus, "Veröffentliche über GitHub API...", "");
-
-        try {
-          const getRes = await fetch(CONTENTS_API_URL + "?ref=main&t=" + Date.now(), {
-            headers: {
-              "Authorization": "Bearer " + sessionPat,
-              "Accept": "application/vnd.github+json"
-            },
-            cache: "no-store"
-          });
-
-          if (!getRes.ok) {
-            const errTxt = await getRes.text();
-            throw new Error("GitHub GET HTTP " + getRes.status + ": " + errTxt);
-          }
-          const getObj = await getRes.json();
-          const sha = getObj.sha;
-
-          const messageObj = buildPayloadObject(forceDeactivate);
-          if (forceDeactivate) {
-            fActive.checked = false;
-            fMaintenance.checked = false;
-            renderPreview();
-          }
-
-          const jsonText = JSON.stringify(messageObj, null, 2) + "\n";
-          const bodyPayload = {
-            message: "chore: update app broadcast (" + messageObj.id + ")",
-            content: utf8ToBase64(jsonText),
-            branch: "main"
-          };
-          if (sha) {
-            bodyPayload.sha = sha;
-          }
-
-          const putRes = await fetch(CONTENTS_API_URL, {
-            method: "PUT",
-            headers: {
-              "Authorization": "Bearer " + sessionPat,
-              "Accept": "application/vnd.github+json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify(bodyPayload)
-          });
-
-          if (!putRes.ok) {
-            const putErr = await putRes.text();
-            throw new Error("GitHub PUT HTTP " + putRes.status + ": " + putErr);
-          }
-
-          const nowStr = new Date().toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
-          if (forceDeactivate) {
-            setBoxStatus(publishStatus, "Banner deaktiviert (" + nowStr + "). In ca. 1–2 Min. in App und Website aktiv.", "ok");
-          } else {
-            setBoxStatus(publishStatus, "Erfolgreich veröffentlicht (" + nowStr + "). In ca. 1–2 Min. in App und auf mygymi.ch sichtbar.", "ok");
-          }
-        } catch (err) {
-          setBoxStatus(publishStatus, err && err.message ? err.message : "Unbekannter Fehler beim Veröffentlichen.", "err");
-        } finally {
-          btnPublish.disabled = false;
-          btnDeactivate.disabled = false;
-        }
-      }
-
-      unlockForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!(window.crypto && crypto.subtle)) {
-          setBoxStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");
-          return;
-        }
-        const vault = readVault();
-        if (!vault) {
-          showAuthMode("setup");
-          return;
-        }
-        const pw = unlockPasswordInput.value;
-        if (!pw) return;
-
-        btnUnlock.disabled = true;
-        setBoxStatus(authStatus, "Entsperre Tresor...", "");
-        try {
-          const decryptedPat = await decryptVault(vault, pw);
-          if (!decryptedPat) {
-            throw new Error("empty");
-          }
-          enterUnlockedState(decryptedPat);
-        } catch (_) {
-          setBoxStatus(authStatus, "Passwort ist falsch.", "err");
-        } finally {
-          btnUnlock.disabled = false;
-        }
-      });
-
-      setupForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!(window.crypto && crypto.subtle)) {
-          setBoxStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");
-          return;
-        }
-        const pat = setupPatInput.value.trim();
-        const pw = setupPasswordInput.value;
-        const pwConfirm = setupPasswordConfirmInput.value;
-
-        if (!pat) {
-          setBoxStatus(authStatus, "Bitte ein gültiges GitHub PAT eingeben.", "err");
-          return;
-        }
-        if (pw.length < 6) {
-          setBoxStatus(authStatus, "Das Admin-Passwort muss mindestens 6 Zeichen lang sein.", "err");
-          return;
-        }
-        if (pw !== pwConfirm) {
-          setBoxStatus(authStatus, "Die beiden Passwörter stimmen nicht überein.", "err");
-          return;
-        }
-
-        btnSetup.disabled = true;
-        setBoxStatus(authStatus, "Prüfe GitHub-Schreibrecht für mygymi-web...", "");
-        try {
-          const res = await fetch(REPO_API_URL, {
-            headers: {
-              "Authorization": "Bearer " + pat,
-              "Accept": "application/vnd.github+json"
-            },
-            cache: "no-store"
-          });
-          if (!res.ok) {
-            throw new Error("Token ungültig oder kein Schreibrecht auf mygymi-web.");
-          }
-          const repoData = await res.json();
-          if (!repoData || !repoData.permissions || repoData.permissions.push !== true) {
-            throw new Error("Token ungültig oder kein Schreibrecht auf mygymi-web.");
-          }
-
-          const vault = await encryptVault(pat, pw);
-          localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
-          enterUnlockedState(pat);
-        } catch (err) {
-          setBoxStatus(authStatus, err && err.message ? err.message : "Token ungültig oder kein Schreibrecht auf mygymi-web.", "err");
-        } finally {
-          btnSetup.disabled = false;
-        }
-      });
-
-      btnSwitchSetup.addEventListener("click", () => {
-        try {
-          localStorage.removeItem(VAULT_KEY);
-        } catch (_) {}
-        setBoxStatus(authStatus, "", "");
-        showAuthMode("setup");
-      });
-
-      btnLock.addEventListener("click", () => {
-        setBoxStatus(authStatus, "Admin-Bereich gesperrt.", "");
-        showAuthMode(readVault() ? "unlock" : "setup");
-      });
-
-      btnResetVault.addEventListener("click", () => {
-        try {
-          localStorage.removeItem(VAULT_KEY);
-        } catch (_) {}
-        setBoxStatus(authStatus, "Tresor gelöscht. Bitte neu einrichten.", "");
-        showAuthMode("setup");
-      });
-
-      document.querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const p = btn.getAttribute("data-preset");
-          if (p === "update") {
-            fTitle.value = "Neues Update verfügbar";
-            fBody.value = "Installiere die neueste Version im App Store für Verbesserungen und Fehlerbehebungen.";
-            fStyle.value = "info";
-            fMaintenance.checked = false;
-            fActive.checked = true;
-          } else if (p === "wartung") {
-            fTitle.value = "Intranet-Wartung";
-            fBody.value = "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten bleiben sichtbar.";
-            fStyle.value = "urgent";
-            fMaintenance.checked = true;
-            fActive.checked = true;
-          } else if (p === "hinweis") {
-            fTitle.value = "Hinweis";
-            fBody.value = "Kurze Info an alle MyGymi-Nutzer.";
-            fStyle.value = "warning";
-            fMaintenance.checked = false;
-            fActive.checked = true;
-          } else if (p === "leeren") {
-            fTitle.value = "";
-            fBody.value = "";
-            fActionTitle.value = "";
-            fActionUrl.value = "";
-            fStyle.value = "info";
-            fMaintenance.checked = false;
-            fMinBuild.value = "0";
-            fActive.checked = false;
-          }
-          renderPreview();
-        });
-      });
-
-      [fTitle, fBody, fStyle, fActionTitle, fActionUrl, fActive, fMaintenance, fMinBuild].forEach((el) => {
-        el.addEventListener("input", renderPreview);
-        el.addEventListener("change", renderPreview);
-      });
-
-      btnPublish.addEventListener("click", () => publish(false));
-      btnDeactivate.addEventListener("click", () => publish(true));
-      btnReload.addEventListener("click", () => {
-        loadCurrentBroadcast().then(() => setBoxStatus(publishStatus, "Aktueller Stand neu geladen.", ""));
-      });
-
-      if (!(window.crypto && crypto.subtle)) {
-        setBoxStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");
-      }
-      showAuthMode(readVault() ? "unlock" : "setup");
-    })();
-  </script>
+  <script src="../assets/admin.js"></script>
 </body>
 </html>

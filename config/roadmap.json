@@ -1,0 +1,22 @@
+[
+  {
+    "title": "App Store Release 1.0",
+    "detail": "Native iPhone-App mit Midnight-Glass UI, Notenrechner, Stundenplan, Legi und Freie-Zimmer-Check.",
+    "status": "done"
+  },
+  {
+    "title": "Single-Lektion-Absenzen & PDF",
+    "detail": "Einzelne Stunden auswählen und direkt ein druckfertiges Entschuldigungs-PDF erzeugen.",
+    "status": "done"
+  },
+  {
+    "title": "Schnellere Hintergrund-Synchronisation",
+    "detail": "Noch zuverlässigere Push-Benachrichtigungen bei neuen Noten und kurzfristigen Ausfällen (v1.0.1).",
+    "status": "in_progress"
+  },
+  {
+    "title": "iPad- & Mac-Optimierung",
+    "detail": "Mehrspaltiges Layout für grosse Displays und Apple Silicon Macs.",
+    "status": "planned"
+  }
+]
