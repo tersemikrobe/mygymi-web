@@ -1,12 +1,12 @@
 {
-  "timetable": false,
+  "timetable": true,
   "grades": true,
-  "absences": false,
+  "absences": true,
   "freeRooms": true,
   "studentIdCard": true,
   "homework": true,
-  "liveTransit": false,
-  "gradeWhatIf": false,
+  "liveTransit": true,
+  "gradeWhatIf": true,
   "absencesPdf": true,
   "maintenanceNote": ""
 }
