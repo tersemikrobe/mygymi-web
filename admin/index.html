@@ -132,6 +132,7 @@
               <span id="autolock-pill" class="admin-pill">Auto-Lock: 15:00</span>
             </div>
             <div class="admin-row">
+              <button id="btn-cmdk" class="btn btn-secondary btn-sm" type="button">Befehle (⌘K)</button>
               <button id="btn-lock" class="btn btn-secondary btn-sm" type="button">Sperren</button>
               <button id="btn-reset-vault" class="btn btn-secondary btn-sm" type="button">Tresor löschen</button>
             </div>
@@ -141,8 +142,11 @@
             <button class="admin-tab-btn active" type="button" data-admin-tab="overview">Übersicht</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="broadcasts">Broadcasts</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="content">Website-Inhalte</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="flags">App-Flags &amp; ÖV</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="studio">Studio &amp; Growth</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="tickets">Tickets</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="marketing">Marketing &amp; QR</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="mission">Dev &amp; Mission Control</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="security">Sicherheit &amp; Backup</button>
           </div>
 
@@ -236,6 +240,10 @@
                 <label for="b-min-build">Mindest-Build (nur App, 0 = alle)</label>
                 <input id="b-min-build" class="admin-input" type="number" min="0" max="9999" value="0">
               </div>
+              <div class="admin-field">
+                <label for="b-school-filter">Optional: Nur Schule (z. B. KSH)</label>
+                <input id="b-school-filter" class="admin-input" type="text" placeholder="Leer = alle Schulen">
+              </div>
             </div>
 
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
@@ -308,7 +316,56 @@
                 <input id="site-android" type="checkbox">
                 <span>Android-APK-Buttons auf der Website anzeigen</span>
               </label>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                <div class="admin-field">
+                  <label for="site-skin">Saisonales Website-Design (#33)</label>
+                  <select id="site-skin" class="admin-select">
+                    <option value="default">Midnight Standard</option>
+                    <option value="winter">Winter (sanfter Schnee)</option>
+                    <option value="exams">Prüfungsphase Fokus</option>
+                    <option value="summer">Sommerferien</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="site-milestone">Meilenstein-Badge (#36)</label>
+                  <input id="site-milestone" class="admin-input" type="text" placeholder="z. B. 100+ Downloads">
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="site-support-notice">Support-Störungsbox (auf /support, #37)</label>
+                <input id="site-support-notice" class="admin-input" type="text" placeholder="Leer = ausgeblendet">
+              </div>
+              <div class="admin-row" style="margin-bottom:10px; gap:16px;">
+                <label class="admin-check"><input id="site-ab" type="checkbox"><span>A/B-Slogan-Test aktiv (#38)</span></label>
+                <label class="admin-check"><input id="site-tester" type="checkbox"><span>«Deine Kanti fehlt?»-Box (#39)</span></label>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                <div class="admin-field"><label for="site-ab-a">Slogan A</label><input id="site-ab-a" class="admin-input" type="text"></div>
+                <div class="admin-field"><label for="site-ab-b">Slogan B</label><input id="site-ab-b" class="admin-input" type="text"></div>
+              </div>
+              <div class="admin-field">
+                <label for="site-whatsnew">«Was ist neu»-Popup Punkte (1 pro Zeile, #35)</label>
+                <textarea id="site-whatsnew" class="admin-textarea" rows="2"></textarea>
+              </div>
               <button id="btn-save-site" class="btn btn-primary btn-sm" type="button">Startseite speichern</button>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>Zürcher Schulferien (<code>config/holidays.json</code>, #32)</h3>
+              <div id="editor-holidays" class="admin-item-list"></div>
+              <div class="admin-row" style="margin-top:12px;">
+                <button id="btn-add-holiday" class="btn btn-secondary btn-sm" type="button">+ Ferien hinzufügen</button>
+                <button id="btn-save-holidays" class="btn btn-primary btn-sm" type="button">Ferien speichern</button>
+              </div>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>Schüler-Stimmen (<code>config/testimonials.json</code>, #49)</h3>
+              <div id="editor-testimonials" class="admin-item-list"></div>
+              <div class="admin-row" style="margin-top:12px;">
+                <button id="btn-add-testimonial" class="btn btn-secondary btn-sm" type="button">+ Stimme hinzufügen</button>
+                <button id="btn-save-testimonials" class="btn btn-primary btn-sm" type="button">Stimmen speichern</button>
+              </div>
             </div>
 
             <div class="admin-subcard">
@@ -349,7 +406,187 @@
             <div id="content-status" class="admin-status" role="status"></div>
           </div>
 
-          <!-- TAB 4: TICKETS (GITHUB ISSUES) -->
+          <!-- TAB: APP-FLAGS & ÖV (#31, #40) -->
+          <div data-admin-pane="flags" hidden>
+            <div class="admin-subcard">
+              <h3>Remote Feature-Flags (<code>config/features.json</code>, #31)</h3>
+              <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-secondary);">Steuert, welche App-Module aktiv geschaltet sind.</p>
+              <div id="flags-grid" class="admin-dashboard-grid"></div>
+              <button id="btn-save-flags" class="btn btn-primary btn-sm" type="button">Feature-Flags speichern</button>
+            </div>
+            <div class="admin-subcard" style="margin-bottom:0;">
+              <h3>Live SBB/ZVV-Haltestellen-Tester (<code>search.ch</code>, #40)</h3>
+              <div class="admin-row" style="margin-bottom:12px;">
+                <input id="ov-stop-input" class="admin-input" style="flex:1;" type="text" value="Zürich, Kantonsschule" placeholder="Haltestelle eingeben">
+                <button id="btn-test-ov" class="btn btn-primary btn-sm" type="button">Abfahrten laden</button>
+              </div>
+              <div id="ov-results" class="admin-item-list"></div>
+            </div>
+            <div id="flags-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB: STUDIO & GROWTH (#41-#48, #50) -->
+          <div data-admin-pane="studio" hidden>
+            <div class="admin-subcard">
+              <h3>Browser-Slide-Generator (IG 1080×1350 &amp; TikTok 1080×1920, #41)</h3>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
+                <div class="admin-field"><label for="sl-format">Format</label><select id="sl-format" class="admin-select"><option value="1080x1920">TikTok / Reel (9:16)</option><option value="1080x1350">Instagram Karussell (4:5)</option></select></div>
+                <div class="admin-field"><label for="sl-badge">Badge</label><input id="sl-badge" class="admin-input" value="MyGymi · App Store"></div>
+                <div class="admin-field"><label for="sl-shot">Screenshot</label><select id="sl-shot" class="admin-select"><option value="01_start.png">Start / Übersicht</option><option value="02_noten.png">Notenrechner</option><option value="03_stundenplan.png">Stundenplan</option><option value="04_oev_pruefungen.png">ÖV &amp; Prüfungen</option><option value="05_freie_zimmer.png">Freie Zimmer</option><option value="06_absenzen.png">Absenzen</option><option value="">Ohne Screenshot</option></select></div>
+              </div>
+              <div class="admin-field"><label for="sl-title">Headline</label><input id="sl-title" class="admin-input" value="Dein Schultag. Endlich schnell."></div>
+              <div class="admin-field"><label for="sl-sub">Untertitel</label><input id="sl-sub" class="admin-input" value="Noten, Ausfälle, ÖV &amp; freie Zimmer – kostenlos für iOS."></div>
+              <div class="admin-row" style="align-items:flex-start; gap:18px;">
+                <canvas id="slide-canvas" style="width:180px; height:auto; border-radius:10px; border:1px solid var(--border);"></canvas>
+                <div style="display:grid; gap:10px;">
+                  <button id="btn-render-slide" class="btn btn-secondary btn-sm" type="button">Vorschau aktualisieren</button>
+                  <button id="btn-dl-slide" class="btn btn-primary btn-sm" type="button">Slide als PNG laden</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-subcard">
+              <h3>Posting-Kalender &amp; Views-Wachstum (<code>config/social_plan.json</code>, #43, #44)</h3>
+              <div id="social-checklist" class="admin-item-list" style="margin-bottom:14px;"></div>
+              <div class="admin-row" style="margin-bottom:12px;">
+                <input id="vw-date" class="admin-input" style="width:150px;" type="date">
+                <input id="vw-tt" class="admin-input" style="width:130px;" type="number" placeholder="TikTok Views">
+                <input id="vw-ig" class="admin-input" style="width:130px;" type="number" placeholder="IG Views">
+                <button id="btn-add-views" class="btn btn-secondary btn-sm" type="button">+ Tag eintragen</button>
+                <button id="btn-save-social" class="btn btn-primary btn-sm" type="button">Plan &amp; Views speichern</button>
+              </div>
+              <canvas id="views-chart" width="800" height="220" style="width:100%; height:auto; border:1px solid var(--border); border-radius:8px; background:var(--bg);"></canvas>
+            </div>
+
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Share-Card <code>og:image</code> (1200×630, #45)</h3>
+                <canvas id="og-canvas" width="1200" height="630" style="width:100%; height:auto; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;"></canvas>
+                <div class="admin-row">
+                  <button id="btn-dl-og" class="btn btn-secondary btn-sm" type="button">PNG laden</button>
+                  <button id="btn-push-og" class="btn btn-primary btn-sm" type="button">Auf mygymi.ch hochladen</button>
+                </div>
+              </div>
+
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Kurzlink-Manager (<code>mygymi.ch/go/...</code>, #46)</h3>
+                <div class="admin-field"><label for="go-slug">Slug (z. B. <code>insta</code>)</label><input id="go-slug" class="admin-input" value="insta"></div>
+                <div class="admin-field"><label for="go-target">Ziel-URL</label><input id="go-target" class="admin-input" value="https://apps.apple.com/ch/app/mygymi/id6844428673"></div>
+                <button id="btn-create-go" class="btn btn-primary btn-sm" type="button">Kurzlink erstellen &amp; pushen</button>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid" style="margin-top:16px;">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Nachrichten-Vorlagen (#42)</h3>
+                <select id="tpl-pick" class="admin-select" style="margin-bottom:8px;">
+                  <option value="klasse">Klassenchat (kurz, iOS)</option>
+                  <option value="so">Instagram DM an SO / Kanti-Seite</option>
+                  <option value="update">Update-Info für Tester</option>
+                </select>
+                <textarea id="tpl-text" class="admin-textarea" rows="3"></textarea>
+                <button id="btn-copy-tpl" class="btn btn-secondary btn-sm" type="button">Text kopieren</button>
+              </div>
+
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>ASO Keyword-Prüfer (#48) &amp; Link-Vorschau (#50)</h3>
+                <input id="aso-sub" class="admin-input" placeholder="Subtitle (max 30)" maxlength="40" value="TAM Stundenplan, Noten &amp; ÖV" style="margin-bottom:6px;">
+                <input id="aso-kw" class="admin-input" placeholder="Keywords (max 100)" value="MyGymi,Gymnasium,Kantonsschule,Noten,Stundenplan,Absenzen,Prüfungen,ZVV,SBB" style="margin-bottom:8px;">
+                <div id="aso-report" style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;"></div>
+                <div style="padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); font-size:0.82rem;">
+                  <strong style="display:block;">MyGymi – TAM / IN2 Intranet-App</strong>
+                  <span style="color:var(--text-secondary);">Noten, Stundenplan, Ausfälle, ÖV &amp; freie Zimmer – 100% lokal für iOS.</span>
+                </div>
+              </div>
+            </div>
+            <div id="studio-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB: DEV & MISSION CONTROL (#51-#60) -->
+          <div data-admin-pane="mission" hidden>
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>App Store Ranking-Checker (CH, #53)</h3>
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <input id="rank-term" class="admin-input" style="flex:1;" value="TAM Intranet">
+                  <button id="btn-check-rank" class="btn btn-primary btn-sm" type="button">Prüfen</button>
+                </div>
+                <div id="rank-result" style="font-size:0.86rem; color:var(--text-secondary);">Begriff eingeben und prüfen.</div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Konkurrenz-Monitor (CH Store, #54)</h3>
+                <button id="btn-check-comp" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:8px;">Jetzt vergleichen</button>
+                <div id="comp-list" class="admin-item-list"></div>
+              </div>
+            </div>
+
+            <div class="admin-subcard" style="margin-top:16px;">
+              <h3>JSON Config-Editor (#51) &amp; 1-Klick Rollback (#52)</h3>
+              <div class="admin-row" style="margin-bottom:10px;">
+                <select id="raw-file-pick" class="admin-select" style="flex:1;">
+                  <option value="config/broadcast.json">config/broadcast.json</option>
+                  <option value="config/site.json">config/site.json</option>
+                  <option value="config/features.json">config/features.json</option>
+                  <option value="config/changelog.json">config/changelog.json</option>
+                  <option value="config/faq.json">config/faq.json</option>
+                  <option value="config/schools.json">config/schools.json</option>
+                  <option value="config/roadmap.json">config/roadmap.json</option>
+                  <option value="config/holidays.json">config/holidays.json</option>
+                  <option value="config/testimonials.json">config/testimonials.json</option>
+                  <option value="config/social_plan.json">config/social_plan.json</option>
+                </select>
+                <button id="btn-raw-load" class="btn btn-secondary btn-sm" type="button">Datei + Historie laden</button>
+              </div>
+              <textarea id="raw-json-area" class="admin-textarea" rows="8" style="font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+              <div class="admin-row" style="margin-top:8px;">
+                <button id="btn-raw-save" class="btn btn-primary btn-sm" type="button">JSON validieren &amp; speichern</button>
+              </div>
+              <div id="rollback-list" class="admin-item-list" style="margin-top:10px;"></div>
+            </div>
+
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Multi-Repo-Commits (Web &amp; iOS, #55)</h3>
+                <button id="btn-load-multirepo" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:8px;">Commits laden</button>
+                <div id="multirepo-list" class="admin-item-list"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Verschlüsseltes Admin-Notizbuch (#56)</h3>
+                <div class="admin-row" style="margin-bottom:8px;">
+                  <input id="note-input" class="admin-input" style="flex:1;" placeholder="Private Idee / To-Do…">
+                  <button id="btn-add-note" class="btn btn-primary btn-sm" type="button">+</button>
+                </div>
+                <div id="notes-list" class="admin-item-list"></div>
+              </div>
+            </div>
+
+            <div class="admin-subcard" style="margin-top:16px;">
+              <div class="admin-row" style="justify-content:space-between; margin-bottom:10px;">
+                <h3 style="margin:0;">Live Vorschau: Mobile (390px) &amp; Desktop (#59)</h3>
+                <button id="btn-refresh-frames" class="btn btn-secondary btn-sm" type="button">Vorschau laden</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:14px;">
+                <iframe id="prev-mobile" title="Mobile" style="width:390px; height:420px; border:1px solid var(--border); border-radius:12px;"></iframe>
+                <iframe id="prev-desktop" title="Desktop" style="flex:1; min-width:300px; height:420px; border:1px solid var(--border); border-radius:12px;"></iframe>
+              </div>
+            </div>
+
+            <div class="admin-dashboard-grid">
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>Audit-Log (#58)</h3>
+                <button id="btn-clear-audit" class="btn btn-secondary btn-sm" type="button" style="margin-bottom:8px;">Log leeren</button>
+                <div id="audit-list" class="admin-item-list" style="max-height:220px; overflow-y:auto;"></div>
+              </div>
+              <div class="admin-subcard" style="margin-bottom:0;">
+                <h3>1-Klick Diagnose-Report (#60)</h3>
+                <button id="btn-diag-report" class="btn btn-primary btn-sm" type="button" style="margin-bottom:8px;">Report erzeugen &amp; kopieren</button>
+                <textarea id="diag-output" class="admin-textarea" rows="6" readonly style="font-family:var(--font-mono); font-size:0.78rem;"></textarea>
+              </div>
+            </div>
+            <div id="mission-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB: TICKETS (GITHUB ISSUES) -->
           <div data-admin-pane="tickets" hidden>
             <div class="admin-row" style="justify-content: space-between; margin-bottom:12px;">
               <div class="admin-row">
@@ -393,6 +630,7 @@
                   <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Hochauflösender QR-Code (1024×1024 PNG) mit MyGymi-Logo für Storys, Flyer oder Präsentationen.</p>
                   <button id="btn-download-qr" class="btn btn-primary btn-sm" type="button">QR-Code als PNG herunterladen</button>
                   <button id="btn-print-poster" class="btn btn-secondary btn-sm" type="button">A4-Poster drucken / als PDF speichern</button>
+                  <button id="btn-print-cards4" class="btn btn-secondary btn-sm" type="button">4-auf-A4 Kärtchen drucken (#47)</button>
                 </div>
               </div>
             </div>
@@ -445,8 +683,17 @@
     </div>
   </footer>
 
+  <!-- Command Palette (#57) -->
+  <div id="cmdk-modal" class="cmdk-backdrop" hidden>
+    <div class="cmdk-box">
+      <input id="cmdk-input" class="cmdk-input" type="text" placeholder="Befehl suchen (z. B. wartung, qr, slide, tickets, sperren)…">
+      <div id="cmdk-list" class="cmdk-list"></div>
+    </div>
+  </div>
+
   <script src="../assets/qr.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/admin.js"></script>
+  <script src="../assets/admin_pro.js"></script>
 </body>
 </html>

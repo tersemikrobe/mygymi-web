@@ -840,6 +840,13 @@
       badge.textContent = badgeLabel;
       content.appendChild(badge);
 
+      if (typeof data.schoolFilter === "string" && data.schoolFilter.trim() && data.schoolFilter.toLowerCase() !== "all") {
+        const sf = document.createElement("span");
+        sf.className = "broadcast-countdown";
+        sf.textContent = `Nur ${data.schoolFilter.trim().toUpperCase()}`;
+        content.appendChild(sf);
+      }
+
       if (title) {
         const titleEl = document.createElement("strong");
         titleEl.className = "broadcast-title";
@@ -930,6 +937,46 @@
         }
         if (siteData.showAndroidApk === false) {
           document.querySelectorAll("[data-android-block]").forEach((el) => { el.hidden = true; });
+        }
+        if (typeof siteData.themeSkin === "string" && siteData.themeSkin !== "default") {
+          document.documentElement.setAttribute("data-skin", siteData.themeSkin);
+        }
+        const milestoneEl = document.getElementById("milestone-badge");
+        if (milestoneEl && typeof siteData.milestoneText === "string" && siteData.milestoneText.trim()) {
+          milestoneEl.textContent = siteData.milestoneText.trim();
+          milestoneEl.hidden = false;
+        }
+        const supNoticeEl = document.getElementById("support-notice-box");
+        if (supNoticeEl && typeof siteData.supportNotice === "string" && siteData.supportNotice.trim()) {
+          supNoticeEl.textContent = siteData.supportNotice.trim();
+          supNoticeEl.hidden = false;
+        }
+        const testerEl = document.getElementById("tester-callout");
+        if (testerEl) {
+          if (siteData.testerCalloutEnabled === false) {
+            testerEl.hidden = true;
+          } else if (typeof siteData.testerCalloutText === "string" && siteData.testerCalloutText.trim()) {
+            const p = testerEl.querySelector("p");
+            if (p) p.textContent = siteData.testerCalloutText.trim();
+            testerEl.hidden = false;
+          }
+        }
+        const heroH1 = document.getElementById("hero-h1");
+        if (heroH1 && siteData.abEnabled === true) {
+          let variant = "A";
+          try {
+            variant = sessionStorage.getItem("mygymi_ab_hero") || (Math.random() < 0.5 ? "A" : "B");
+            sessionStorage.setItem("mygymi_ab_hero", variant);
+          } catch (_) {}
+          const rawText = variant === "B" ? (siteData.abHeadlineB || "") : (siteData.abHeadlineA || "");
+          if (rawText.trim()) {
+            heroH1.innerHTML = "";
+            rawText.split("\n").forEach((line, i) => {
+              if (i > 0) heroH1.appendChild(document.createElement("br"));
+              heroH1.appendChild(document.createTextNode(line));
+            });
+          }
+          window.__mygymiABVariant = variant;
         }
       }
 
@@ -1141,6 +1188,49 @@
         })
         .catch(() => {});
     }
+
+    const holidayEl = document.getElementById("holiday-pill");
+    if (holidayEl) {
+      fetch(`/config/holidays.json?t=${bucket}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list)) return;
+          const now = Date.now();
+          const upcoming = list
+            .map((h) => ({ name: h.name, startMs: Date.parse(h.start), endMs: Date.parse(h.end) }))
+            .filter((h) => Number.isFinite(h.startMs) && (h.endMs ? now <= h.endMs : now <= h.startMs))
+            .sort((a, b) => a.startMs - b.startMs)[0];
+          if (!upcoming) return;
+          const diffDays = Math.ceil((upcoming.startMs - now) / 86400000);
+          holidayEl.textContent = diffDays <= 0 ? `Schöne ${upcoming.name}!` : `${upcoming.name} in ${diffDays} Tagen`;
+          holidayEl.hidden = false;
+        })
+        .catch(() => {});
+    }
+
+    const testiEl = document.getElementById("testimonials-grid");
+    if (testiEl) {
+      fetch(`/config/testimonials.json?t=${bucket}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list) || !list.length) return;
+          testiEl.innerHTML = "";
+          list.forEach((t) => {
+            const card = document.createElement("div");
+            card.className = "legal-card";
+            const q = document.createElement("p");
+            q.style.cssText = "margin:0 0 10px; color:var(--text); font-size:0.94rem;";
+            q.textContent = `«${t.quote || ""}»`;
+            const meta = document.createElement("div");
+            meta.style.cssText = "font-size:0.8rem; color:var(--text-muted); font-family:var(--font-mono);";
+            meta.textContent = [t.school, t.role].filter(Boolean).join(" · ");
+            card.appendChild(q);
+            card.appendChild(meta);
+            testiEl.appendChild(card);
+          });
+        })
+        .catch(() => {});
+    }
   })();
 
   // 10. Structured Support Form (/support/)
@@ -1191,6 +1281,13 @@
         title: "Klick: App Store (iOS)",
         event: true
       });
+      if (window.__mygymiABVariant) {
+        window.goatcounter.count({
+          path: `ab-click-${window.__mygymiABVariant.toLowerCase()}`,
+          title: `A/B Klick Variante ${window.__mygymiABVariant}`,
+          event: true
+        });
+      }
     } else if (href.endsWith("MyGymi.apk")) {
       window.goatcounter.count({
         path: "click-android-apk",

@@ -1,0 +1,7 @@
+[
+  { "name": "Weihnachtsferien", "start": "2026-12-19", "end": "2027-01-03" },
+  { "name": "Sportferien", "start": "2027-02-08", "end": "2027-02-21" },
+  { "name": "Frühlingsferien", "start": "2027-04-19", "end": "2027-05-02" },
+  { "name": "Sommerferien", "start": "2027-07-19", "end": "2027-08-22" },
+  { "name": "Herbstferien", "start": "2027-10-11", "end": "2027-10-24" }
+]

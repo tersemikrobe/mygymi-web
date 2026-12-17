@@ -1,0 +1,8 @@
+{
+  "freeRooms": true,
+  "studentIdCard": true,
+  "homework": true,
+  "liveTransit": true,
+  "gradeWhatIf": true,
+  "absencesPdf": true
+}

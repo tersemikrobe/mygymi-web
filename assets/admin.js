@@ -10,6 +10,7 @@
   try { localStorage.removeItem(LEGACY_PAT_KEY); } catch (_) {}
 
   let sessionPat = "";
+  let sessionPassword = "";
   let autoLockSeconds = 900;
   let autoLockTimer = null;
   let activeIssueState = "open";
@@ -20,6 +21,8 @@
   let schoolsData = [];
   let roadmapData = [];
   let historyData = [];
+  let holidaysData = [];
+  let testimonialsData = [];
 
   const $ = (id) => document.getElementById(id);
   const authGate = $("auth-gate");
@@ -173,6 +176,7 @@
   // Auth Flow
   function showAuthMode(mode) {
     sessionPat = "";
+    sessionPassword = "";
     clearInterval(autoLockTimer);
     adminPanel.hidden = true;
     authGate.hidden = false;
@@ -191,8 +195,9 @@
     }
   }
 
-  function enterUnlocked(pat) {
+  function enterUnlocked(pat, password) {
     sessionPat = pat;
+    sessionPassword = password || "";
     unlockPw.value = "";
     setupPat.value = "";
     setupPw.value = "";
@@ -201,7 +206,13 @@
     authGate.hidden = true;
     adminPanel.hidden = false;
     startAutoLockLoop();
+    if (window.MyGymiAdmin && typeof window.MyGymiAdmin.audit === "function") {
+      window.MyGymiAdmin.audit("Admin entsperrt");
+    }
     bootAdminData();
+    if (window.MyGymiAdminPro && typeof window.MyGymiAdminPro.onUnlock === "function") {
+      window.MyGymiAdminPro.onUnlock();
+    }
   }
 
   unlockForm.addEventListener("submit", async (e) => {
@@ -212,9 +223,10 @@
     $("btn-unlock").disabled = true;
     setStatus(authStatus, "Entsperre Tresor…", "");
     try {
-      const pat = await decryptVault(vault, unlockPw.value);
+      const pw = unlockPw.value;
+      const pat = await decryptVault(vault, pw);
       if (!pat) throw new Error("empty");
-      enterUnlocked(pat);
+      enterUnlocked(pat, pw);
     } catch (_) {
       setStatus(authStatus, "Passwort ist falsch.", "err");
     } finally {
@@ -244,7 +256,7 @@
         throw new Error("Token ungültig oder kein Schreibrecht auf mygymi-web.");
       }
       localStorage.setItem(VAULT_KEY, JSON.stringify(await encryptVault(pat, pw)));
-      enterUnlocked(pat);
+      enterUnlocked(pat, pw);
     } catch (err) {
       setStatus(authStatus, err.message || "Token-Prüfung fehlgeschlagen.", "err");
     } finally {
@@ -268,15 +280,18 @@
   });
 
   // Tab switching
+  function switchAdminTab(target) {
+    document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-admin-tab") === target));
+    document.querySelectorAll("[data-admin-pane]").forEach((p) => { p.hidden = p.getAttribute("data-admin-pane") !== target; });
+    if (target === "tickets") loadIssues();
+    if (target === "marketing") renderAdminQR();
+    if (target === "security") loadTokenStatus();
+    if (window.MyGymiAdminPro && typeof window.MyGymiAdminPro.onTab === "function") {
+      window.MyGymiAdminPro.onTab(target);
+    }
+  }
   document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-admin-tab");
-      document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll("[data-admin-pane]").forEach((p) => { p.hidden = p.getAttribute("data-admin-pane") !== target; });
-      if (target === "tickets") loadIssues();
-      if (target === "marketing") renderAdminQR();
-      if (target === "security") loadTokenStatus();
-    });
+    btn.addEventListener("click", () => switchAdminTab(btn.getAttribute("data-admin-tab")));
   });
 
   // TAB 1: Overview
@@ -442,6 +457,7 @@
     $("b-active").checked = d.active === true;
     $("b-maintenance").checked = d.maintenanceMode === true;
     $("b-min-build").value = d.minBuildNumber > 0 ? String(d.minBuildNumber) : "0";
+    $("b-school-filter").value = d.schoolFilter || "";
     $("b-expires").value = isoToLocalInput(d.expiresAt);
     $("b-countdown").value = isoToLocalInput(d.countdownTo);
     renderBroadcastPreview();
@@ -495,6 +511,8 @@
       };
       if (!forceDeactivate && $("b-maintenance").checked) msg.maintenanceMode = true;
       if (!forceDeactivate && Number.isFinite(minB) && minB > 0) msg.minBuildNumber = minB;
+      const sf = $("b-school-filter").value.trim().toUpperCase();
+      if (!forceDeactivate && sf) msg.schoolFilter = sf;
       const exp = localInputToIso($("b-expires").value);
       const cnt = localInputToIso($("b-countdown").value);
       if (!forceDeactivate && exp) msg.expiresAt = exp;
@@ -553,6 +571,51 @@
     $("site-badge").value = siteConfig.heroBadge || "";
     $("site-notice").value = siteConfig.heroNotice || "";
     $("site-android").checked = siteConfig.showAndroidApk !== false;
+    $("site-skin").value = siteConfig.themeSkin || "default";
+    $("site-milestone").value = siteConfig.milestoneText || "";
+    $("site-support-notice").value = siteConfig.supportNotice || "";
+    $("site-ab").checked = siteConfig.abEnabled === true;
+    $("site-tester").checked = siteConfig.testerCalloutEnabled !== false;
+    $("site-ab-a").value = siteConfig.abHeadlineA || "";
+    $("site-ab-b").value = siteConfig.abHeadlineB || "";
+    $("site-whatsnew").value = ((siteConfig.whatsNewPopup && siteConfig.whatsNewPopup.items) || []).join("\n");
+
+    const holBox = $("editor-holidays");
+    if (holBox) {
+      holBox.innerHTML = "";
+      holidaysData.forEach((h, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-item-row";
+        row.innerHTML = `<input class="admin-input" style="flex:1; min-width:140px;" placeholder="Name" data-k="n"><input class="admin-input" style="width:140px;" type="date" data-k="s"><input class="admin-input" style="width:140px;" type="date" data-k="e"><button class="btn btn-secondary btn-sm" type="button">×</button>`;
+        row.querySelector('[data-k="n"]').value = h.name || "";
+        row.querySelector('[data-k="s"]').value = h.start || "";
+        row.querySelector('[data-k="e"]').value = h.end || "";
+        row.querySelector("button").addEventListener("click", () => { holidaysData.splice(idx, 1); renderContentEditors(); });
+        row.querySelector('[data-k="n"]').addEventListener("input", (e) => { h.name = e.target.value; });
+        row.querySelector('[data-k="s"]').addEventListener("input", (e) => { h.start = e.target.value; });
+        row.querySelector('[data-k="e"]').addEventListener("input", (e) => { h.end = e.target.value; });
+        holBox.appendChild(row);
+      });
+    }
+
+    const teBox = $("editor-testimonials");
+    if (teBox) {
+      teBox.innerHTML = "";
+      testimonialsData.forEach((t, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-item-row";
+        row.style.display = "grid";
+        row.innerHTML = `<div style="display:flex; gap:8px;"><input class="admin-input" style="width:110px;" placeholder="Schule" data-k="sc"><input class="admin-input" style="flex:1;" placeholder="Rolle (z. B. Schüler)" data-k="rl"><button class="btn btn-secondary btn-sm" type="button">×</button></div><input class="admin-input" placeholder="Zitat" data-k="qt">`;
+        row.querySelector('[data-k="sc"]').value = t.school || "";
+        row.querySelector('[data-k="rl"]').value = t.role || "";
+        row.querySelector('[data-k="qt"]').value = t.quote || "";
+        row.querySelector("button").addEventListener("click", () => { testimonialsData.splice(idx, 1); renderContentEditors(); });
+        row.querySelector('[data-k="sc"]').addEventListener("input", (e) => { t.school = e.target.value; });
+        row.querySelector('[data-k="rl"]').addEventListener("input", (e) => { t.role = e.target.value; });
+        row.querySelector('[data-k="qt"]').addEventListener("input", (e) => { t.quote = e.target.value; });
+        teBox.appendChild(row);
+      });
+    }
 
     const clBox = $("editor-changelog");
     clBox.innerHTML = "";
@@ -642,8 +705,24 @@
     siteConfig.heroBadge = $("site-badge").value.trim();
     siteConfig.heroNotice = $("site-notice").value.trim();
     siteConfig.showAndroidApk = $("site-android").checked;
+    siteConfig.themeSkin = $("site-skin").value;
+    siteConfig.milestoneText = $("site-milestone").value.trim();
+    siteConfig.supportNotice = $("site-support-notice").value.trim();
+    siteConfig.abEnabled = $("site-ab").checked;
+    siteConfig.testerCalloutEnabled = $("site-tester").checked;
+    siteConfig.abHeadlineA = $("site-ab-a").value;
+    siteConfig.abHeadlineB = $("site-ab-b").value;
+    siteConfig.whatsNewPopup = {
+      version: (siteConfig.whatsNewPopup && siteConfig.whatsNewPopup.version) || "1.0",
+      title: "Neu in MyGymi",
+      items: $("site-whatsnew").value.split("\n").map((s) => s.trim()).filter(Boolean)
+    };
     saveContentFile("config/site.json", siteConfig, "Startseite");
   });
+  $("btn-add-holiday").addEventListener("click", () => { holidaysData.push({ name: "", start: "", end: "" }); renderContentEditors(); });
+  $("btn-save-holidays").addEventListener("click", () => saveContentFile("config/holidays.json", holidaysData, "Ferien"));
+  $("btn-add-testimonial").addEventListener("click", () => { testimonialsData.push({ school: "KSH", role: "Schüler", quote: "" }); renderContentEditors(); });
+  $("btn-save-testimonials").addEventListener("click", () => saveContentFile("config/testimonials.json", testimonialsData, "Stimmen"));
   $("btn-add-changelog").addEventListener("click", () => { changelogData.unshift({ version: "1.0.1", date: new Date().toISOString().slice(0, 10), badge: "Update", items: [""] }); renderContentEditors(); });
   $("btn-save-changelog").addEventListener("click", () => saveContentFile("config/changelog.json", changelogData, "Changelog"));
   $("btn-add-faq").addEventListener("click", () => { faqData.push({ question: "", answer: "" }); renderContentEditors(); });
@@ -823,14 +902,16 @@
 
   async function bootAdminData() {
     refreshOverview();
-    const [b, h, s, c, f, sc, rm] = await Promise.all([
+    const [b, h, s, c, f, sc, rm, hol, tes] = await Promise.all([
       readRepoJSON("config/broadcast.json", {}),
       readRepoJSON("config/broadcast_history.json", []),
       readRepoJSON("config/site.json", {}),
       readRepoJSON("config/changelog.json", []),
       readRepoJSON("config/faq.json", []),
       readRepoJSON("config/schools.json", []),
-      readRepoJSON("config/roadmap.json", [])
+      readRepoJSON("config/roadmap.json", []),
+      readRepoJSON("config/holidays.json", []),
+      readRepoJSON("config/testimonials.json", [])
     ]);
     historyData = Array.isArray(h.data) ? h.data : [];
     siteConfig = s.data || {};
@@ -838,11 +919,50 @@
     faqData = Array.isArray(f.data) ? f.data : [];
     schoolsData = Array.isArray(sc.data) ? sc.data : [];
     roadmapData = Array.isArray(rm.data) ? rm.data : [];
+    holidaysData = Array.isArray(hol.data) ? hol.data : [];
+    testimonialsData = Array.isArray(tes.data) ? tes.data : [];
 
     applyBroadcastForm(b.data);
     renderHistoryList();
     renderContentEditors();
   }
+
+  // Shared Admin Bridge for admin_pro.js
+  window.MyGymiAdmin = {
+    getPat: () => sessionPat,
+    getPassword: () => sessionPassword,
+    ghFetch: ghFetch,
+    readRepoJSON: readRepoJSON,
+    writeRepoJSON: writeRepoJSON,
+    writeRepoBase64: async function (path, base64Content, commitMessage) {
+      if (!sessionPat) throw new Error("Sitzung gesperrt.");
+      let sha = null;
+      const g = await ghFetch(CONTENTS_BASE + path + "?ref=main&t=" + Date.now());
+      if (g.ok) { sha = (await g.json()).sha || null; }
+      const payload = { message: commitMessage, content: base64Content, branch: "main" };
+      if (sha) payload.sha = sha;
+      const p = await ghFetch(CONTENTS_BASE + path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!p.ok) throw new Error("GitHub PUT HTTP " + p.status + ": " + (await p.text()));
+      return p.json();
+    },
+    encryptWithPassword: encryptVault,
+    decryptWithPassword: decryptVault,
+    base64ToUtf8: base64ToUtf8,
+    setStatus: setStatus,
+    switchTab: switchAdminTab,
+    lockNow: () => {
+      setStatus(authStatus, "Admin-Bereich gesperrt.", "");
+      showAuthMode(readVault() ? "unlock" : "setup");
+    },
+    audit: function (action) {
+      try {
+        const key = "mygymi_admin_audit_v1";
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        arr.unshift({ time: new Date().toLocaleString("de-CH"), action: action });
+        localStorage.setItem(key, JSON.stringify(arr.slice(0, 50)));
+      } catch (_) {}
+    }
+  };
 
   if (!(window.crypto && crypto.subtle)) {
     setStatus(authStatus, "WebCrypto wird in diesem Browser nicht unterstützt (HTTPS erforderlich).", "err");

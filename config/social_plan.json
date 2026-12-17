@@ -1,0 +1,19 @@
+{
+  "reels": [
+    { "id": "01", "title": "01_Reel_Launch_Alle_Features.mp4", "igDone": true, "ttDone": true, "note": "Launch" },
+    { "id": "02", "title": "02_Reel_Browser_vs_MyGymi.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "03", "title": "03_Reel_Notenrechner.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "04", "title": "04_Reel_Freie_Zimmer_und_Absenzen.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "05", "title": "05_Reel_Datenschutz_und_Schulen.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "06", "title": "06_Reel_Zuercher_Kanti_Hook.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "07", "title": "07_Reel_Website_mygymi_ch.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "08", "title": "08_Reel_Ausfall_Push_Morgens.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "09", "title": "09_Reel_SBB_und_Pruefungen.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "10", "title": "10_Reel_3_Gruende_fuer_MyGymi.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "11", "title": "11_Reel_Smart_Widgets_und_Legi.mp4", "igDone": false, "ttDone": false, "note": "" },
+    { "id": "12", "title": "12_Reel_Pruefungswoche_Survival.mp4", "igDone": false, "ttDone": false, "note": "" }
+  ],
+  "viewsLog": [
+    { "date": "2026-12-17", "tiktok": 300, "instagram": 0 }
+  ]
+}

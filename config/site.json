@@ -3,5 +3,22 @@
   "heroNotice": "Kostenlos · Keine Werbung · 100% lokal im Keychain",
   "showAndroidApk": true,
   "emergencyMaintenance": false,
-  "emergencyText": "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten in MyGymi bleiben sichtbar."
+  "emergencyText": "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten in MyGymi bleiben sichtbar.",
+  "themeSkin": "default",
+  "milestoneText": "",
+  "supportNotice": "",
+  "abEnabled": false,
+  "abHeadlineA": "TAM Intranet.\nDirekt als App.",
+  "abHeadlineB": "Dein Gymi-Alltag.\nEndlich schnell.",
+  "testerCalloutEnabled": true,
+  "testerCalloutText": "Deine Kanti fehlt noch? Melde dich über Support als Tester an.",
+  "whatsNewPopup": {
+    "version": "1.0",
+    "title": "Willkommen bei MyGymi 1.0",
+    "items": [
+      "Automatische Schulerkennung beim TAM-Login",
+      "Notenrechner mit echten Intranet-Kürzeln",
+      "Freie Zimmer, digitaler Legi & Absenzen-PDF"
+    ]
+  }
 }

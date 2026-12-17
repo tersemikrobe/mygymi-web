@@ -1362,3 +1362,98 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
     display: none;
   }
 }
+
+/* Seasonal Skins (#33) */
+:root[data-skin="winter"] .hero-split {
+  background:
+    radial-gradient(2px 2px at 15% 22%, rgba(255, 255, 255, 0.38), transparent),
+    radial-gradient(2px 2px at 38% 64%, rgba(255, 255, 255, 0.32), transparent),
+    radial-gradient(2px 2px at 66% 18%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(2px 2px at 84% 72%, rgba(255, 255, 255, 0.30), transparent),
+    radial-gradient(ellipse 80% 60% at 72% 28%, rgba(56, 189, 248, 0.24), transparent 70%),
+    var(--bg);
+}
+
+:root[data-skin="exams"] {
+  --accent: #A855F7;
+  --brand-blue: #6366F1;
+}
+
+:root[data-skin="summer"] {
+  --accent: #10B981;
+  --brand-blue: #0EA5E9;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(4, 8, 18, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 16px 24px;
+}
+
+.cmdk-backdrop[hidden] {
+  display: none;
+}
+
+.cmdk-box {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.cmdk-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  outline: none;
+}
+
+.cmdk-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 6px;
+  display: grid;
+  gap: 4px;
+}
+
+.cmdk-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cmdk-item:hover,
+.cmdk-item:focus {
+  background: var(--surface-muted);
+  outline: none;
+}
