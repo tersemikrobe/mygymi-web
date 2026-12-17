@@ -1,10 +1,11 @@
 {
-  "id": "welcome-v1",
+  "id": "msg-1797520388",
   "active": true,
-  "title": "test",
-  "body": "",
-  "style": "info",
+  "title": "Hinweis",
+  "body": "Kurze Info an alle MyGymi-Nutzer.\nDie App ist nicht mehr auf TestFlight sondern auf dem App Store! Danke!",
+  "style": "warning",
   "actionTitle": "",
   "actionURL": "",
-  "updatedAt": "2026-12-15T18:30:00Z"
+  "updatedAt": "2026-12-17T15:13:08.438Z",
+  "maintenanceMode": true
 }
