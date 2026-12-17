@@ -1,5 +1,5 @@
 {
-  "timetable": true,
+  "timetable": false,
   "grades": true,
   "absences": false,
   "freeRooms": true,
