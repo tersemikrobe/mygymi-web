@@ -7,7 +7,7 @@
   "themeSkin": "winter",
   "milestoneText": "",
   "supportNotice": "",
-  "abEnabled": true,
+  "abEnabled": false,
   "abHeadlineA": "TAM Intranet.Direkt als App.",
   "abHeadlineB": "Dein Gymi-Alltag.Endlich schnell.",
   "testerCalloutEnabled": true,
