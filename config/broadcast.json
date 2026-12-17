@@ -1,6 +1,6 @@
 {
   "id": "welcome-v1",
-  "active": false,
+  "active": true,
   "title": "test",
   "body": "",
   "style": "info",
