@@ -859,4 +859,26 @@
       })
       .catch(() => {});
   })();
+
+  // Track App Store & APK clicks via GoatCounter (cookieless)
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!link) return;
+    if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return;
+
+    const href = link.getAttribute("href") || "";
+    if (href.includes("apps.apple.com")) {
+      window.goatcounter.count({
+        path: "click-app-store",
+        title: "Klick: App Store (iOS)",
+        event: true
+      });
+    } else if (href.endsWith("MyGymi.apk")) {
+      window.goatcounter.count({
+        path: "click-android-apk",
+        title: "Klick: Android APK",
+        event: true
+      });
+    }
+  });
 })();
