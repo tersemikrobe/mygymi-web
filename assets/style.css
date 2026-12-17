@@ -1364,24 +1364,101 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
 }
 
 /* Seasonal Skins (#33) */
-:root[data-skin="winter"] .hero-split {
+:root[data-skin="winter"] {
+  --accent: #7DD3FC;
+  --brand-blue: #38BDF8;
+}
+:root[data-skin="winter"][data-theme="light"] {
+  --accent: #0284C7;
+  --brand-blue: #0EA5E9;
+}
+:root[data-skin="winter"] .hero-split,
+:root[data-skin="winter"] .page-hero {
   background:
-    radial-gradient(2px 2px at 15% 22%, rgba(255, 255, 255, 0.38), transparent),
-    radial-gradient(2px 2px at 38% 64%, rgba(255, 255, 255, 0.32), transparent),
-    radial-gradient(2px 2px at 66% 18%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(2px 2px at 84% 72%, rgba(255, 255, 255, 0.30), transparent),
-    radial-gradient(ellipse 80% 60% at 72% 28%, rgba(56, 189, 248, 0.24), transparent 70%),
+    radial-gradient(ellipse 85% 65% at 72% 22%, rgba(125, 211, 252, 0.28), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 15% 80%, rgba(56, 189, 248, 0.16), transparent 65%),
     var(--bg);
+}
+:root[data-skin="winter"][data-theme="light"] .hero-split,
+:root[data-skin="winter"][data-theme="light"] .page-hero {
+  background:
+    radial-gradient(ellipse 85% 65% at 72% 22%, rgba(14, 165, 233, 0.16), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 15% 80%, rgba(56, 189, 248, 0.12), transparent 65%),
+    var(--bg);
+}
+:root[data-skin="winter"] .btn-primary {
+  background: linear-gradient(135deg, #38BDF8, #2563EB);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.winter-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+.winter-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 8px rgba(186, 230, 253, 0.75);
+  animation: mygymi-snowfall linear infinite;
+}
+:root[data-theme="light"] .winter-flake {
+  background: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35);
+}
+@keyframes mygymi-snowfall {
+  0% { transform: translate3d(0, -16px, 0); }
+  50% { transform: translate3d(18px, 52vh, 0); }
+  100% { transform: translate3d(-10px, 105vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow-layer { display: none; }
 }
 
 :root[data-skin="exams"] {
-  --accent: #A855F7;
-  --brand-blue: #6366F1;
+  --accent: #C084FC;
+  --brand-blue: #818CF8;
+}
+:root[data-skin="exams"][data-theme="light"] {
+  --accent: #7C3AED;
+  --brand-blue: #4F46E5;
+}
+:root[data-skin="exams"] .hero-split,
+:root[data-skin="exams"] .page-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 72% 24%, rgba(168, 85, 247, 0.25), transparent 68%),
+    var(--bg);
+}
+:root[data-skin="exams"] .btn-primary {
+  background: linear-gradient(135deg, #7C3AED, #6366F1);
+  color: #FFFFFF;
+  border-color: transparent;
 }
 
 :root[data-skin="summer"] {
-  --accent: #10B981;
+  --accent: #34D399;
   --brand-blue: #0EA5E9;
+}
+:root[data-skin="summer"][data-theme="light"] {
+  --accent: #059669;
+  --brand-blue: #0284C7;
+}
+:root[data-skin="summer"] .hero-split,
+:root[data-skin="summer"] .page-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 72% 24%, rgba(16, 185, 129, 0.22), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 15% 75%, rgba(251, 191, 36, 0.14), transparent 65%),
+    var(--bg);
+}
+:root[data-skin="summer"] .btn-primary {
+  background: linear-gradient(135deg, #059669, #0EA5E9);
+  color: #FFFFFF;
+  border-color: transparent;
 }
 
 .testimonials-grid {

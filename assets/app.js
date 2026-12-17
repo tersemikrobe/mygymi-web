@@ -938,8 +938,38 @@
         if (siteData.showAndroidApk === false) {
           document.querySelectorAll("[data-android-block]").forEach((el) => { el.hidden = true; });
         }
-        if (typeof siteData.themeSkin === "string" && siteData.themeSkin !== "default") {
-          document.documentElement.setAttribute("data-skin", siteData.themeSkin);
+        const mountWinterSnow = () => {
+          if (location.pathname.startsWith("/admin") || document.getElementById("winter-snow-layer")) return;
+          const layer = document.createElement("div");
+          layer.id = "winter-snow-layer";
+          layer.className = "winter-snow-layer";
+          layer.setAttribute("aria-hidden", "true");
+          for (let i = 0; i < 28; i++) {
+            const f = document.createElement("span");
+            f.className = "winter-flake";
+            const size = 3 + ((i * 7) % 5);
+            const left = (i * 3.6 + ((i % 3) * 1.1)) % 100;
+            const dur = 7.5 + ((i * 1.9) % 7.5);
+            const delay = -((i * 1.3) % 12);
+            f.style.width = `${size}px`;
+            f.style.height = `${size}px`;
+            f.style.left = `${left.toFixed(1)}%`;
+            f.style.opacity = (0.35 + ((i % 5) * 0.12)).toFixed(2);
+            f.style.animationDuration = `${dur.toFixed(1)}s`;
+            f.style.animationDelay = `${delay.toFixed(1)}s`;
+            layer.appendChild(f);
+          }
+          document.body.appendChild(layer);
+        };
+
+        const skin = typeof siteData.themeSkin === "string" ? siteData.themeSkin : "default";
+        if (skin && skin !== "default") {
+          document.documentElement.setAttribute("data-skin", skin);
+          if (skin === "winter") mountWinterSnow();
+        } else {
+          document.documentElement.removeAttribute("data-skin");
+          const oldSnow = document.getElementById("winter-snow-layer");
+          if (oldSnow) oldSnow.remove();
         }
         const milestoneEl = document.getElementById("milestone-badge");
         if (milestoneEl && typeof siteData.milestoneText === "string" && siteData.milestoneText.trim()) {
