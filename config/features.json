@@ -6,7 +6,7 @@
   "studentIdCard": true,
   "homework": true,
   "liveTransit": true,
-  "gradeWhatIf": true,
+  "gradeWhatIf": false,
   "absencesPdf": true,
   "maintenanceNote": ""
 }
