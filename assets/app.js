@@ -1005,6 +1005,7 @@
               if (i > 0) heroH1.appendChild(document.createElement("br"));
               heroH1.appendChild(document.createTextNode(line));
             });
+            window.__mygymiABActive = true;
           }
           window.__mygymiABVariant = variant;
         }

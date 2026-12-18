@@ -1612,3 +1612,430 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
 .chat-launcher-btn[hidden] {
   display: none;
 }
+
+/* ==========================================================================
+   APPLE PRO 3D SCROLLYTELLING & CONTRAST SYSTEM
+   ========================================================================== */
+
+.apple-pro-body {
+  background: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "IBM Plex Sans", sans-serif;
+  overflow-x: clip;
+}
+
+.navbar-apple {
+  background: rgba(12, 12, 14, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.navbar-apple .nav-inner {
+  min-height: 52px;
+}
+
+.btn-apple-blue {
+  background: #0071E3;
+  color: #FFFFFF;
+  border-color: #0071E3;
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn-apple-blue:hover {
+  background: #0077ED;
+  border-color: #0077ED;
+  opacity: 1;
+}
+
+.scrolly-3d-track {
+  position: relative;
+  height: 500vh;
+  background: #000000;
+  color: #F5F5F7;
+}
+
+.stage-3d-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000000;
+}
+
+.stage-3d-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.5s ease;
+}
+
+.stage-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stage-3d-fallback[hidden] {
+  display: none;
+}
+
+.stage-3d-fallback img {
+  max-height: 76vh;
+  width: auto;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.7));
+}
+
+.scrolly-chapters-layer {
+  position: relative;
+  z-index: 4;
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  pointer-events: none;
+}
+
+.scrolly-chapter {
+  position: absolute;
+  top: 50%;
+  max-width: 470px;
+  opacity: 0;
+  transform: translateY(calc(-50% + 28px)) scale(0.97);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.scrolly-chapter.is-active {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.scrolly-chapter--left {
+  left: 28px;
+}
+
+.scrolly-chapter--right {
+  right: 28px;
+}
+
+.chapter-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #2997FF;
+  margin-bottom: 10px;
+}
+
+.chapter-eyebrow {
+  margin-bottom: 14px;
+}
+
+.chapter-eyebrow .chapter-kicker {
+  margin-bottom: 0;
+  color: #A1A1A6;
+}
+
+.chapter-title {
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #F5F5F7;
+}
+
+.chapter-title--hero {
+  font-size: clamp(2.55rem, 5.1vw, 4.2rem);
+}
+
+.chapter-body {
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: #A1A1A6;
+}
+
+.stage-3d-hud {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.finish-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(24, 24, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.finish-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.finish-dot.is-active {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2px #000000, 0 0 0 3.5px #2997FF;
+}
+
+.finish-dot--natural { background: #B9B4AB; }
+.finish-dot--black { background: #26282D; }
+.finish-dot--white { background: #E5E7EB; }
+.finish-dot--blue { background: #2C3D57; }
+
+.orbit-hint {
+  font-size: 0.74rem;
+  color: #A1A1A6;
+  margin-left: 4px;
+  font-family: var(--font-mono);
+}
+
+.scroll-3d-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: #A1A1A6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+
+.chapter-dots {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chapter-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chapter-dots button.is-active {
+  background: #2997FF;
+  transform: scale(1.45);
+}
+
+/* Apple Light Contrast Zone (#FFFFFF / #F5F5F7) */
+.apple-light-zone {
+  --bg: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-elevated: #EBEBF0;
+  --text: #1D1D1F;
+  --text-secondary: #515154;
+  --text-muted: #6E6E73;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --accent: #0071E3;
+  --brand-blue: #0071E3;
+  background: #FFFFFF;
+  color: #1D1D1F;
+}
+
+.apple-section-light {
+  background: #F5F5F7;
+  color: #1D1D1F;
+}
+
+.apple-section-white {
+  background: #FFFFFF;
+  color: #1D1D1F;
+}
+
+.apple-light-zone .btn-secondary {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.apple-light-zone .btn-secondary:hover {
+  background: #E8E8ED;
+}
+
+.apple-light-zone .legal-card,
+.apple-light-zone .school-chip,
+.apple-light-zone .roadmap-card,
+.apple-light-zone .spec-row {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.apple-light-zone .switch-row,
+.apple-light-zone .widget-stage {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.apple-demo-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.apple-demo-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.apple-widget-panel {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.apple-dark-finale {
+  --bg: #000000;
+  --surface: #121215;
+  --surface-elevated: #1C1C21;
+  --text: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --text-muted: #86868B;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  background: #000000;
+  color: #F5F5F7;
+}
+
+.apple-dark-finale .download-card {
+  background: #121215;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.apple-dark-finale .btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F5F5F7;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.apple-footer-dark {
+  background: #000000;
+  color: #F5F5F7;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.apple-footer-dark a {
+  color: #A1A1A6;
+}
+
+.apple-footer-dark a:hover {
+  color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .scrolly-3d-track {
+    height: 440vh;
+  }
+  .scrolly-chapter {
+    top: 68px;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    transform: translateY(14px);
+  }
+  .scrolly-chapter.is-active {
+    transform: translateY(0);
+  }
+  .chapter-eyebrow {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chapter-title,
+  .chapter-title--hero {
+    font-size: clamp(1.65rem, 6.8vw, 2.15rem);
+    margin-bottom: 8px;
+  }
+  .chapter-body {
+    font-size: 0.88rem;
+    line-height: 1.42;
+    margin-bottom: 12px;
+  }
+  .hero-cta-row .btn-apple-blue {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+  .hero-meta {
+    font-size: 0.72rem;
+    margin-top: 8px;
+  }
+  .chapter-dots {
+    display: none;
+  }
+  .stage-3d-hud {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+  .navbar-apple .nav-actions .btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .apple-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

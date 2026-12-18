@@ -145,6 +145,7 @@
             <button class="admin-tab-btn active" type="button" data-admin-tab="overview">Übersicht</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="broadcasts">Broadcasts</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="content">Website-Inhalte</button>
+            <button class="admin-tab-btn" type="button" data-admin-tab="studio3d">3D-Studio</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="flags">App-Flags &amp; ÖV</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="studio">Studio &amp; Growth</button>
             <button class="admin-tab-btn" type="button" data-admin-tab="tickets">Tickets</button>
@@ -409,6 +410,72 @@
               </div>
             </div>
             <div id="content-status" class="admin-status" role="status"></div>
+          </div>
+
+          <!-- TAB: 3D-STUDIO (config/scene3d.json) -->
+          <div data-admin-pane="studio3d" hidden>
+            <div class="admin-subcard">
+              <h3>1-Klick 3D-Presets</h3>
+              <div class="admin-presets">
+                <button class="btn btn-secondary btn-sm" type="button" data-s3d-preset="apple">Apple Pro Titan</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-s3d-preset="kino">Kino Dunkel</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-s3d-preset="ice">Eis-Titan</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-s3d-preset="minimal">Minimal Ruhig</button>
+              </div>
+              <div class="admin-dashboard-grid" style="margin-top:12px;">
+                <label class="admin-stat-card admin-check"><input id="s3d-enabled" type="checkbox" checked><span>3D-Welt aktiv (WebGL)</span></label>
+                <label class="admin-stat-card admin-check"><input id="s3d-cards" type="checkbox" checked><span>Schwebende 3D-Karten</span></label>
+                <label class="admin-stat-card admin-check"><input id="s3d-orbit" type="checkbox" checked><span>360°-Drehen erlauben</span></label>
+                <label class="admin-stat-card admin-check"><input id="s3d-spin" type="checkbox" checked><span>Sanfte Eigenbewegung</span></label>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-top:14px;">
+                <div class="admin-field">
+                  <label for="s3d-frame">iPhone Titan-Farbe</label>
+                  <select id="s3d-frame" class="admin-select">
+                    <option value="natural">Titan Natur</option>
+                    <option value="black">Titan Schwarz</option>
+                    <option value="white">Titan Weiss</option>
+                    <option value="blue">Titan Blau</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="s3d-light">3D-Lichtstimmung</label>
+                  <select id="s3d-light" class="admin-select">
+                    <option value="studio">Apple Studio</option>
+                    <option value="midnight">Midnight Blue</option>
+                    <option value="gold">Warm Gold</option>
+                    <option value="ice">Ice Frost</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="s3d-mobile">Mobile-Modus</label>
+                  <select id="s3d-mobile" class="admin-select">
+                    <option value="full">Voll (inkl. 3D-Karten)</option>
+                    <option value="light">Leicht (nur 3D-iPhone)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                <div class="admin-field">
+                  <label for="s3d-scroll">Scroll-Intensität (Rotation &amp; Zoom)</label>
+                  <input id="s3d-scroll" type="range" min="0.5" max="1.5" step="0.05" value="1.0" style="width:100%;">
+                </div>
+                <div class="admin-field">
+                  <label for="s3d-float">Schwebe-Stärke</label>
+                  <input id="s3d-float" type="range" min="0" max="1.8" step="0.1" value="1.0" style="width:100%;">
+                </div>
+              </div>
+              <div class="admin-row">
+                <button id="btn-save-s3d" class="btn btn-primary btn-sm" type="button">3D-Studio speichern</button>
+                <button id="btn-reload-s3d" class="btn btn-secondary btn-sm" type="button">Stand neu laden</button>
+              </div>
+            </div>
+
+            <div class="admin-subcard" style="margin-bottom:0;">
+              <h3>5 Scroll-Kapitel (Texte &amp; App-Screens)</h3>
+              <div id="s3d-chapters-box"></div>
+            </div>
+            <div id="s3d-status" class="admin-status" role="status"></div>
           </div>
 
           <!-- TAB: APP-FLAGS & ÖV (#31, #40) -->
@@ -729,6 +796,7 @@
                 <select id="raw-file-pick" class="admin-select" style="flex:1;">
                   <option value="config/broadcast.json">config/broadcast.json</option>
                   <option value="config/site.json">config/site.json</option>
+                  <option value="config/scene3d.json">config/scene3d.json</option>
                   <option value="config/features.json">config/features.json</option>
                   <option value="config/changelog.json">config/changelog.json</option>
                   <option value="config/faq.json">config/faq.json</option>
@@ -910,5 +978,6 @@
   <script src="../assets/admin.js"></script>
   <script src="../assets/admin_pro.js"></script>
   <script src="../assets/admin_ultra.js"></script>
+  <script src="../assets/admin_3d.js?v=20261218a"></script>
 </body>
 </html>

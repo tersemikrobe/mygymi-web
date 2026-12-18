@@ -15,22 +15,22 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/images/mygymi-logo.png">
   <link rel="apple-touch-icon" href="assets/images/mygymi-logo.png">
-  <link rel="stylesheet" href="assets/style.css?v=20261217d">
+  <link rel="stylesheet" href="assets/style.css?v=20261218a">
 </head>
-<body>
-  <header class="navbar">
+<body class="apple-pro-body">
+  <header class="navbar navbar-apple">
     <div class="container nav-inner">
       <a class="brand" href="/">
-        <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="28" height="28">
+        <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="26" height="26">
         <span>MyGymi</span>
       </a>
       <nav id="nav-links" class="nav-links" aria-label="Hauptnavigation">
         <a class="active" href="/">Startseite</a>
+        <a href="#live-demo">Live-Demo</a>
         <a href="#download">Download</a>
         <a href="/changelog">Neuigkeiten</a>
         <a href="/support">Support &amp; FAQ</a>
         <a href="/datenschutz">Datenschutz</a>
-        <a href="/impressum">Impressum</a>
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Erscheinungsbild wechseln"></button>
@@ -43,167 +43,238 @@
   </header>
 
   <main>
-    <section class="hero-split">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="swiss-eyebrow">
-            <span class="swiss-mark" aria-hidden="true"></span>
-            <span id="hero-badge-text">Zürich · Alle TAM-/IN2-Schulen · iOS 17+</span>
-            <span class="status-badge status-badge--done" data-appstore-version>v1.0</span>
-            <span class="status-badge status-badge--progress" data-appstore-rating>App Store</span>
-            <span id="holiday-pill" class="status-badge status-badge--planned" hidden></span>
+    <!-- 1. APPLE PRO 3D SCROLLYTELLING STAGE (STUDIO BLACK #000) -->
+    <section id="scrolly-3d-track" class="scrolly-3d-track" aria-label="Interaktive 3D-App-Präsentation">
+      <div id="stage-3d-sticky" class="stage-3d-sticky">
+        <div id="stage-3d-glow" class="stage-3d-glow" aria-hidden="true"></div>
+        <canvas id="stage-3d-canvas" class="stage-3d-canvas"></canvas>
+
+        <div id="stage-3d-fallback" class="stage-3d-fallback" hidden>
+          <img src="assets/images/hero-iphone-showcase.png" alt="MyGymi App Vorschau">
+        </div>
+
+        <div class="scrolly-chapters-layer">
+          <!-- Chapter 0: Hero (left side) -->
+          <article class="scrolly-chapter scrolly-chapter--left is-active" data-chapter="0">
+            <div class="swiss-eyebrow chapter-eyebrow">
+              <span class="swiss-mark" aria-hidden="true"></span>
+              <span id="hero-badge-text" class="chapter-kicker">MyGymi · iOS</span>
+              <span class="status-badge status-badge--done" data-appstore-version>v1.0</span>
+              <span class="status-badge status-badge--progress" data-appstore-rating>App Store</span>
+              <span id="holiday-pill" class="status-badge status-badge--planned" hidden></span>
+            </div>
+            <h1 id="hero-h1" class="chapter-title chapter-title--hero">Dein Intranet.<br>Neu gedacht.</h1>
+            <div id="milestone-badge" class="status-badge status-badge--done" style="margin-bottom:12px;" hidden></div>
+            <p class="chapter-body">Das Schweizer TAM-/IN2-Intranet als native iPhone-App – gestochen scharf, sofort geladen und komplett lokal auf deinem Gerät.</p>
+            <div class="hero-cta-row">
+              <a class="btn btn-apple-blue" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
+                Kostenlos im App Store laden
+              </a>
+            </div>
+            <div id="hero-meta-text" class="hero-meta">
+              Kostenlos · Keine Werbung · 100% lokal im Keychain
+            </div>
+          </article>
+
+          <!-- Chapter 1: Grades (right side, phone pans left) -->
+          <article class="scrolly-chapter scrolly-chapter--right" data-chapter="1">
+            <span class="chapter-kicker">Noten &amp; Pluspunkte</span>
+            <h2 class="chapter-title">Jeder Schnitt.<br>Auf einen Blick.</h2>
+            <p class="chapter-body">Schweizer Halbnoten-Rundung, doppelte Minuspunkte unter 4.0, automatische MU+BG-Kombination und der Was-wäre-wenn-Prüfungsrechner.</p>
+          </article>
+
+          <!-- Chapter 2: Timetable & Free Rooms (left side, phone pans right) -->
+          <article class="scrolly-chapter scrolly-chapter--left" data-chapter="2">
+            <span class="chapter-kicker">Stundenplan &amp; Freie Zimmer</span>
+            <h2 class="chapter-title">Ausfall vor dem<br>ersten Klingeln.</h2>
+            <p class="chapter-body">Tag- und Wochenplan mit Ausfällen, Zimmerwechseln und Live-Finder für freie Schulzimmer in jeder Freistunde.</p>
+          </article>
+
+          <!-- Chapter 3: Transit, Legi & Absences (right side, phone pans left) -->
+          <article class="scrolly-chapter scrolly-chapter--right" data-chapter="3">
+            <span class="chapter-kicker">Live-ÖV, Legi &amp; Absenzen</span>
+            <h2 class="chapter-title">Alles für den<br>Schulweg dabei.</h2>
+            <p class="chapter-body">SBB/ZVV-Abfahrten in Echtzeit, digitaler Schülerausweis per Wischgeste und fertige Entschuldigungs-PDFs direkt aus der App.</p>
+          </article>
+
+          <!-- Chapter 4: Privacy & Titanium Hardware (left side, phone rotates to showcase titanium edge & camera) -->
+          <article class="scrolly-chapter scrolly-chapter--left" data-chapter="4">
+            <span class="chapter-kicker">Privat &amp; Lokal</span>
+            <h2 class="chapter-title">Kein eigener Server.<br>Nur dein iPhone.</h2>
+            <p class="chapter-body">Login-Tokens liegen ausschliesslich im iOS-Keychain. Kostenlos im App Store für alle Zürcher TAM-/IN2-Kantonsschulen.</p>
+            <div class="hero-cta-row">
+              <a class="btn btn-apple-blue" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
+                Jetzt im App Store laden
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3D HUD: Titanium Finish Swatches, Chapter Dots & Orbit Hint -->
+        <div class="stage-3d-hud">
+          <div class="finish-picker" role="group" aria-label="iPhone Titan-Farbe wählen">
+            <button type="button" class="finish-dot finish-dot--natural" data-finish="natural" title="Titan Natur" aria-label="Titan Natur"></button>
+            <button type="button" class="finish-dot finish-dot--black" data-finish="black" title="Titan Schwarz" aria-label="Titan Schwarz"></button>
+            <button type="button" class="finish-dot finish-dot--white" data-finish="white" title="Titan Weiss" aria-label="Titan Weiss"></button>
+            <button type="button" class="finish-dot finish-dot--blue" data-finish="blue" title="Titan Blau" aria-label="Titan Blau"></button>
+            <span class="orbit-hint">360° ziehen</span>
           </div>
-          <h1 id="hero-h1">TAM Intranet.<br>Direkt als App.</h1>
-          <div id="milestone-badge" class="status-badge status-badge--done" style="margin-bottom:10px;" hidden></div>
-          <p>Ein Schülerprojekt aus Zürich für dein iPhone. Midnight-Glass Design, Noten mit Plus-/Minuspunkten &amp; Was-wäre-wenn-Rechner, Tag/Woche-Stundenplan, Freie Zimmer, Hausaufgaben, digitaler Schülerausweis (Legi), Absenzen mit Einzel-Lektionswahl &amp; Entschuldigungs-PDF sowie live SBB/VBZ-Abfahrten.</p>
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
-              Kostenlos im App Store laden
-            </a>
-            <a class="btn btn-secondary" href="download/MyGymi.apk" data-android-block download>
-              Android (.apk)
-            </a>
-          </div>
-          <div id="hero-meta-text" class="hero-meta">
-            Kostenlos · Keine Werbung · 100% lokal im Keychain
+          <div id="scroll-3d-cue" class="scroll-3d-cue">
+            <span>Scrollen</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
         </div>
 
-        <div class="phone-stage">
-          <div id="demo-phone" aria-label="Interaktive MyGymi Live-Demo"></div>
-          <div class="demo-hint">Interaktive Vorschau · 4 Tabs · SBB/VBZ-Abfahrten live von search.ch</div>
-        </div>
+        <nav class="chapter-dots" aria-label="3D-Kapitel">
+          <button type="button" class="is-active" data-chapter-dot="0" aria-label="Start"></button>
+          <button type="button" data-chapter-dot="1" aria-label="Noten"></button>
+          <button type="button" data-chapter-dot="2" aria-label="Stundenplan"></button>
+          <button type="button" data-chapter-dot="3" aria-label="ÖV &amp; Legi"></button>
+          <button type="button" data-chapter-dot="4" aria-label="Datenschutz"></button>
+        </nav>
       </div>
     </section>
 
-    <section id="widget-demo" class="section section-soft">
-      <div class="container">
-        <div class="section-label"><span class="idx">01</span><span>Widget</span></div>
-        <div class="section-head">
-          <h2>Nur das, was du sehen willst</h2>
-          <p>Nicht jeder will auf dem Home-Bildschirm ständig seinen Notenschnitt sehen. Darum lassen sich alle 6 Bereiche einzeln ein- oder ausschalten – Noten sind standardmässig aus.</p>
-        </div>
-
-        <div class="widget-lab">
-          <div class="widget-controls">
-            <label class="switch-row">
-              <span>Ausfälle &amp; Verschiebungen</span>
-              <input type="checkbox" data-widget-key="alerts" checked>
-            </label>
-            <label class="switch-row">
-              <span>Prüfungen (nächste 7 Tage)</span>
-              <input type="checkbox" data-widget-key="exams" checked>
-            </label>
-            <label class="switch-row">
-              <span>Nächste Lektion</span>
-              <input type="checkbox" data-widget-key="nextLesson" checked>
-            </label>
-            <label class="switch-row">
-              <span>Offene Absenzen</span>
-              <input type="checkbox" data-widget-key="absences" checked>
-            </label>
-            <label class="switch-row">
-              <span>Neue Noten</span>
-              <input type="checkbox" data-widget-key="newGrades">
-            </label>
-            <label class="switch-row">
-              <span>Notenschnitt anzeigen</span>
-              <input type="checkbox" data-widget-key="average">
-            </label>
+    <!-- 2. APPLE LIGHT EDITORIAL ZONE (#FFFFFF / #F5F5F7) -->
+    <div class="apple-light-zone">
+      <section id="live-demo" class="section apple-section-light">
+        <div class="container">
+          <div class="section-label"><span class="idx">01</span><span>Live ausprobieren</span></div>
+          <div class="section-head">
+            <h2>Teste MyGymi direkt im Browser</h2>
+            <p>Klicke dich durch die interaktive 4-Tab-Vorschau mit echten SBB/ZVV-Abfahrten von <code>search.ch</code> und konfiguriere dein Smart-Widget.</p>
           </div>
 
-          <div class="widget-stage">
-            <div id="widget-preview" style="width:100%; display:flex; justify-content:center;"></div>
-            <div class="widget-caption">Live-Vorschau · Prioritätslogik wie auf iPhone &amp; Android</div>
+          <div class="apple-demo-grid">
+            <div class="apple-demo-panel">
+              <div id="demo-phone" aria-label="Interaktive MyGymi Live-Demo"></div>
+              <div class="demo-hint" style="color:#6E6E73;">Interaktive Vorschau · 4 Tabs · Live-ÖV von search.ch</div>
+            </div>
+
+            <div class="apple-widget-panel">
+              <h3 style="margin:0 0 6px; font-size:1.25rem; letter-spacing:-0.02em;">Smart-Stapel Widget Konfigurator</h3>
+              <p style="margin:0 0 18px; color:#6E6E73; font-size:0.94rem;">Noten und Schnitt sind auf dem Home-Bildschirm standardmässig aus – alles einzeln wählbar.</p>
+              <div class="widget-controls" style="margin-bottom:20px;">
+                <label class="switch-row">
+                  <span>Ausfälle &amp; Verschiebungen</span>
+                  <input type="checkbox" data-widget-key="alerts" checked>
+                </label>
+                <label class="switch-row">
+                  <span>Prüfungen (nächste 7 Tage)</span>
+                  <input type="checkbox" data-widget-key="exams" checked>
+                </label>
+                <label class="switch-row">
+                  <span>Nächste Lektion</span>
+                  <input type="checkbox" data-widget-key="nextLesson" checked>
+                </label>
+                <label class="switch-row">
+                  <span>Offene Absenzen</span>
+                  <input type="checkbox" data-widget-key="absences" checked>
+                </label>
+                <label class="switch-row">
+                  <span>Neue Noten</span>
+                  <input type="checkbox" data-widget-key="newGrades">
+                </label>
+                <label class="switch-row">
+                  <span>Notenschnitt anzeigen</span>
+                  <input type="checkbox" data-widget-key="average">
+                </label>
+              </div>
+              <div class="widget-stage">
+                <div id="widget-preview" style="width:100%; display:flex; justify-content:center;"></div>
+                <div class="widget-caption">Live-Vorschau · Prioritätslogik wie auf iPhone &amp; Android</div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-label"><span class="idx">02</span><span>Einblick</span></div>
-        <div class="section-head">
-          <h2>Echte iPhone-Screenshots</h2>
-          <p>Midnight-Glass UI aus der Live-App – antippen zum Vergrössern.</p>
-        </div>
-
-        <div class="gallery-wrap">
-          <div id="screen-gallery" class="screen-gallery">
-            <div class="screen-card"><img src="assets/images/screens/01_start.png" alt="MyGymi Start &amp; Übersicht" loading="lazy"><div class="screen-card-cap">Übersicht &amp; Hausaufgaben</div></div>
-            <div class="screen-card"><img src="assets/images/screens/02_noten.png" alt="MyGymi Noten &amp; Rechner" loading="lazy"><div class="screen-card-cap">Noten &amp; Pluspunkte</div></div>
-            <div class="screen-card"><img src="assets/images/screens/03_stundenplan.png" alt="MyGymi Stundenplan" loading="lazy"><div class="screen-card-cap">Stundenplan &amp; Ausfälle</div></div>
-            <div class="screen-card"><img src="assets/images/screens/04_oev_pruefungen.png" alt="MyGymi ÖV &amp; Prüfungen" loading="lazy"><div class="screen-card-cap">Live SBB/ZVV &amp; Tests</div></div>
-            <div class="screen-card"><img src="assets/images/screens/05_freie_zimmer.png" alt="MyGymi Freie Zimmer" loading="lazy"><div class="screen-card-cap">Freie Schulzimmer</div></div>
-            <div class="screen-card"><img src="assets/images/screens/06_absenzen.png" alt="MyGymi Absenzen &amp; PDF" loading="lazy"><div class="screen-card-cap">Absenzen &amp; PDF</div></div>
+      <section class="section apple-section-white">
+        <div class="container">
+          <div class="section-label"><span class="idx">02</span><span>Einblick</span></div>
+          <div class="section-head">
+            <h2>Echte iPhone-Screenshots</h2>
+            <p>Midnight-Glass UI aus der Live-App – antippen zum Vergrössern.</p>
           </div>
-          <div class="gallery-controls">
-            <button id="gallery-prev" class="btn btn-secondary btn-sm" type="button">← Zurück</button>
-            <button id="gallery-next" class="btn btn-secondary btn-sm" type="button">Weiter →</button>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-soft">
-      <div class="container">
-        <div class="section-label"><span class="idx">03</span><span>Schulen &amp; Roadmap</span></div>
-        <div class="section-head">
-          <h2>Für alle TAM-/IN2-Schulen</h2>
-          <p>Deine Schule wird beim Login automatisch erkannt (grün = verifiziert getestet, blau = unterstützt).</p>
-        </div>
-        <div id="schools-grid" class="schools-grid" style="margin-bottom: 22px;"></div>
-        <div id="tester-callout" class="legal-card" style="margin-bottom: 42px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <p style="margin:0; font-size:0.92rem; color:var(--text-secondary);">Deine Kanti fehlt noch? Melde dich über Support als Tester an.</p>
-          <a class="btn btn-secondary btn-sm" href="/support">Schule melden</a>
-        </div>
-
-        <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Aktuelle Roadmap</h3>
-        <div id="roadmap-grid" class="roadmap-grid" style="margin-bottom: 42px;"></div>
-
-        <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Stimmen aus den Kantis</h3>
-        <div id="testimonials-grid" class="testimonials-grid"></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-label"><span class="idx">04</span><span>Aufbau</span></div>
-        <div class="section-head">
-          <h2>Wie MyGymi funktioniert</h2>
-          <p>Direkte Verbindungen zu Schulportal und Fahrplan-API – ohne eigenen Server dazwischen.</p>
-        </div>
-
-        <div class="spec-list">
-          <div class="spec-row">
-            <span class="spec-num">01</span>
-            <h3 class="spec-title">Automatische Schulerkennung &amp; Auto-Login</h3>
-            <p class="spec-desc">Einmal direkt am Schulportal (<code>in2.tam.ch</code>) anmelden – deine Schule wird automatisch erkannt (für KSH, KZO und alle weiteren TAM-/IN2-Schulen). Der Refresh-Token erneuert abgelaufene Sitzungen still im Hintergrund.</p>
-          </div>
-          <div class="spec-row">
-            <span class="spec-num">02</span>
-            <h3 class="spec-title">Intranet-Hub, Legi &amp; Freie Zimmer</h3>
-            <p class="spec-desc">Termine, Ferien, News, Personen- und Klassensuche, Live-Check für freie Schulzimmer sowie der digitale Schülerausweis (Legi) mit QR-Code per Wischgeste vom linken Rand.</p>
-          </div>
-          <div class="spec-row">
-            <span class="spec-num">03</span>
-            <h3 class="spec-title">Noten, Hausaufgaben &amp; Absenzen-PDF</h3>
-            <p class="spec-desc">Alle Semester mit Plus-/Minuspunkten und MU+BG-Kombi, Zwischenzeugnis als PDF, abhakbare Hausaufgaben sowie Absenzen für einzelne Lektionen oder ganze Tage inkl. Entschuldigungs-PDF.</p>
-          </div>
-          <div class="spec-row">
-            <span class="spec-num">04</span>
-            <h3 class="spec-title">5 Smart-Stapel-Widgets &amp; Live-ÖV</h3>
-            <p class="spec-desc">Fünf stapelbare Widgets inklusive Pausen-Countdown und wählbarer Karten. Dazu live Tram-, Bus- und S-Bahn-Abfahrten über <code>search.ch</code> – alles lokal auf deinem Gerät ohne eigenen Server.</p>
+          <div class="gallery-wrap">
+            <div id="screen-gallery" class="screen-gallery">
+              <div class="screen-card"><img src="assets/images/screens/01_start.png" alt="MyGymi Start &amp; Übersicht" loading="lazy"><div class="screen-card-cap">Übersicht &amp; Hausaufgaben</div></div>
+              <div class="screen-card"><img src="assets/images/screens/02_noten.png" alt="MyGymi Noten &amp; Rechner" loading="lazy"><div class="screen-card-cap">Noten &amp; Pluspunkte</div></div>
+              <div class="screen-card"><img src="assets/images/screens/03_stundenplan.png" alt="MyGymi Stundenplan" loading="lazy"><div class="screen-card-cap">Stundenplan &amp; Ausfälle</div></div>
+              <div class="screen-card"><img src="assets/images/screens/04_oev_pruefungen.png" alt="MyGymi ÖV &amp; Prüfungen" loading="lazy"><div class="screen-card-cap">Live SBB/ZVV &amp; Tests</div></div>
+              <div class="screen-card"><img src="assets/images/screens/05_freie_zimmer.png" alt="MyGymi Freie Zimmer" loading="lazy"><div class="screen-card-cap">Freie Schulzimmer</div></div>
+              <div class="screen-card"><img src="assets/images/screens/06_absenzen.png" alt="MyGymi Absenzen &amp; PDF" loading="lazy"><div class="screen-card-cap">Absenzen &amp; PDF</div></div>
+            </div>
+            <div class="gallery-controls">
+              <button id="gallery-prev" class="btn btn-secondary btn-sm" type="button">← Zurück</button>
+              <button id="gallery-next" class="btn btn-secondary btn-sm" type="button">Weiter →</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="download" class="section section-soft">
+      <section class="section apple-section-light">
+        <div class="container">
+          <div class="section-label"><span class="idx">03</span><span>Schulen &amp; Roadmap</span></div>
+          <div class="section-head">
+            <h2>Für alle Zürcher TAM-/IN2-Schulen</h2>
+            <p>Deine Schule wird beim Login automatisch erkannt – inklusive KZO Azure-SSO (grün = verifiziert getestet, blau = unterstützt).</p>
+          </div>
+          <div id="schools-grid" class="schools-grid" style="margin-bottom: 22px;"></div>
+          <div id="tester-callout" class="legal-card" style="margin-bottom: 42px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <p style="margin:0; font-size:0.92rem; color:var(--text-secondary);">Deine Kanti fehlt noch? Melde dich über Support als Tester an.</p>
+            <a class="btn btn-secondary btn-sm" href="/support">Schule melden</a>
+          </div>
+
+          <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Aktuelle Roadmap</h3>
+          <div id="roadmap-grid" class="roadmap-grid" style="margin-bottom: 42px;"></div>
+
+          <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Stimmen aus den Kantis</h3>
+          <div id="testimonials-grid" class="testimonials-grid"></div>
+        </div>
+      </section>
+
+      <section class="section apple-section-white">
+        <div class="container">
+          <div class="section-label"><span class="idx">04</span><span>Aufbau</span></div>
+          <div class="section-head">
+            <h2>Wie MyGymi funktioniert</h2>
+            <p>Direkte Verbindungen zu Schulportal und Fahrplan-API – ohne eigenen Server dazwischen.</p>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="spec-num">01</span>
+              <h3 class="spec-title">Automatische Schulerkennung &amp; Auto-Login</h3>
+              <p class="spec-desc">Einmal direkt am Schulportal (<code>in2.tam.ch</code>) anmelden – deine Schule wird automatisch erkannt (für KSH, KZO und alle weiteren TAM-/IN2-Schulen). Der Refresh-Token erneuert abgelaufene Sitzungen still im Hintergrund.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-num">02</span>
+              <h3 class="spec-title">Intranet-Hub, Legi &amp; Freie Zimmer</h3>
+              <p class="spec-desc">Termine, Ferien, News, Personen- und Klassensuche, Live-Check für freie Schulzimmer sowie der digitale Schülerausweis (Legi) mit QR-Code per Wischgeste vom linken Rand.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-num">03</span>
+              <h3 class="spec-title">Noten, Hausaufgaben &amp; Absenzen-PDF</h3>
+              <p class="spec-desc">Alle Semester mit Plus-/Minuspunkten und MU+BG-Kombi, Zwischenzeugnis als PDF, abhakbare Hausaufgaben sowie Absenzen für einzelne Lektionen oder ganze Tage inkl. Entschuldigungs-PDF.</p>
+            </div>
+            <div class="spec-row">
+              <span class="spec-num">04</span>
+              <h3 class="spec-title">5 Smart-Stapel-Widgets &amp; Live-ÖV</h3>
+              <p class="spec-desc">Fünf stapelbare Widgets inklusive Pausen-Countdown und wählbarer Karten. Dazu live Tram-, Bus- und S-Bahn-Abfahrten über <code>search.ch</code> – alles lokal auf deinem Gerät ohne eigenen Server.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. CLOSING STUDIO-BLACK FINALE (#000) -->
+    <section id="download" class="section apple-dark-finale">
       <div class="container">
         <div class="section-label"><span class="idx">05</span><span>Download</span></div>
         <div class="section-head">
-          <h2>App laden</h2>
+          <h2>Bereit für den schnelleren Schulalltag.</h2>
           <p>Kostenlos für iPhone im Apple App Store (<span data-appstore-version>v1.0</span>) – in unter einer Minute eingerichtet.</p>
         </div>
 
@@ -218,23 +289,26 @@
               <li>Deine Schule wird automatisch erkannt – danach bleiben die Daten aktuell.</li>
             </ol>
             <div class="download-qr-row">
-              <a class="btn btn-primary" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
+              <a class="btn btn-apple-blue" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
                 Im App Store laden
               </a>
-              <div id="download-qr" class="download-qr-box" title="Mit iPhone scannen"></div>
+              <div class="qr-box">
+                <canvas id="download-qr-canvas" width="96" height="96" aria-label="QR-Code für MyGymi App Store"></canvas>
+                <span>Mit Kamera scannen</span>
+              </div>
             </div>
           </div>
 
           <div class="download-card" data-android-block>
-            <span class="platform-tag">Android · ab Android 8.0</span>
-            <h3>Direkt als signierte .apk laden</h3>
-            <p>Native Kotlin- &amp; Jetpack-Compose-App mit Keystore-Verschlüsselung, Hintergrund-Sync, 72h-Prüfungserinnerung und Home-Widget.</p>
+            <span class="platform-tag">Android · APK (ab Android 8)</span>
+            <h3>Direkter APK-Download</h3>
+            <p>Natives Kotlin / Jetpack Compose Build mit eigenem Material-You-Design, Widgets, EncryptedSharedPreferences und WorkManager-Sync.</p>
             <ol class="download-steps">
-              <li>Auf <strong>MyGymi.apk herunterladen</strong> tippen.</li>
-              <li>Beim Öffnen einmalig <em>«Aus dieser Quelle zulassen»</em> bestätigen.</li>
-              <li>Installieren und direkt mit deinem Schul-Intranet anmelden.</li>
+              <li>Lade die signierte Installationsdatei <code>MyGymi.apk</code> herunter.</li>
+              <li>Öffne sie und bestätige einmalig «Aus dieser Quelle installieren».</li>
+              <li>Melde dich direkt über das Schulportal an.</li>
             </ol>
-            <div>
+            <div class="download-qr-row">
               <a class="btn btn-secondary" href="download/MyGymi.apk" download>
                 MyGymi.apk herunterladen
               </a>
@@ -243,14 +317,9 @@
         </div>
       </div>
     </section>
-
-    <div id="screen-lightbox" class="lightbox" hidden>
-      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Schliessen">×</button>
-      <img id="lightbox-img" src="" alt="">
-    </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer apple-footer-dark">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -258,43 +327,42 @@
             <img src="assets/images/mygymi-logo.png" alt="MyGymi Logo" width="28" height="28">
             <span>MyGymi</span>
           </a>
-          <p style="margin: 10px 0 0; color: var(--text-secondary); font-size: 0.9rem; max-width: 360px;">
-            Privates Schülerprojekt für Schulen mit TAM-Intranet. Keine offizielle App der Schulen oder des Kantons Zürich.
+          <p style="margin: 10px 0 0; color: #A1A1A6; font-size: 0.9rem; max-width: 360px;">
+            Privates Schülerprojekt für Zürcher Kantonsschulen &amp; Berufsfachschulen. Keine offizielle App der Schulen oder des Kantons Zürich.
           </p>
         </div>
+
         <div>
-          <h4>App &amp; Hilfe</h4>
-          <ul class="footer-links">
-            <li><a href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">iOS (App Store)</a></li>
-            <li data-android-block><a href="download/MyGymi.apk" download>Android APK laden</a></li>
-            <li><a href="/changelog">Neuigkeiten</a></li>
+          <h4>Rechtliches &amp; Hilfe</h4>
+          <ul>
+            <li><a href="/changelog">Neuigkeiten &amp; Updates</a></li>
             <li><a href="/support">Support &amp; FAQ</a></li>
-            <li><a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Rechtliches</h4>
-          <ul class="footer-links">
             <li><a href="/datenschutz">Datenschutzerklärung</a></li>
             <li><a href="/impressum">Impressum</a></li>
-            <li><a href="/agb">AGB &amp; Nutzungsbedingungen</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a></li>
+            <li><a href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">Apple App Store</a></li>
+            <li><a href="download/MyGymi.apk" data-android-block download>Android APK</a></li>
           </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
         <span>© 2026 MyGymi · Mark Sklyar, Zürich</span>
-        <div style="display:flex; gap:14px; align-items:center;">
-          <span>Privates Schülerprojekt · KSH &amp; KZO</span>
-          <a class="footer-admin-link" href="/admin/">Admin</a>
-        </div>
+        <span>Keine Werbung · Keine eigenen Server · <a href="/admin/" style="color:inherit; opacity:0.55; text-decoration:none;">Admin</a></span>
       </div>
     </div>
   </footer>
 
   <script src="assets/qr.js"></script>
-  <script src="assets/app.js?v=20261217d"></script>
-  <script data-goatcounter="https://mygymi.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <script type="module" src="assets/scene3d.js?v=20261218a"></script>
+  <script src="assets/app.js?v=20261218a"></script>
+  <script data-goatcounter="https://mygymi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
   var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

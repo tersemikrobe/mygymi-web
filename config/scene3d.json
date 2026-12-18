@@ -1,0 +1,43 @@
+{
+  "enabled": true,
+  "frameColor": "natural",
+  "lighting": "studio",
+  "scrollIntensity": 1.0,
+  "floatStrength": 1.0,
+  "floatingCards": true,
+  "allowDragOrbit": true,
+  "autoIdleSpin": true,
+  "mobileMode": "full",
+  "chapters": [
+    {
+      "kicker": "MyGymi · iOS",
+      "title": "Dein Intranet.\nNeu gedacht.",
+      "body": "Das Schweizer TAM-/IN2-Intranet als native iPhone-App – gestochen scharf, sofort geladen und komplett lokal auf deinem Gerät.",
+      "screen": "01_start.png"
+    },
+    {
+      "kicker": "Noten & Pluspunkte",
+      "title": "Jeder Schnitt.\nAuf einen Blick.",
+      "body": "Schweizer Halbnoten-Rundung, doppelte Minuspunkte unter 4.0, automatische MU+BG-Kombination und der Was-wäre-wenn-Prüfungsrechner.",
+      "screen": "02_noten.png"
+    },
+    {
+      "kicker": "Stundenplan & Freie Zimmer",
+      "title": "Ausfall vor dem\nersten Klingeln.",
+      "body": "Tag- und Wochenplan mit Ausfällen, Zimmerwechseln und Live-Finder für freie Schulzimmer in jeder Freistunde.",
+      "screen": "03_stundenplan.png"
+    },
+    {
+      "kicker": "Live-ÖV, Legi & Absenzen",
+      "title": "Alles für den\nSchulweg dabei.",
+      "body": "SBB/ZVV-Abfahrten in Echtzeit, digitaler Schülerausweis per Wischgeste und fertige Entschuldigungs-PDFs direkt aus der App.",
+      "screen": "04_oev_pruefungen.png"
+    },
+    {
+      "kicker": "Privat & Lokal",
+      "title": "Kein eigener Server.\nNur dein iPhone.",
+      "body": "Login-Tokens liegen ausschliesslich im iOS-Keychain. Kostenlos im App Store für alle Zürcher TAM-/IN2-Kantonsschulen.",
+      "screen": "06_absenzen.png"
+    }
+  ]
+}
