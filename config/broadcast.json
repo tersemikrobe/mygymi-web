@@ -1,11 +1,11 @@
 {
-  "id": "msg-1797603635",
-  "title": "Schöne Ferien!",
-  "body": "Erholsame Ferien – alle neuen Termine für das nächste Semester sind schon in MyGymi geladen.",
+  "id": "msg-1797603637",
+  "title": "Update 1.0.1 im App Store",
+  "body": "Schnellere Hintergrund-Synchronisation und kleine Verbesserungen sind jetzt verfügbar.",
   "style": "info",
   "target": "both",
-  "actionTitle": "",
-  "actionURL": "",
+  "actionTitle": "App Store",
+  "actionURL": "https://apps.apple.com/ch/app/mygymi/id6844428673",
   "active": true,
-  "updatedAt": "2026-12-18T14:20:35.959Z"
+  "updatedAt": "2026-12-18T14:20:37.701Z"
 }
