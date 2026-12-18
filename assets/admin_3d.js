@@ -85,6 +85,7 @@
     $("s3d-cards").checked = scene3dData.floatingCards !== false;
     $("s3d-orbit").checked = scene3dData.allowDragOrbit !== false;
     $("s3d-spin").checked = scene3dData.autoIdleSpin !== false;
+    if ($("s3d-fullpage")) $("s3d-fullpage").checked = scene3dData.fullPage3D !== false;
     $("s3d-frame").value = scene3dData.frameColor || "natural";
     $("s3d-light").value = scene3dData.lighting || "studio";
     $("s3d-mobile").value = scene3dData.mobileMode || "full";
@@ -129,6 +130,7 @@
       scene3dData.floatingCards = $("s3d-cards").checked;
       scene3dData.allowDragOrbit = $("s3d-orbit").checked;
       scene3dData.autoIdleSpin = $("s3d-spin").checked;
+      if ($("s3d-fullpage")) scene3dData.fullPage3D = $("s3d-fullpage").checked;
       scene3dData.frameColor = $("s3d-frame").value;
       scene3dData.lighting = $("s3d-light").value;
       scene3dData.mobileMode = $("s3d-mobile").value;

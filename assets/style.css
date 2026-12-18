@@ -1908,6 +1908,35 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
   color: #F4F7FF;
 }
 
+.apple-light-zone #demo-phone .ios-frame,
+.apple-light-zone #demo-phone .ios-statusbar,
+.apple-light-zone #demo-phone .ios-nav-title,
+.apple-light-zone #demo-phone .ios-card,
+.apple-light-zone #demo-phone .ios-metric-val,
+.apple-light-zone #demo-phone .ios-pill,
+.apple-light-zone #demo-phone .ios-row,
+.apple-light-zone #demo-phone .ios-row strong,
+.apple-light-zone #demo-phone .ios-segmented button.active,
+.apple-light-zone #widget-preview .ios-widget-medium,
+.apple-light-zone #widget-preview .ios-widget-medium *,
+.apple-light-zone #widget-preview .ios-widget-medium strong {
+  color: #F4F7FF;
+}
+
+.apple-light-zone #demo-phone .ios-pill {
+  border-color: rgba(148, 179, 255, 0.22);
+}
+
+.apple-light-zone #demo-phone .ios-section-label,
+.apple-light-zone #demo-phone .ios-segmented button,
+.apple-light-zone #demo-phone .ios-tab {
+  color: #9EB0D4;
+}
+
+.apple-light-zone #demo-phone .ios-tab.active {
+  color: #38BDF8;
+}
+
 .apple-section-light {
   background: #F5F5F7;
   color: #1D1D1F;
@@ -2055,5 +2084,241 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
   .apple-demo-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+}
+
+/* Full-Page 3D Depth, Tilt, Cover-Flow & Finale Stage */
+[data-depth-3d] {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.coverflow-wrap {
+  perspective: 1400px;
+}
+
+.coverflow-stage.is-coverflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 520px;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+.coverflow-stage.is-coverflow .screen-card {
+  position: absolute;
+  width: 240px;
+  margin: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.finale-3d-wrap {
+  width: 100%;
+  height: 270px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.finale-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .coverflow-stage.is-coverflow {
+    height: 430px;
+  }
+  .coverflow-stage.is-coverflow .screen-card {
+    width: 196px;
+  }
+  .finale-3d-wrap {
+    height: 210px;
+  }
+  .section-3d-stage--schools {
+    height: 260px;
+  }
+  .section-3d-stage--arch {
+    height: 250px;
+  }
+}
+
+/* Embedded WebGL 3D Stages (Schools Orbit & Direct Architecture) */
+.section-3d-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 45%, #0D1B38 0%, #060B18 65%, #03050B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.section-3d-stage--schools {
+  height: 340px;
+  margin-bottom: 24px;
+}
+
+.section-3d-stage--arch {
+  height: 320px;
+  margin-bottom: 28px;
+}
+
+.section-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.section-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-3d-mini-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 15, 32, 0.72);
+  border: 1px solid rgba(148, 179, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(230, 238, 255, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* Spatial 3D Card Depth, Layered Children & Specular Sheen */
+#schools-grid {
+  perspective: 1200px;
+}
+
+#roadmap-grid,
+#testimonials-grid,
+.download-grid {
+  perspective: 1300px;
+}
+
+.spec-list {
+  perspective: 1400px;
+}
+
+.card-3d-spatial,
+[data-tilt-3d] {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.24s ease;
+}
+
+.card-3d-spatial::after,
+[data-tilt-3d]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(56, 189, 248, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.26s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-3d-spatial:hover::after,
+[data-tilt-3d]:hover::after {
+  opacity: 1;
+}
+
+.card-3d-spatial:hover,
+[data-tilt-3d]:hover {
+  box-shadow: 0 26px 56px rgba(10, 22, 50, 0.16), 0 0 0 1px rgba(59, 130, 246, 0.22);
+}
+
+.apple-dark-finale [data-tilt-3d]:hover {
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+
+.school-pill-card .school-pill-code {
+  transform: translateZ(24px);
+}
+
+.school-pill-card .school-pill-name {
+  transform: translateZ(12px);
+}
+
+.school-pill-card .status-dot {
+  transform: translateZ(28px);
+}
+
+#roadmap-grid .legal-card {
+  box-shadow: 0 14px 36px rgba(12, 22, 48, 0.07);
+}
+
+#roadmap-grid .legal-card h3 {
+  transform: translateZ(24px);
+}
+
+#roadmap-grid .legal-card .status-badge {
+  transform: translateZ(32px);
+}
+
+#roadmap-grid .legal-card p {
+  transform: translateZ(12px);
+}
+
+#testimonials-grid .legal-card {
+  box-shadow: 0 16px 40px rgba(12, 22, 48, 0.08);
+}
+
+#testimonials-grid .legal-card p {
+  transform: translateZ(24px);
+}
+
+#testimonials-grid .legal-card > div {
+  transform: translateZ(14px);
+}
+
+.spec-row .spec-num {
+  transform: translateZ(34px);
+  box-shadow: 0 10px 24px rgba(0, 113, 227, 0.18);
+}
+
+.spec-row .spec-title {
+  transform: translateZ(24px);
+}
+
+.spec-row .spec-desc {
+  transform: translateZ(12px);
+}
+
+.download-card .qr-box {
+  transform: translateZ(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-depth-3d],
+  .card-3d-spatial,
+  [data-tilt-3d] {
+    transform: none !important;
+    transition: none !important;
+  }
+  .card-3d-spatial::after,
+  [data-tilt-3d]::after {
+    display: none;
   }
 }

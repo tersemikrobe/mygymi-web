@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/images/mygymi-logo.png">
   <link rel="apple-touch-icon" href="assets/images/mygymi-logo.png">
-  <link rel="stylesheet" href="assets/style.css?v=20261218b">
+  <link rel="stylesheet" href="assets/style.css?v=20261218d">
 </head>
 <body class="apple-pro-body">
   <header class="navbar navbar-apple">
@@ -54,17 +54,10 @@
         </div>
 
         <div class="scrolly-chapters-layer">
-          <!-- Chapter 0: Hero (left side) -->
+          <!-- Chapter 0: Hero (left side, pure Apple minimal) -->
           <article class="scrolly-chapter scrolly-chapter--left is-active" data-chapter="0">
-            <div class="swiss-eyebrow chapter-eyebrow">
-              <span class="swiss-mark" aria-hidden="true"></span>
-              <span id="hero-badge-text" class="chapter-kicker">MyGymi · iOS</span>
-              <span class="status-badge status-badge--done" data-appstore-version>v1.0</span>
-              <span class="status-badge status-badge--progress" data-appstore-rating>App Store</span>
-              <span id="holiday-pill" class="status-badge status-badge--planned" hidden></span>
-            </div>
+            <span id="hero-badge-text" class="chapter-kicker">MyGymi · iOS</span>
             <h1 id="hero-h1" class="chapter-title chapter-title--hero">Dein Intranet.<br>Neu gedacht.</h1>
-            <div id="milestone-badge" class="status-badge status-badge--done" style="margin-bottom:12px;" hidden></div>
             <p class="chapter-body">Das Schweizer TAM-/IN2-Intranet als native iPhone-App – gestochen scharf, sofort geladen und komplett lokal auf deinem Gerät.</p>
             <div class="hero-cta-row">
               <a class="btn btn-apple-blue" href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">
@@ -146,12 +139,12 @@
           </div>
 
           <div class="apple-demo-grid">
-            <div class="apple-demo-panel">
+            <div class="apple-demo-panel" data-depth-3d data-tilt-3d>
               <div id="demo-phone" aria-label="Interaktive MyGymi Live-Demo"></div>
               <div class="demo-hint" style="color:#6E6E73;">Interaktive Vorschau · 4 Tabs · Live-ÖV von search.ch</div>
             </div>
 
-            <div class="apple-widget-panel">
+            <div class="apple-widget-panel" data-depth-3d data-tilt-3d>
               <h3 style="margin:0 0 6px; font-size:1.25rem; letter-spacing:-0.02em;">Smart-Stapel Widget Konfigurator</h3>
               <p style="margin:0 0 18px; color:#6E6E73; font-size:0.94rem;">Noten und Schnitt sind auf dem Home-Bildschirm standardmässig aus – alles einzeln wählbar.</p>
               <div class="widget-controls" style="margin-bottom:20px;">
@@ -189,16 +182,16 @@
         </div>
       </section>
 
-      <section class="section apple-section-white">
+      <section id="gallery-3d" class="section apple-section-white">
         <div class="container">
           <div class="section-label"><span class="idx">02</span><span>Einblick</span></div>
           <div class="section-head">
             <h2>Echte iPhone-Screenshots</h2>
-            <p>Midnight-Glass UI aus der Live-App – antippen zum Vergrössern.</p>
+            <p>Midnight-Glass UI aus der Live-App – drehen im 3D-Cover-Flow oder antippen zum Vergrössern.</p>
           </div>
 
-          <div class="gallery-wrap">
-            <div id="screen-gallery" class="screen-gallery">
+          <div class="gallery-wrap coverflow-wrap" data-depth-3d>
+            <div id="screen-gallery" class="screen-gallery coverflow-stage">
               <div class="screen-card"><img src="assets/images/screens/01_start.png" alt="MyGymi Start &amp; Übersicht" loading="lazy"><div class="screen-card-cap">Übersicht &amp; Hausaufgaben</div></div>
               <div class="screen-card"><img src="assets/images/screens/02_noten.png" alt="MyGymi Noten &amp; Rechner" loading="lazy"><div class="screen-card-cap">Noten &amp; Pluspunkte</div></div>
               <div class="screen-card"><img src="assets/images/screens/03_stundenplan.png" alt="MyGymi Stundenplan" loading="lazy"><div class="screen-card-cap">Stundenplan &amp; Ausfälle</div></div>
@@ -216,26 +209,30 @@
 
       <section class="section apple-section-light">
         <div class="container">
-          <div class="section-label"><span class="idx">03</span><span>Schulen &amp; Roadmap</span></div>
+          <div class="section-label"><span class="idx">03</span><span>Schulen &amp; Roadmap</span><span id="holiday-pill" class="status-badge status-badge--planned" hidden></span><span id="milestone-badge" class="status-badge status-badge--done" hidden></span></div>
           <div class="section-head">
             <h2>Für alle Zürcher TAM-/IN2-Schulen</h2>
             <p>Deine Schule wird beim Login automatisch erkannt – inklusive KZO Azure-SSO (grün = verifiziert getestet, blau = unterstützt).</p>
           </div>
-          <div id="schools-grid" class="schools-grid" style="margin-bottom: 22px;"></div>
-          <div id="tester-callout" class="legal-card" style="margin-bottom: 42px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div class="section-3d-stage section-3d-stage--schools" data-depth-3d>
+            <canvas id="schools-3d-canvas" class="section-3d-canvas" aria-label="Interaktiver 3D-Orbit der Zürcher Kantonsschulen"></canvas>
+            <div class="stage-3d-mini-hint">3D-Kanti-Orbit · ziehen zum Drehen</div>
+          </div>
+          <div id="schools-grid" class="schools-grid" data-depth-3d style="margin-bottom: 22px;"></div>
+          <div id="tester-callout" class="legal-card" data-depth-3d style="margin-bottom: 42px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
             <p style="margin:0; font-size:0.92rem; color:var(--text-secondary);">Deine Kanti fehlt noch? Melde dich über Support als Tester an.</p>
             <a class="btn btn-secondary btn-sm" href="/support">Schule melden</a>
           </div>
 
           <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Aktuelle Roadmap</h3>
-          <div id="roadmap-grid" class="roadmap-grid" style="margin-bottom: 42px;"></div>
+          <div id="roadmap-grid" class="roadmap-grid" data-depth-3d style="margin-bottom: 42px;"></div>
 
           <h3 style="margin: 0 0 14px; font-size: 1.25rem;">Stimmen aus den Kantis</h3>
-          <div id="testimonials-grid" class="testimonials-grid"></div>
+          <div id="testimonials-grid" class="testimonials-grid" data-depth-3d></div>
         </div>
       </section>
 
-      <section class="section apple-section-white">
+      <section id="how-it-works" class="section apple-section-white">
         <div class="container">
           <div class="section-label"><span class="idx">04</span><span>Aufbau</span></div>
           <div class="section-head">
@@ -243,23 +240,28 @@
             <p>Direkte Verbindungen zu Schulportal und Fahrplan-API – ohne eigenen Server dazwischen.</p>
           </div>
 
+          <div class="section-3d-stage section-3d-stage--arch" data-depth-3d>
+            <canvas id="arch-3d-canvas" class="section-3d-canvas" aria-label="3D-Architektur: Direktverbindung ohne eigenen Server"></canvas>
+            <div class="stage-3d-mini-hint">3D-Direktverbindung · iPhone ⇄ TAM/IN2 ⇄ search.ch</div>
+          </div>
+
           <div class="spec-list">
-            <div class="spec-row">
+            <div class="spec-row" data-depth-3d data-tilt-3d>
               <span class="spec-num">01</span>
               <h3 class="spec-title">Automatische Schulerkennung &amp; Auto-Login</h3>
               <p class="spec-desc">Einmal direkt am Schulportal (<code>in2.tam.ch</code>) anmelden – deine Schule wird automatisch erkannt (für KSH, KZO und alle weiteren TAM-/IN2-Schulen). Der Refresh-Token erneuert abgelaufene Sitzungen still im Hintergrund.</p>
             </div>
-            <div class="spec-row">
+            <div class="spec-row" data-depth-3d data-tilt-3d>
               <span class="spec-num">02</span>
               <h3 class="spec-title">Intranet-Hub, Legi &amp; Freie Zimmer</h3>
               <p class="spec-desc">Termine, Ferien, News, Personen- und Klassensuche, Live-Check für freie Schulzimmer sowie der digitale Schülerausweis (Legi) mit QR-Code per Wischgeste vom linken Rand.</p>
             </div>
-            <div class="spec-row">
+            <div class="spec-row" data-depth-3d data-tilt-3d>
               <span class="spec-num">03</span>
               <h3 class="spec-title">Noten, Hausaufgaben &amp; Absenzen-PDF</h3>
               <p class="spec-desc">Alle Semester mit Plus-/Minuspunkten und MU+BG-Kombi, Zwischenzeugnis als PDF, abhakbare Hausaufgaben sowie Absenzen für einzelne Lektionen oder ganze Tage inkl. Entschuldigungs-PDF.</p>
             </div>
-            <div class="spec-row">
+            <div class="spec-row" data-depth-3d data-tilt-3d>
               <span class="spec-num">04</span>
               <h3 class="spec-title">5 Smart-Stapel-Widgets &amp; Live-ÖV</h3>
               <p class="spec-desc">Fünf stapelbare Widgets inklusive Pausen-Countdown und wählbarer Karten. Dazu live Tram-, Bus- und S-Bahn-Abfahrten über <code>search.ch</code> – alles lokal auf deinem Gerät ohne eigenen Server.</p>
@@ -272,14 +274,17 @@
     <!-- 3. CLOSING STUDIO-BLACK FINALE (#000) -->
     <section id="download" class="section apple-dark-finale">
       <div class="container">
+        <div class="finale-3d-wrap">
+          <canvas id="finale-3d-canvas" class="finale-3d-canvas" aria-hidden="true"></canvas>
+        </div>
         <div class="section-label"><span class="idx">05</span><span>Download</span></div>
         <div class="section-head">
           <h2>Bereit für den schnelleren Schulalltag.</h2>
           <p>Kostenlos für iPhone im Apple App Store (<span data-appstore-version>v1.0</span>) – in unter einer Minute eingerichtet.</p>
         </div>
 
-        <div class="download-grid">
-          <div class="download-card">
+        <div class="download-grid" data-depth-3d>
+          <div class="download-card" data-tilt-3d>
             <span class="platform-tag">iOS · iPhone (ab iOS 17)</span>
             <h3>Direkt im Apple App Store</h3>
             <p>Native SwiftUI-App mit Home- &amp; Sperrbildschirm-Widgets, Legi, Freie-Zimmer-Check, Zwischenzeugnis-PDF und lokalem Keychain.</p>
@@ -345,7 +350,7 @@
         <div>
           <h4>Kontakt</h4>
           <ul>
-            <li><a href="mailto:mark@sklyar.ch">mark@sklyar.ch</a></li>
+            <li><a href="mailto:mygymi@pm.me">mygymi@pm.me</a></li>
             <li><a href="https://apps.apple.com/ch/app/mygymi/id6844428673" target="_blank" rel="noopener">Apple App Store</a></li>
             <li><a href="download/MyGymi.apk" data-android-block download>Android APK</a></li>
           </ul>
@@ -360,8 +365,8 @@
   </footer>
 
   <script src="assets/qr.js"></script>
-  <script type="module" src="assets/scene3d.js?v=20261218a"></script>
-  <script src="assets/app.js?v=20261218a"></script>
+  <script type="module" src="assets/scene3d.js?v=20261218d"></script>
+  <script src="assets/app.js?v=20261218d"></script>
   <script data-goatcounter="https://mygymi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">

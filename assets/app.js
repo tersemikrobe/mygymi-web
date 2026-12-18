@@ -1294,7 +1294,7 @@
     if (mailBtn) {
       mailBtn.addEventListener("click", () => {
         const { title, body } = buildSummary();
-        window.location.href = `mailto:mark@sklyar.ch?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:mygymi@pm.me?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
       });
     }
   })();
