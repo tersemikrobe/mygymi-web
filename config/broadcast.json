@@ -1,13 +1,11 @@
 {
-  "id": "msg-1797576339",
-  "active": true,
-  "title": "Wartung",
-  "body": "Das Update für die KZO ist bei Apple eingereicht.",
+  "id": "msg-1797603635",
+  "title": "Schöne Ferien!",
+  "body": "Erholsame Ferien – alle neuen Termine für das nächste Semester sind schon in MyGymi geladen.",
   "style": "info",
   "target": "both",
   "actionTitle": "",
   "actionURL": "",
-  "updatedAt": "2026-12-18T06:45:39.557Z",
-  "maintenanceMode": true,
-  "expiresAt": "2026-12-19T11:00:00.000Z"
+  "active": true,
+  "updatedAt": "2026-12-18T14:20:35.959Z"
 }
