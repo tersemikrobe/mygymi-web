@@ -1,5 +1,18 @@
 [
   {
+    "id": "msg-1797576339",
+    "active": true,
+    "title": "Wartung",
+    "body": "Das Update für die KZO ist bei Apple eingereicht.",
+    "style": "info",
+    "target": "both",
+    "actionTitle": "",
+    "actionURL": "",
+    "updatedAt": "2026-12-18T06:45:39.557Z",
+    "maintenanceMode": true,
+    "expiresAt": "2026-12-19T11:00:00.000Z"
+  },
+  {
     "id": "msg-1797541955",
     "active": true,
     "title": "Hinweis",
