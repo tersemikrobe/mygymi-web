@@ -4,7 +4,7 @@
   "showAndroidApk": true,
   "emergencyMaintenance": false,
   "emergencyText": "Das Schul-Intranet meldet aktuell Störungen. Deine lokal gespeicherten Daten in MyGymi bleiben sichtbar.",
-  "themeSkin": "winter",
+  "themeSkin": "default",
   "milestoneText": "",
   "supportNotice": "",
   "abEnabled": false,
