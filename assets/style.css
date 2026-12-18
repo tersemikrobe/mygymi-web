@@ -1890,6 +1890,24 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
   color: #1D1D1F;
 }
 
+.apple-light-zone #demo-phone,
+.apple-light-zone #widget-preview {
+  --bg: #070E1E;
+  --surface: #0D1730;
+  --surface-elevated: #142244;
+  --text: #F4F7FF;
+  --text-secondary: #B0C0DF;
+  --text-muted: #93A5C9;
+  --ios-bg: #081124;
+  --ios-card: #12203E;
+  --ios-sep: rgba(148, 179, 255, 0.16);
+  --border: rgba(148, 179, 255, 0.18);
+  --border-strong: rgba(148, 179, 255, 0.28);
+  --accent: #38BDF8;
+  --brand-blue: #3B82F6;
+  color: #F4F7FF;
+}
+
 .apple-section-light {
   background: #F5F5F7;
   color: #1D1D1F;
