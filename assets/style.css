@@ -2087,11 +2087,9 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
   }
 }
 
-/* Full-Page 3D Depth, Tilt, Cover-Flow & Finale Stage */
+/* Embedded WebGL 3D Stages (Schools Orbit & Direct Architecture) */
 [data-depth-3d] {
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  transition: box-shadow 0.25s ease;
 }
 
 .coverflow-wrap {
@@ -2198,27 +2196,11 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
   pointer-events: none;
 }
 
-/* Spatial 3D Card Depth, Layered Children & Specular Sheen */
-#schools-grid {
-  perspective: 1200px;
-}
-
-#roadmap-grid,
-#testimonials-grid,
-.download-grid {
-  perspective: 1300px;
-}
-
-.spec-list {
-  perspective: 1400px;
-}
-
+/* Crisp Spatial Cards & Cursor Specular Sheen (Zero 3D Text Blur) */
 .card-3d-spatial,
 [data-tilt-3d] {
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
   position: relative;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.24s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
 .card-3d-spatial::after,
@@ -2246,68 +2228,25 @@ details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); font-size: 
 
 .card-3d-spatial:hover,
 [data-tilt-3d]:hover {
-  box-shadow: 0 26px 56px rgba(10, 22, 50, 0.16), 0 0 0 1px rgba(59, 130, 246, 0.22);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(10, 22, 50, 0.13), 0 0 0 1px rgba(59, 130, 246, 0.22);
 }
 
 .apple-dark-finale [data-tilt-3d]:hover {
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.3);
-}
-
-.school-pill-card .school-pill-code {
-  transform: translateZ(24px);
-}
-
-.school-pill-card .school-pill-name {
-  transform: translateZ(12px);
-}
-
-.school-pill-card .status-dot {
-  transform: translateZ(28px);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.3);
 }
 
 #roadmap-grid .legal-card {
-  box-shadow: 0 14px 36px rgba(12, 22, 48, 0.07);
-}
-
-#roadmap-grid .legal-card h3 {
-  transform: translateZ(24px);
-}
-
-#roadmap-grid .legal-card .status-badge {
-  transform: translateZ(32px);
-}
-
-#roadmap-grid .legal-card p {
-  transform: translateZ(12px);
+  box-shadow: 0 10px 28px rgba(12, 22, 48, 0.06);
 }
 
 #testimonials-grid .legal-card {
-  box-shadow: 0 16px 40px rgba(12, 22, 48, 0.08);
-}
-
-#testimonials-grid .legal-card p {
-  transform: translateZ(24px);
-}
-
-#testimonials-grid .legal-card > div {
-  transform: translateZ(14px);
+  box-shadow: 0 12px 32px rgba(12, 22, 48, 0.07);
 }
 
 .spec-row .spec-num {
-  transform: translateZ(34px);
-  box-shadow: 0 10px 24px rgba(0, 113, 227, 0.18);
-}
-
-.spec-row .spec-title {
-  transform: translateZ(24px);
-}
-
-.spec-row .spec-desc {
-  transform: translateZ(12px);
-}
-
-.download-card .qr-box {
-  transform: translateZ(24px);
+  box-shadow: 0 8px 20px rgba(0, 113, 227, 0.15);
 }
 
 @media (prefers-reduced-motion: reduce) {

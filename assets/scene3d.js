@@ -99,11 +99,12 @@ function createScreenAlphaMap(w, h, radiusRatio) {
   return tex;
 }
 
-function createCardTexture(spec) {
+function createCardTexture(spec, maxAniso = 8) {
   const c = document.createElement("canvas");
-  c.width = 640;
-  c.height = 256;
+  c.width = 1280;
+  c.height = 512;
   const ctx = c.getContext("2d");
+  ctx.scale(2, 2);
 
   const grad = ctx.createLinearGradient(0, 0, 640, 256);
   grad.addColorStop(0, "rgba(18, 22, 34, 0.96)");
@@ -137,6 +138,7 @@ function createCardTexture(spec) {
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = maxAniso;
   tex.needsUpdate = true;
   return tex;
 }
@@ -227,7 +229,7 @@ async function init3DStage() {
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
 
@@ -314,7 +316,7 @@ async function init3DStage() {
   const scrH = phoneH - 0.12;
   const alphaMap = createScreenAlphaMap(scrW, scrH, 0.13);
   const texLoader = new THREE.TextureLoader();
-  const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8;
   const screenNames = [
     "01_start.png",
     "02_noten.png",
@@ -430,7 +432,7 @@ async function init3DStage() {
       const grp = new THREE.Group();
       const slab = new THREE.Mesh(cardSlabGeo, cardEdgeMat);
       const faceMat = new THREE.MeshBasicMaterial({
-        map: createCardTexture(spec),
+        map: createCardTexture(spec, maxAniso),
         transparent: true,
         opacity: 0.98
       });
@@ -649,8 +651,8 @@ function initFullPage3D(cfg) {
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (cfg.fullPage3D === false || reducedMotion) return;
 
-  // 1. Tag dynamic & static cards for spatial 3D depth + hover tilt
-  const bindTilt3D = (card) => {
+  // 1. Tag dynamic & static cards with crisp glare sheen (zero CSS 3D text blur)
+  const bindGlareHover = (card) => {
     if (!card || card.dataset.tiltBound === "1") return;
     card.dataset.tiltBound = "1";
     card.classList.add("card-3d-spatial");
@@ -660,128 +662,34 @@ function initFullPage3D(cfg) {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / Math.max(1, r.width);
       const py = (e.clientY - r.top) / Math.max(1, r.height);
-      const nx = px - 0.5;
-      const ny = py - 0.5;
-      card.dataset.tiltHover = "1";
       card.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
       card.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
-      card.style.transform = `perspective(1050px) translate3d(0, -4px, 18px) rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 13).toFixed(2)}deg) scale(1.03)`;
-    });
-    card.addEventListener("pointerleave", () => {
-      delete card.dataset.tiltHover;
-      updateDepth();
     });
   };
 
-  let depthEls = [];
-  let depthCards = [];
-  const refreshDepthTargets = () => {
-    const dynamicSelectors = [
+  const refreshSpatialTargets = () => {
+    const selectors = [
       "#schools-grid .school-pill-card",
       "#roadmap-grid .legal-card",
       "#testimonials-grid .legal-card",
       ".spec-list .spec-row",
-      ".download-grid .download-card"
+      ".download-grid .download-card",
+      "[data-tilt-3d]"
     ];
-    dynamicSelectors.forEach((sel) => {
-      document.querySelectorAll(sel).forEach((el, idx) => {
-        el.classList.add("card-3d-spatial");
-        el.setAttribute("data-depth-3d-card", "");
-        el.setAttribute("data-tilt-3d", "");
-        el.dataset.stagger = String(idx % 6);
-        bindTilt3D(el);
-      });
+    selectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach(bindGlareHover);
     });
-    document.querySelectorAll("[data-tilt-3d]").forEach(bindTilt3D);
-    depthEls = Array.from(document.querySelectorAll("[data-depth-3d]"));
-    depthCards = Array.from(document.querySelectorAll("[data-depth-3d-card]"));
   };
 
-  refreshDepthTargets();
+  refreshSpatialTargets();
   ["schools-grid", "roadmap-grid", "testimonials-grid"].forEach((id) => {
     const container = document.getElementById(id);
     if (!container || typeof MutationObserver === "undefined") return;
-    const obs = new MutationObserver(() => {
-      refreshDepthTargets();
-      updateDepth();
-    });
+    const obs = new MutationObserver(refreshSpatialTargets);
     obs.observe(container, { childList: true });
   });
 
-  let ticking = false;
-  function updateDepth() {
-    ticking = false;
-    const vh = window.innerHeight || 900;
-    const isMob = window.innerWidth < 860;
-
-    depthEls.forEach((el) => {
-      if (el.dataset.tiltHover === "1") return;
-      const r = el.getBoundingClientRect();
-      const center = r.top + r.height * 0.5;
-      const norm = (center - vh * 0.52) / (vh * 0.72);
-      const clamped = Math.max(-1, Math.min(1, norm));
-      const absN = Math.abs(clamped);
-      const ty = clamped > 0 ? clamped * (isMob ? 26 : 48) : clamped * 16;
-      const tz = -absN * (isMob ? 42 : 92);
-      const rx = clamped * (isMob ? -4.5 : -9.5);
-      const sc = 1 - absN * (isMob ? 0.04 : 0.08);
-      el.style.transform = `perspective(1200px) translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      el.style.opacity = String(Math.max(0.45, 1 - absN * 0.42));
-    });
-
-    depthCards.forEach((card) => {
-      if (card.dataset.tiltHover === "1") return;
-      const r = card.getBoundingClientRect();
-      const center = r.top + r.height * 0.5;
-      const stag = Number(card.dataset.stagger || 0);
-      const norm = (center - vh * 0.54) / (vh * 0.70);
-      const clamped = Math.max(-1, Math.min(1, norm));
-      const absN = Math.abs(clamped);
-      const sideDir = stag % 2 === 0 ? 1 : -1;
-      const ty = clamped * (isMob ? 18 : 34) + absN * stag * 2.5;
-      const tz = -absN * (isMob ? 36 : 86);
-      const rx = clamped * (isMob ? -7 : -15);
-      const ry = absN * sideDir * (isMob ? 4 : 9);
-      const sc = 1 - absN * (isMob ? 0.045 : 0.085);
-      card.style.transform = `perspective(1100px) translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      card.style.opacity = String(Math.max(0.48, 1 - absN * 0.36));
-    });
-  }
-
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(updateDepth);
-    }
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => {
-    refreshDepthTargets();
-    onScroll();
-  }, { passive: true });
-  updateDepth();
-
-  // Gentle ambient 3D levitation on visible testimonial cards when idle
-  const testiGrid = document.getElementById("testimonials-grid");
-  if (testiGrid) {
-    let floatT = 0;
-    const floatLoop = () => {
-      requestAnimationFrame(floatLoop);
-      const tr = testiGrid.getBoundingClientRect();
-      if (tr.bottom < -60 || tr.top > window.innerHeight + 60) return;
-      floatT += 0.025;
-      const cards = testiGrid.querySelectorAll(".legal-card");
-      cards.forEach((c, idx) => {
-        if (c.dataset.tiltHover === "1") return;
-        const fy = Math.sin(floatT + idx * 1.4) * 5;
-        const fry = Math.cos(floatT * 0.8 + idx) * 2.4;
-        c.style.transform = `perspective(1100px) translate3d(0, ${fy.toFixed(1)}px, 12px) rotateY(${fry.toFixed(2)}deg)`;
-      });
-    };
-    floatLoop();
-  }
-
-  // 2. 3D Cover-Flow screenshot carousel
+  // 2. 3D Cover-Flow screenshot carousel (active center card is exact 1:1 pixel-sharp)
   const gallery = document.getElementById("screen-gallery");
   if (gallery) {
     const cards = Array.from(gallery.querySelectorAll(".screen-card"));
@@ -795,10 +703,12 @@ function initFullPage3D(cfg) {
           const offset = i - activeIdx;
           const abs = Math.abs(offset);
           const x = offset * stepX;
-          const z = abs === 0 ? 110 : -abs * (isMob ? 72 : 108);
+          const z = -abs * (isMob ? 72 : 110);
           const ry = Math.max(-56, Math.min(56, -offset * 30));
-          const sc = abs === 0 ? 1.07 : Math.max(0.70, 1 - abs * 0.13);
-          card.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${ry}deg) scale(${sc})`;
+          const sc = Math.max(0.72, 1 - abs * 0.13);
+          card.style.transform = abs === 0
+            ? "none"
+            : `translate3d(${x}px, 0, ${z}px) rotateY(${ry}deg) scale(${sc})`;
           card.style.zIndex = String(20 - abs);
           card.style.opacity = abs > 3 ? "0" : String(Math.max(0.32, 1 - abs * 0.24));
           card.style.pointerEvents = abs > 3 ? "none" : "auto";
@@ -838,9 +748,10 @@ function initFullPage3D(cfg) {
     } catch (_) {
       return;
     }
-    fRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    fRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     fRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     fRenderer.toneMappingExposure = 1.2;
+    const fMaxAniso = fRenderer.capabilities.getMaxAnisotropy ? Math.min(16, fRenderer.capabilities.getMaxAnisotropy()) : 8;
 
     const fScene = new THREE.Scene();
     fScene.environment = buildStudioEnv(fRenderer, LIGHTING_PRESETS[cfg.lighting] || LIGHTING_PRESETS.studio);
@@ -877,6 +788,7 @@ function initFullPage3D(cfg) {
 
     const logoTex = new THREE.TextureLoader().load("assets/images/mygymi-logo.png");
     logoTex.colorSpace = THREE.SRGBColorSpace;
+    logoTex.anisotropy = fMaxAniso;
     const faceMat = new THREE.MeshBasicMaterial({
       map: logoTex,
       alphaMap: createScreenAlphaMap(1.3, 1.3, 0.22),
@@ -945,11 +857,12 @@ const FALLBACK_SCHOOLS = [
   { acronym: "KST", name: "Kantonsschule Stadelhofen", status: "supported" }
 ];
 
-function createSchoolBadgeTexture(school) {
+function createSchoolBadgeTexture(school, maxAniso = 8) {
   const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 300;
+  c.width = 1024;
+  c.height = 600;
   const ctx = c.getContext("2d");
+  ctx.scale(2, 2);
 
   const grad = ctx.createLinearGradient(0, 0, 512, 300);
   grad.addColorStop(0, "#0F1D3B");
@@ -985,6 +898,7 @@ function createSchoolBadgeTexture(school) {
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = maxAniso;
   return tex;
 }
 
@@ -998,9 +912,10 @@ async function initSchools3DOrbit(cfg) {
   } catch (_) {
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8;
 
   const scene = new THREE.Scene();
   scene.environment = buildStudioEnv(renderer, LIGHTING_PRESETS[cfg.lighting] || LIGHTING_PRESETS.studio);
@@ -1072,7 +987,7 @@ async function initSchools3DOrbit(cfg) {
     const angle = (idx / schools.length) * Math.PI * 2;
     const holder = new THREE.Group();
     const slab = new THREE.Mesh(badgeGeo, slabMat);
-    const tex = createSchoolBadgeTexture(s);
+    const tex = createSchoolBadgeTexture(s, maxAniso);
     const faceFront = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
     faceFront.position.z = 0.042;
     const faceBack = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
@@ -1140,11 +1055,12 @@ async function initSchools3DOrbit(cfg) {
   animate();
 }
 
-function createArchNodeTexture(title, sub, accentHex) {
+function createArchNodeTexture(title, sub, accentHex, maxAniso = 8) {
   const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 280;
+  c.width = 1024;
+  c.height = 560;
   const ctx = c.getContext("2d");
+  ctx.scale(2, 2);
 
   const grad = ctx.createLinearGradient(0, 0, 512, 280);
   grad.addColorStop(0, "#102042");
@@ -1173,6 +1089,7 @@ function createArchNodeTexture(title, sub, accentHex) {
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = maxAniso;
   return tex;
 }
 
@@ -1186,9 +1103,10 @@ function initArchitecture3D(cfg) {
   } catch (_) {
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8;
 
   const scene = new THREE.Scene();
   scene.environment = buildStudioEnv(renderer, LIGHTING_PRESETS[cfg.lighting] || LIGHTING_PRESETS.studio);
@@ -1222,7 +1140,7 @@ function initArchitecture3D(cfg) {
     grp.add(new THREE.Mesh(geo, slabMat));
     const face = new THREE.Mesh(
       new THREE.PlaneGeometry(1.52, 0.82),
-      new THREE.MeshBasicMaterial({ map: createArchNodeTexture(title, sub, accentHex), transparent: true })
+      new THREE.MeshBasicMaterial({ map: createArchNodeTexture(title, sub, accentHex, maxAniso), transparent: true })
     );
     face.position.z = 0.062;
     grp.add(face);
